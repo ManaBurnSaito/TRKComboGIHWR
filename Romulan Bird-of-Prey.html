@@ -1,0 +1,1366 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>42166</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.45</td>
+      <td>66.01</td>
+      <td>11.56</td>
+      <td>153</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72056</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.30</td>
+      <td>61.86</td>
+      <td>9.56</td>
+      <td>118</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106815" target="_blank" rel="noopener noreferrer"><img src="img/Gray_and_Adira,_Forever_Joined.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gray and Adira, Forever Joined.html" target="_blank" rel="noopener noreferrer">Gray and Adira, Forever Joined</a></td>
+      <td>7.10</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49791</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.00</td>
+      <td>64.26</td>
+      <td>9.26</td>
+      <td>263</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27221</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.10</td>
+      <td>60.98</td>
+      <td>8.88</td>
+      <td>123</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106667" target="_blank" rel="noopener noreferrer"><img src="img/Zefram_Cochrane,_Warp_Pioneer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zefram Cochrane, Warp Pioneer.html" target="_blank" rel="noopener noreferrer">Zefram Cochrane, Warp Pioneer</a></td>
+      <td>8.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16546</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>51.85</td>
+      <td>60.00</td>
+      <td>8.15</td>
+      <td>205</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46741</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.90</td>
+      <td>63.72</td>
+      <td>7.82</td>
+      <td>113</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54061</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>56.55</td>
+      <td>63.64</td>
+      <td>7.09</td>
+      <td>121</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76631</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>56.05</td>
+      <td>62.09</td>
+      <td>6.04</td>
+      <td>211</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52841</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.20</td>
+      <td>59.12</td>
+      <td>5.92</td>
+      <td>159</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106751" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Analyst.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Analyst.html" target="_blank" rel="noopener noreferrer">Tal Shiar Analyst</a></td>
+      <td>9.77</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83036</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.15</td>
+      <td>58.02</td>
+      <td>5.87</td>
+      <td>162</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2211</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.90</td>
+      <td>58.74</td>
+      <td>5.84</td>
+      <td>143</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49181</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.40</td>
+      <td>59.51</td>
+      <td>5.11</td>
+      <td>205</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13801</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>49.00</td>
+      <td>53.04</td>
+      <td>4.04</td>
+      <td>115</td>
+      <td>45.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td>8.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25391</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.30</td>
+      <td>56.19</td>
+      <td>3.89</td>
+      <td>105</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41556</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.65</td>
+      <td>58.39</td>
+      <td>3.74</td>
+      <td>161</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106714" target="_blank" rel="noopener noreferrer"><img src="img/Academy_Instructor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Academy Instructor.html" target="_blank" rel="noopener noreferrer">Academy Instructor</a></td>
+      <td>4.91</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14716</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>56.30</td>
+      <td>59.65</td>
+      <td>3.35</td>
+      <td>171</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26306</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.15</td>
+      <td>57.14</td>
+      <td>2.99</td>
+      <td>168</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15631</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.85</td>
+      <td>56.54</td>
+      <td>2.69</td>
+      <td>191</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57721</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.55</td>
+      <td>58.00</td>
+      <td>2.45</td>
+      <td>150</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21731</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.90</td>
+      <td>55.08</td>
+      <td>2.18</td>
+      <td>541</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92491</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.60</td>
+      <td>55.74</td>
+      <td>2.14</td>
+      <td>235</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14411</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>51.35</td>
+      <td>53.41</td>
+      <td>2.06</td>
+      <td>176</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106625" target="_blank" rel="noopener noreferrer"><img src="img/Cetacean_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cetacean Ops.html" target="_blank" rel="noopener noreferrer">Cetacean Ops</a></td>
+      <td>11.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18681</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.00</td>
+      <td>53.91</td>
+      <td>1.91</td>
+      <td>115</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106639" target="_blank" rel="noopener noreferrer"><img src="img/Highly_Illogical.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Highly Illogical.html" target="_blank" rel="noopener noreferrer">Highly Illogical</a></td>
+      <td>9.38</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25696</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.55</td>
+      <td>54.39</td>
+      <td>1.84</td>
+      <td>171</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17156</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.35</td>
+      <td>57.14</td>
+      <td>1.79</td>
+      <td>119</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19901</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.05</td>
+      <td>56.65</td>
+      <td>1.60</td>
+      <td>632</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21426</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.25</td>
+      <td>55.72</td>
+      <td>1.47</td>
+      <td>612</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6481</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.25</td>
+      <td>55.65</td>
+      <td>1.40</td>
+      <td>248</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39421</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.70</td>
+      <td>54.00</td>
+      <td>1.30</td>
+      <td>100</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15326</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.35</td>
+      <td>55.42</td>
+      <td>1.07</td>
+      <td>498</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69616</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.35</td>
+      <td>55.41</td>
+      <td>1.06</td>
+      <td>157</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17461</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.15</td>
+      <td>53.04</td>
+      <td>0.89</td>
+      <td>115</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106635" target="_blank" rel="noopener noreferrer"><img src="img/Enterprise_NX-01.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enterprise NX-01.html" target="_blank" rel="noopener noreferrer">Enterprise NX-01</a></td>
+      <td>7.48</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>72361</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.15</td>
+      <td>54.67</td>
+      <td>0.52</td>
+      <td>150</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19596</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.25</td>
+      <td>52.41</td>
+      <td>0.16</td>
+      <td>374</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51926</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.65</td>
+      <td>53.69</td>
+      <td>0.04</td>
+      <td>149</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23256</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.20</td>
+      <td>52.20</td>
+      <td>0.00</td>
+      <td>2205</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td>3.22</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>20206</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.55</td>
+      <td>52.48</td>
+      <td>-0.07</td>
+      <td>141</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td>7.52</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76936</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>56.25</td>
+      <td>56.15</td>
+      <td>-0.10</td>
+      <td>130</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7701</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.20</td>
+      <td>54.04</td>
+      <td>-0.16</td>
+      <td>161</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25086</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.65</td>
+      <td>53.45</td>
+      <td>-0.20</td>
+      <td>391</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22036</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.15</td>
+      <td>51.60</td>
+      <td>-0.55</td>
+      <td>219</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106650" target="_blank" rel="noopener noreferrer"><img src="img/Melkotian_Adjudicator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Melkotian Adjudicator.html" target="_blank" rel="noopener noreferrer">Melkotian Adjudicator</a></td>
+      <td>10.34</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89136</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.25</td>
+      <td>53.46</td>
+      <td>-0.79</td>
+      <td>260</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86086</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.45</td>
+      <td>53.49</td>
+      <td>-0.96</td>
+      <td>215</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16851</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.95</td>
+      <td>52.97</td>
+      <td>-0.98</td>
+      <td>219</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34541</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.65</td>
+      <td>53.59</td>
+      <td>-1.06</td>
+      <td>209</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18071</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.90</td>
+      <td>52.40</td>
+      <td>-1.50</td>
+      <td>458</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85171</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.90</td>
+      <td>53.01</td>
+      <td>-1.89</td>
+      <td>166</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22951</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.60</td>
+      <td>51.36</td>
+      <td>-2.24</td>
+      <td>440</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17766</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>52.95</td>
+      <td>50.65</td>
+      <td>-2.30</td>
+      <td>306</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55891</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.30</td>
+      <td>51.82</td>
+      <td>-2.48</td>
+      <td>137</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38201</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.20</td>
+      <td>50.39</td>
+      <td>-2.81</td>
+      <td>129</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58636</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.25</td>
+      <td>52.43</td>
+      <td>-2.82</td>
+      <td>103</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62906</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.55</td>
+      <td>51.52</td>
+      <td>-3.03</td>
+      <td>132</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19291</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.05</td>
+      <td>50.90</td>
+      <td>-3.15</td>
+      <td>167</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24476</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.20</td>
+      <td>49.87</td>
+      <td>-3.33</td>
+      <td>383</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68091</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.25</td>
+      <td>51.89</td>
+      <td>-3.36</td>
+      <td>185</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45826</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.05</td>
+      <td>49.40</td>
+      <td>-3.65</td>
+      <td>168</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31796</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.20</td>
+      <td>50.26</td>
+      <td>-3.94</td>
+      <td>193</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91881</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.50</td>
+      <td>49.41</td>
+      <td>-4.09</td>
+      <td>253</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57416</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.95</td>
+      <td>49.17</td>
+      <td>-4.78</td>
+      <td>120</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15021</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.05</td>
+      <td>48.22</td>
+      <td>-4.83</td>
+      <td>253</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39726</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>53.25</td>
+      <td>48.06</td>
+      <td>-5.19</td>
+      <td>129</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78461</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.00</td>
+      <td>48.25</td>
+      <td>-5.75</td>
+      <td>143</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83341</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>54.40</td>
+      <td>48.18</td>
+      <td>-6.22</td>
+      <td>220</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>76326</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>51.50</td>
+      <td>42.48</td>
+      <td>-9.02</td>
+      <td>113</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106829" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine.html" target="_blank" rel="noopener noreferrer">Seven of Nine</a></td>
+      <td>6.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66566</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.22</td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.2</td>
+      <td>55.35</td>
+      <td>46.23</td>
+      <td>-9.12</td>
+      <td>106</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

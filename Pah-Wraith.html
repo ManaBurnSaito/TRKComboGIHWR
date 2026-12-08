@@ -1,0 +1,2202 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>67564</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.50</td>
+      <td>68.21</td>
+      <td>10.71</td>
+      <td>195</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66649</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.20</td>
+      <td>68.79</td>
+      <td>10.59</td>
+      <td>519</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14799</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.15</td>
+      <td>69.02</td>
+      <td>9.87</td>
+      <td>297</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62379</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.40</td>
+      <td>66.83</td>
+      <td>9.43</td>
+      <td>202</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106782" target="_blank" rel="noopener noreferrer"><img src="img/Jake_Sisko,_War_Correspondent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jake Sisko, War Correspondent.html" target="_blank" rel="noopener noreferrer">Jake Sisko, War Correspondent</a></td>
+      <td>4.95</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91659</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.90</td>
+      <td>66.48</td>
+      <td>8.58</td>
+      <td>182</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106879" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Anomaly.html" target="_blank" rel="noopener noreferrer">Temporal Anomaly</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>77324</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.45</td>
+      <td>66.99</td>
+      <td>8.54</td>
+      <td>103</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106832" target="_blank" rel="noopener noreferrer"><img src="img/Vash,_Freelance_Archaeologist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vash, Freelance Archaeologist.html" target="_blank" rel="noopener noreferrer">Vash, Freelance Archaeologist</a></td>
+      <td>4.33</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58719</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.10</td>
+      <td>66.36</td>
+      <td>8.26</td>
+      <td>217</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76714</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.90</td>
+      <td>67.11</td>
+      <td>8.21</td>
+      <td>225</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52314</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.75</td>
+      <td>64.49</td>
+      <td>7.74</td>
+      <td>428</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58109</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.10</td>
+      <td>64.76</td>
+      <td>7.66</td>
+      <td>105</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106768" target="_blank" rel="noopener noreferrer"><img src="img/Culber_and_Stamets,_Star-Crossed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Culber and Stamets, Star-Crossed.html" target="_blank" rel="noopener noreferrer">Culber and Stamets, Star-Crossed</a></td>
+      <td>7.07</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>86169</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.30</td>
+      <td>64.94</td>
+      <td>7.64</td>
+      <td>154</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61464</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.55</td>
+      <td>67.14</td>
+      <td>7.59</td>
+      <td>213</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55059</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>60.65</td>
+      <td>68.14</td>
+      <td>7.49</td>
+      <td>113</td>
+      <td>63.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106758" target="_blank" rel="noopener noreferrer"><img src="img/The_Wrath_of_Khan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Wrath of Khan.html" target="_blank" rel="noopener noreferrer">The Wrath of Khan</a></td>
+      <td>1.58</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>90744</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.85</td>
+      <td>65.29</td>
+      <td>7.44</td>
+      <td>121</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106876" target="_blank" rel="noopener noreferrer"><img src="img/Stomping_Ground.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stomping Ground.html" target="_blank" rel="noopener noreferrer">Stomping Ground</a></td>
+      <td>5.19</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>60549</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.25</td>
+      <td>64.20</td>
+      <td>6.95</td>
+      <td>243</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19984</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.90</td>
+      <td>64.78</td>
+      <td>6.88</td>
+      <td>318</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28829</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.00</td>
+      <td>62.81</td>
+      <td>6.81</td>
+      <td>121</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55974</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.15</td>
+      <td>63.82</td>
+      <td>6.67</td>
+      <td>550</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91964</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.35</td>
+      <td>62.87</td>
+      <td>6.52</td>
+      <td>614</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84034</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.25</td>
+      <td>62.55</td>
+      <td>6.30</td>
+      <td>251</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68174</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.10</td>
+      <td>64.26</td>
+      <td>6.16</td>
+      <td>596</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84949</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.20</td>
+      <td>62.04</td>
+      <td>5.84</td>
+      <td>108</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25169</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.50</td>
+      <td>62.33</td>
+      <td>5.83</td>
+      <td>146</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78544</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.85</td>
+      <td>62.55</td>
+      <td>5.70</td>
+      <td>267</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88304</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.85</td>
+      <td>62.15</td>
+      <td>5.30</td>
+      <td>362</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77019</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.10</td>
+      <td>64.29</td>
+      <td>5.19</td>
+      <td>182</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60244</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.80</td>
+      <td>60.98</td>
+      <td>5.18</td>
+      <td>346</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62989</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.40</td>
+      <td>62.44</td>
+      <td>5.04</td>
+      <td>410</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85254</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.75</td>
+      <td>62.68</td>
+      <td>4.93</td>
+      <td>284</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55669</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.30</td>
+      <td>63.11</td>
+      <td>4.81</td>
+      <td>206</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106760" target="_blank" rel="noopener noreferrer"><img src="img/Amok_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Amok Time.html" target="_blank" rel="noopener noreferrer">Amok Time</a></td>
+      <td>3.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92574</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.45</td>
+      <td>61.11</td>
+      <td>4.66</td>
+      <td>162</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83424</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.25</td>
+      <td>61.79</td>
+      <td>4.54</td>
+      <td>458</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71224</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.50</td>
+      <td>63.98</td>
+      <td>4.48</td>
+      <td>186</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66344</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.85</td>
+      <td>62.18</td>
+      <td>4.33</td>
+      <td>156</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106795" target="_blank" rel="noopener noreferrer"><img src="img/Syndicate_Liquidators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Syndicate Liquidators.html" target="_blank" rel="noopener noreferrer">Syndicate Liquidators</a></td>
+      <td>3.44</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59024</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.15</td>
+      <td>61.38</td>
+      <td>4.23</td>
+      <td>378</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57804</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.40</td>
+      <td>62.50</td>
+      <td>4.10</td>
+      <td>520</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29439</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.30</td>
+      <td>61.33</td>
+      <td>4.03</td>
+      <td>150</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85864</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.15</td>
+      <td>61.11</td>
+      <td>3.96</td>
+      <td>252</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2294</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.75</td>
+      <td>59.65</td>
+      <td>3.90</td>
+      <td>114</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48044</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.30</td>
+      <td>62.98</td>
+      <td>3.68</td>
+      <td>262</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18154</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.75</td>
+      <td>60.41</td>
+      <td>3.66</td>
+      <td>245</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16934</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.80</td>
+      <td>60.40</td>
+      <td>3.60</td>
+      <td>101</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34624</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.50</td>
+      <td>61.06</td>
+      <td>3.56</td>
+      <td>303</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55364</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.75</td>
+      <td>60.29</td>
+      <td>3.54</td>
+      <td>136</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106759" target="_blank" rel="noopener noreferrer"><img src="img/Adversary_by_Algorithm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adversary by Algorithm.html" target="_blank" rel="noopener noreferrer">Adversary by Algorithm</a></td>
+      <td>5.37</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67869</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.10</td>
+      <td>60.61</td>
+      <td>3.51</td>
+      <td>132</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106800" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Speed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Speed.html" target="_blank" rel="noopener noreferrer">Warp Speed</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>74884</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.40</td>
+      <td>61.87</td>
+      <td>3.47</td>
+      <td>139</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106824" target="_blank" rel="noopener noreferrer"><img src="img/L'Rell,_Fierce_Visionary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//L'Rell, Fierce Visionary.html" target="_blank" rel="noopener noreferrer">L'Rell, Fierce Visionary</a></td>
+      <td>4.34</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51094</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.35</td>
+      <td>59.81</td>
+      <td>3.46</td>
+      <td>209</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106745" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Impulse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Impulse.html" target="_blank" rel="noopener noreferrer">Reckless Impulse</a></td>
+      <td>10.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87389</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.55</td>
+      <td>60.91</td>
+      <td>3.36</td>
+      <td>504</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88914</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.95</td>
+      <td>60.21</td>
+      <td>3.26</td>
+      <td>191</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70309</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.80</td>
+      <td>59.75</td>
+      <td>2.95</td>
+      <td>159</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31879</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.05</td>
+      <td>59.91</td>
+      <td>2.86</td>
+      <td>232</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45604</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>53.60</td>
+      <td>56.31</td>
+      <td>2.71</td>
+      <td>103</td>
+      <td>49.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106727" target="_blank" rel="noopener noreferrer"><img src="img/Exploratory_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Exploratory Mission.html" target="_blank" rel="noopener noreferrer">Exploratory Mission</a></td>
+      <td>8.24</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46824</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.75</td>
+      <td>61.43</td>
+      <td>2.68</td>
+      <td>293</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89829</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.55</td>
+      <td>59.04</td>
+      <td>2.49</td>
+      <td>249</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106873" target="_blank" rel="noopener noreferrer"><img src="img/Spatial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spatial Anomaly.html" target="_blank" rel="noopener noreferrer">Spatial Anomaly</a></td>
+      <td>8.37</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21509</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.10</td>
+      <td>59.45</td>
+      <td>2.35</td>
+      <td>291</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46214</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.60</td>
+      <td>57.91</td>
+      <td>2.31</td>
+      <td>373</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21814</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.75</td>
+      <td>58.02</td>
+      <td>2.27</td>
+      <td>243</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45909</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.90</td>
+      <td>58.09</td>
+      <td>2.19</td>
+      <td>661</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49874</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.85</td>
+      <td>59.95</td>
+      <td>2.10</td>
+      <td>764</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63904</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.80</td>
+      <td>58.89</td>
+      <td>2.09</td>
+      <td>180</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52009</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.50</td>
+      <td>58.54</td>
+      <td>2.04</td>
+      <td>673</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24559</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.05</td>
+      <td>58.08</td>
+      <td>2.03</td>
+      <td>198</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57499</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.80</td>
+      <td>58.81</td>
+      <td>2.01</td>
+      <td>369</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71529</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.90</td>
+      <td>58.78</td>
+      <td>1.88</td>
+      <td>131</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106813" target="_blank" rel="noopener noreferrer"><img src="img/D'Vana_Tendi,_Optimistic_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Vana Tendi, Optimistic Ensign.html" target="_blank" rel="noopener noreferrer">D'Vana Tendi, Optimistic Ensign</a></td>
+      <td>7.28</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6564</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.10</td>
+      <td>58.94</td>
+      <td>1.84</td>
+      <td>207</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17239</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.20</td>
+      <td>60.00</td>
+      <td>1.80</td>
+      <td>200</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63294</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.45</td>
+      <td>59.12</td>
+      <td>1.67</td>
+      <td>159</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106785" target="_blank" rel="noopener noreferrer"><img src="img/Mugato.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mugato.html" target="_blank" rel="noopener noreferrer">Mugato</a></td>
+      <td>3.71</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41944</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.30</td>
+      <td>57.92</td>
+      <td>1.62</td>
+      <td>202</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106715" target="_blank" rel="noopener noreferrer"><img src="img/Beckett_Mariner,_Impetuous_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Beckett Mariner, Impetuous Ensign.html" target="_blank" rel="noopener noreferrer">Beckett Mariner, Impetuous Ensign</a></td>
+      <td>5.53</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65124</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.40</td>
+      <td>58.94</td>
+      <td>1.54</td>
+      <td>151</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106791" target="_blank" rel="noopener noreferrer"><img src="img/Species_8472.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Species 8472.html" target="_blank" rel="noopener noreferrer">Species 8472</a></td>
+      <td>4.73</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23034</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.45</td>
+      <td>57.94</td>
+      <td>1.49</td>
+      <td>233</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32489</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.80</td>
+      <td>59.22</td>
+      <td>1.42</td>
+      <td>206</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66039</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.95</td>
+      <td>59.26</td>
+      <td>1.31</td>
+      <td>162</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42859</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.00</td>
+      <td>59.25</td>
+      <td>1.25</td>
+      <td>530</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49264</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.25</td>
+      <td>58.50</td>
+      <td>1.25</td>
+      <td>665</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19679</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.10</td>
+      <td>56.04</td>
+      <td>0.94</td>
+      <td>207</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89219</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.10</td>
+      <td>57.89</td>
+      <td>0.79</td>
+      <td>190</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70004</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>58.25</td>
+      <td>58.92</td>
+      <td>0.67</td>
+      <td>297</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106808" target="_blank" rel="noopener noreferrer"><img src="img/Dal_R'El,_Augment_Orphan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dal R'El, Augment Orphan.html" target="_blank" rel="noopener noreferrer">Dal R'El, Augment Orphan</a></td>
+      <td>5.29</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41639</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.50</td>
+      <td>58.10</td>
+      <td>0.60</td>
+      <td>179</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106714" target="_blank" rel="noopener noreferrer"><img src="img/Academy_Instructor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Academy Instructor.html" target="_blank" rel="noopener noreferrer">Academy Instructor</a></td>
+      <td>4.91</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69394</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.20</td>
+      <td>56.67</td>
+      <td>0.47</td>
+      <td>120</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106806" target="_blank" rel="noopener noreferrer"><img src="img/Cleveland_Booker,_Empath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cleveland Booker, Empath.html" target="_blank" rel="noopener noreferrer">Cleveland Booker, Empath</a></td>
+      <td>4.55</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48654</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.90</td>
+      <td>58.32</td>
+      <td>0.42</td>
+      <td>3592</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td>2.33</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>73664</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.55</td>
+      <td>56.90</td>
+      <td>0.35</td>
+      <td>116</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106820" target="_blank" rel="noopener noreferrer"><img src="img/Kirk,_Commanding_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirk, Commanding Officer.html" target="_blank" rel="noopener noreferrer">Kirk, Commanding Officer</a></td>
+      <td>6.70</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15409</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.20</td>
+      <td>57.30</td>
+      <td>0.10</td>
+      <td>185</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25474</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.15</td>
+      <td>55.17</td>
+      <td>0.02</td>
+      <td>116</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49569</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.40</td>
+      <td>57.23</td>
+      <td>-0.17</td>
+      <td>505</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37369</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.35</td>
+      <td>56.96</td>
+      <td>-0.39</td>
+      <td>158</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52619</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.35</td>
+      <td>55.94</td>
+      <td>-0.41</td>
+      <td>143</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106750" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Security.html" target="_blank" rel="noopener noreferrer">Starfleet Security</a></td>
+      <td>10.06</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42249</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.30</td>
+      <td>56.68</td>
+      <td>-0.62</td>
+      <td>524</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68479</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.85</td>
+      <td>56.21</td>
+      <td>-0.64</td>
+      <td>306</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47129</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.10</td>
+      <td>58.43</td>
+      <td>-0.67</td>
+      <td>255</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48349</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.80</td>
+      <td>55.00</td>
+      <td>-0.80</td>
+      <td>120</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106736" target="_blank" rel="noopener noreferrer"><img src="img/The_Naked_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Naked Time.html" target="_blank" rel="noopener noreferrer">The Naked Time</a></td>
+      <td>6.49</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82509</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.50</td>
+      <td>56.64</td>
+      <td>-0.86</td>
+      <td>143</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51704</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.40</td>
+      <td>56.52</td>
+      <td>-0.88</td>
+      <td>138</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106747" target="_blank" rel="noopener noreferrer"><img src="img/Sarcophagus,_Ship_of_the_Dead.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarcophagus, Ship of the Dead.html" target="_blank" rel="noopener noreferrer">Sarcophagus, Ship of the Dead</a></td>
+      <td>4.09</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54144</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.40</td>
+      <td>58.40</td>
+      <td>-1.00</td>
+      <td>250</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59329</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.55</td>
+      <td>54.48</td>
+      <td>-1.07</td>
+      <td>134</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106772" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Supervisor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Supervisor.html" target="_blank" rel="noopener noreferrer">Dominion Supervisor</a></td>
+      <td>9.46</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79459</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.90</td>
+      <td>54.55</td>
+      <td>-1.35</td>
+      <td>176</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26389</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.00</td>
+      <td>55.28</td>
+      <td>-1.72</td>
+      <td>123</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>40419</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.45</td>
+      <td>54.46</td>
+      <td>-1.99</td>
+      <td>112</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>53229</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.45</td>
+      <td>54.40</td>
+      <td>-2.05</td>
+      <td>125</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106752" target="_blank" rel="noopener noreferrer"><img src="img/Targ_Wrangler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Targ Wrangler.html" target="_blank" rel="noopener noreferrer">Targ Wrangler</a></td>
+      <td>7.33</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48959</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.20</td>
+      <td>54.46</td>
+      <td>-2.74</td>
+      <td>303</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83119</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>55.00</td>
+      <td>52.17</td>
+      <td>-2.83</td>
+      <td>138</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38284</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.05</td>
+      <td>52.99</td>
+      <td>-3.06</td>
+      <td>134</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52924</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.05</td>
+      <td>52.87</td>
+      <td>-3.18</td>
+      <td>174</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106751" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Analyst.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Analyst.html" target="_blank" rel="noopener noreferrer">Tal Shiar Analyst</a></td>
+      <td>9.77</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43774</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.60</td>
+      <td>53.38</td>
+      <td>-3.22</td>
+      <td>148</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106721" target="_blank" rel="noopener noreferrer"><img src="img/Captain's_Tutelage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain's Tutelage.html" target="_blank" rel="noopener noreferrer">Captain's Tutelage</a></td>
+      <td>10.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54449</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>59.50</td>
+      <td>55.83</td>
+      <td>-3.67</td>
+      <td>120</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106756" target="_blank" rel="noopener noreferrer"><img src="img/Will_Riker,_First_in_the_Field.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Will Riker, First in the Field.html" target="_blank" rel="noopener noreferrer">Will Riker, First in the Field</a></td>
+      <td>2.24</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64819</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.15</td>
+      <td>52.13</td>
+      <td>-4.02</td>
+      <td>305</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88609</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.40</td>
+      <td>53.33</td>
+      <td>-4.07</td>
+      <td>120</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106869" target="_blank" rel="noopener noreferrer"><img src="img/Quark's_Bar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Quark's Bar.html" target="_blank" rel="noopener noreferrer">Quark's Bar</a></td>
+      <td>5.65</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>44384</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.55</td>
+      <td>51.43</td>
+      <td>-5.12</td>
+      <td>280</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39809</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>56.10</td>
+      <td>50.00</td>
+      <td>-6.10</td>
+      <td>112</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43469</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.15</td>
+      <td>50.80</td>
+      <td>-6.35</td>
+      <td>187</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106720" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Michael_Burnham.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Michael Burnham.html" target="_blank" rel="noopener noreferrer">Captain Michael Burnham</a></td>
+      <td>5.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47434</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>2.33</td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.9</td>
+      <td>57.15</td>
+      <td>49.75</td>
+      <td>-7.40</td>
+      <td>197</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106733" target="_blank" rel="noopener noreferrer"><img src="img/La'An_Noonien-Singh,_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//La'An Noonien-Singh, Security.html" target="_blank" rel="noopener noreferrer">La'An Noonien-Singh, Security</a></td>
+      <td>4.99</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

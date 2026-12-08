@@ -1,0 +1,3437 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>29227</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.45</td>
+      <td>70.50</td>
+      <td>11.05</td>
+      <td>139</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>88092</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.85</td>
+      <td>70.71</td>
+      <td>10.86</td>
+      <td>379</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106867" target="_blank" rel="noopener noreferrer"><img src="img/Q_Continuum.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Q Continuum.html" target="_blank" rel="noopener noreferrer">Q Continuum</a></td>
+      <td>4.76</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>19162</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.65</td>
+      <td>67.42</td>
+      <td>10.77</td>
+      <td>132</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td>3.72</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18552</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.75</td>
+      <td>67.23</td>
+      <td>10.48</td>
+      <td>119</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106638" target="_blank" rel="noopener noreferrer"><img src="img/Gwyndala,_the_Progeny.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gwyndala, the Progeny.html" target="_blank" rel="noopener noreferrer">Gwyndala, the Progeny</a></td>
+      <td>6.22</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>37462</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.55</td>
+      <td>68.78</td>
+      <td>10.23</td>
+      <td>647</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39597</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.75</td>
+      <td>66.85</td>
+      <td>10.10</td>
+      <td>365</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52407</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.95</td>
+      <td>67.87</td>
+      <td>9.92</td>
+      <td>333</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48137</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.50</td>
+      <td>70.00</td>
+      <td>9.50</td>
+      <td>150</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24347</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.30</td>
+      <td>69.75</td>
+      <td>9.45</td>
+      <td>281</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106657" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine,_Unassimilated.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine, Unassimilated.html" target="_blank" rel="noopener noreferrer">Seven of Nine, Unassimilated</a></td>
+      <td>2.05</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>81382</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.00</td>
+      <td>67.28</td>
+      <td>9.28</td>
+      <td>272</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106845" target="_blank" rel="noopener noreferrer"><img src="img/Sickbay.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sickbay.html" target="_blank" rel="noopener noreferrer">Sickbay</a></td>
+      <td>5.27</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67352</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>63.45</td>
+      <td>72.54</td>
+      <td>9.09</td>
+      <td>295</td>
+      <td>66.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106798" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Discovery,_at_Black_Alert.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Discovery, at Black Alert.html" target="_blank" rel="noopener noreferrer">U.S.S. Discovery, at Black Alert</a></td>
+      <td>1.41</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>91142</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.30</td>
+      <td>66.33</td>
+      <td>9.03</td>
+      <td>199</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106877" target="_blank" rel="noopener noreferrer"><img src="img/Subspace_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Subspace Anomaly.html" target="_blank" rel="noopener noreferrer">Subspace Anomaly</a></td>
+      <td>9.47</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57287</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.15</td>
+      <td>69.17</td>
+      <td>9.02</td>
+      <td>480</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106765" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Pike,_Fullness_of_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Pike, Fullness of Time.html" target="_blank" rel="noopener noreferrer">Captain Pike, Fullness of Time</a></td>
+      <td>1.97</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>56982</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>61.00</td>
+      <td>69.94</td>
+      <td>8.94</td>
+      <td>163</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106764" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Kathryn_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Kathryn Janeway.html" target="_blank" rel="noopener noreferrer">Captain Kathryn Janeway</a></td>
+      <td>1.43</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>16112</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.45</td>
+      <td>66.37</td>
+      <td>8.92</td>
+      <td>226</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106630" target="_blank" rel="noopener noreferrer"><img src="img/Deep_Space_Scan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deep Space Scan.html" target="_blank" rel="noopener noreferrer">Deep Space Scan</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>75282</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.80</td>
+      <td>66.67</td>
+      <td>8.87</td>
+      <td>234</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106825" target="_blank" rel="noopener noreferrer"><img src="img/Mirror_Universe_Intrusion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mirror Universe Intrusion.html" target="_blank" rel="noopener noreferrer">Mirror Universe Intrusion</a></td>
+      <td>2.85</td>
+      <td>UB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>31362</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>61.85</td>
+      <td>70.49</td>
+      <td>8.64</td>
+      <td>349</td>
+      <td>63.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106680" target="_blank" rel="noopener noreferrer"><img src="img/The_Destruction_of_Praxis.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Destruction of Praxis.html" target="_blank" rel="noopener noreferrer">The Destruction of Praxis</a></td>
+      <td>2.35</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>5742</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.60</td>
+      <td>64.91</td>
+      <td>8.31</td>
+      <td>114</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64302</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.70</td>
+      <td>66.96</td>
+      <td>8.26</td>
+      <td>112</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106788" target="_blank" rel="noopener noreferrer"><img src="img/Rok-Tahk,_Budding_Scientist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rok-Tahk, Budding Scientist.html" target="_blank" rel="noopener noreferrer">Rok-Tahk, Budding Scientist</a></td>
+      <td>1.95</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>4827</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>63.20</td>
+      <td>71.43</td>
+      <td>8.23</td>
+      <td>126</td>
+      <td>66.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106593" target="_blank" rel="noopener noreferrer"><img src="img/Excalbian_Gamemaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Excalbian Gamemaster.html" target="_blank" rel="noopener noreferrer">Excalbian Gamemaster</a></td>
+      <td>1.35</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>80467</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.35</td>
+      <td>65.29</td>
+      <td>7.94</td>
+      <td>121</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106842" target="_blank" rel="noopener noreferrer"><img src="img/The_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Holodeck.html" target="_blank" rel="noopener noreferrer">The Holodeck</a></td>
+      <td>4.78</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>2387</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.95</td>
+      <td>64.89</td>
+      <td>7.94</td>
+      <td>282</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60032</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.65</td>
+      <td>67.51</td>
+      <td>7.86</td>
+      <td>317</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106774" target="_blank" rel="noopener noreferrer"><img src="img/Dr._Leonard__Bones__McCoy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dr. Leonard "Bones" McCoy.html" target="_blank" rel="noopener noreferrer">Dr. Leonard "Bones" McCoy</a></td>
+      <td>1.82</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>17332</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.40</td>
+      <td>67.25</td>
+      <td>7.85</td>
+      <td>1484</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>85347</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.95</td>
+      <td>66.73</td>
+      <td>7.78</td>
+      <td>2251</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17637</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.20</td>
+      <td>63.93</td>
+      <td>7.73</td>
+      <td>244</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106635" target="_blank" rel="noopener noreferrer"><img src="img/Enterprise_NX-01.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enterprise NX-01.html" target="_blank" rel="noopener noreferrer">Enterprise NX-01</a></td>
+      <td>7.48</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32582</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.00</td>
+      <td>66.67</td>
+      <td>7.67</td>
+      <td>387</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70402</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.00</td>
+      <td>65.60</td>
+      <td>7.60</td>
+      <td>625</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55762</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.50</td>
+      <td>67.10</td>
+      <td>7.60</td>
+      <td>848</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106760" target="_blank" rel="noopener noreferrer"><img src="img/Amok_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Amok Time.html" target="_blank" rel="noopener noreferrer">Amok Time</a></td>
+      <td>3.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61557</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.75</td>
+      <td>68.33</td>
+      <td>7.58</td>
+      <td>1042</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62167</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>62.10</td>
+      <td>69.33</td>
+      <td>7.23</td>
+      <td>150</td>
+      <td>63.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106781" target="_blank" rel="noopener noreferrer"><img src="img/Jadzia_Dax,_Living_Legacy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jadzia Dax, Living Legacy.html" target="_blank" rel="noopener noreferrer">Jadzia Dax, Living Legacy</a></td>
+      <td>1.44</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>76197</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.00</td>
+      <td>64.19</td>
+      <td>7.19</td>
+      <td>296</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106828" target="_blank" rel="noopener noreferrer"><img src="img/Sarek,_Federation_Ambassador.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarek, Federation Ambassador.html" target="_blank" rel="noopener noreferrer">Sarek, Federation Ambassador</a></td>
+      <td>5.48</td>
+      <td>WUG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>75587</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.95</td>
+      <td>68.11</td>
+      <td>7.16</td>
+      <td>323</td>
+      <td>61.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106826" target="_blank" rel="noopener noreferrer"><img src="img/Nog,_Ambitious_Cadet.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nog, Ambitious Cadet.html" target="_blank" rel="noopener noreferrer">Nog, Ambitious Cadet</a></td>
+      <td>2.44</td>
+      <td>BG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>67962</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>65.44</td>
+      <td>7.14</td>
+      <td>926</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106800" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Speed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Speed.html" target="_blank" rel="noopener noreferrer">Warp Speed</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31972</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.25</td>
+      <td>65.35</td>
+      <td>7.10</td>
+      <td>684</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35632</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.20</td>
+      <td>64.29</td>
+      <td>7.09</td>
+      <td>154</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24042</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.70</td>
+      <td>64.76</td>
+      <td>7.06</td>
+      <td>105</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106656" target="_blank" rel="noopener noreferrer"><img src="img/Scotty,_Miracle_Worker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scotty, Miracle Worker.html" target="_blank" rel="noopener noreferrer">Scotty, Miracle Worker</a></td>
+      <td>2.39</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>46917</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.95</td>
+      <td>66.94</td>
+      <td>6.99</td>
+      <td>484</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>83212</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.20</td>
+      <td>63.16</td>
+      <td>6.96</td>
+      <td>399</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29532</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.50</td>
+      <td>65.45</td>
+      <td>6.95</td>
+      <td>110</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42342</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.50</td>
+      <td>65.42</td>
+      <td>6.92</td>
+      <td>214</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6047</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.25</td>
+      <td>65.13</td>
+      <td>6.88</td>
+      <td>152</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106597" target="_blank" rel="noopener noreferrer"><img src="img/Ghost_of_Illyria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ghost of Illyria.html" target="_blank" rel="noopener noreferrer">Ghost of Illyria</a></td>
+      <td>5.44</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26177</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.75</td>
+      <td>62.60</td>
+      <td>6.85</td>
+      <td>131</td>
+      <td>51.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106663" target="_blank" rel="noopener noreferrer"><img src="img/Those_Old_Scientists.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Those Old Scientists.html" target="_blank" rel="noopener noreferrer">Those Old Scientists</a></td>
+      <td>10.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76807</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.10</td>
+      <td>66.80</td>
+      <td>6.70</td>
+      <td>494</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66132</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.15</td>
+      <td>65.85</td>
+      <td>6.70</td>
+      <td>817</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6657</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>64.99</td>
+      <td>6.69</td>
+      <td>677</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38377</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.25</td>
+      <td>63.92</td>
+      <td>6.67</td>
+      <td>352</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10317</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.50</td>
+      <td>63.11</td>
+      <td>6.61</td>
+      <td>103</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61252</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>61.70</td>
+      <td>68.29</td>
+      <td>6.59</td>
+      <td>391</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106778" target="_blank" rel="noopener noreferrer"><img src="img/Holo-Engineer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Holo-Engineer.html" target="_blank" rel="noopener noreferrer">Holo-Engineer</a></td>
+      <td>1.67</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>73147</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.75</td>
+      <td>63.25</td>
+      <td>6.50</td>
+      <td>117</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106818" target="_blank" rel="noopener noreferrer"><img src="img/The_Inner_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Inner Light.html" target="_blank" rel="noopener noreferrer">The Inner Light</a></td>
+      <td>3.47</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>22517</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.90</td>
+      <td>65.36</td>
+      <td>6.46</td>
+      <td>153</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106651" target="_blank" rel="noopener noreferrer"><img src="img/Mr._Spock,_Science_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mr. Spock, Science Officer.html" target="_blank" rel="noopener noreferrer">Mr. Spock, Science Officer</a></td>
+      <td>1.69</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>85957</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.35</td>
+      <td>64.80</td>
+      <td>6.45</td>
+      <td>1432</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20992</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.25</td>
+      <td>64.66</td>
+      <td>6.41</td>
+      <td>116</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106646" target="_blank" rel="noopener noreferrer"><img src="img/Lieutenant_Commander_Data.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lieutenant Commander Data.html" target="_blank" rel="noopener noreferrer">Lieutenant Commander Data</a></td>
+      <td>1.93</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>27702</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.70</td>
+      <td>67.03</td>
+      <td>6.33</td>
+      <td>185</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106668" target="_blank" rel="noopener noreferrer"><img src="img/Armus,_Skin_of_Evil.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Armus, Skin of Evil.html" target="_blank" rel="noopener noreferrer">Armus, Skin of Evil</a></td>
+      <td>1.55</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>14892</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.35</td>
+      <td>66.61</td>
+      <td>6.26</td>
+      <td>1827</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66437</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.05</td>
+      <td>65.29</td>
+      <td>6.24</td>
+      <td>677</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106795" target="_blank" rel="noopener noreferrer"><img src="img/Syndicate_Liquidators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Syndicate Liquidators.html" target="_blank" rel="noopener noreferrer">Syndicate Liquidators</a></td>
+      <td>3.44</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91752</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.10</td>
+      <td>65.33</td>
+      <td>6.23</td>
+      <td>871</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106879" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Anomaly.html" target="_blank" rel="noopener noreferrer">Temporal Anomaly</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34717</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.70</td>
+      <td>64.90</td>
+      <td>6.20</td>
+      <td>960</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69487</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.40</td>
+      <td>63.47</td>
+      <td>6.07</td>
+      <td>271</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106806" target="_blank" rel="noopener noreferrer"><img src="img/Cleveland_Booker,_Empath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cleveland Booker, Empath.html" target="_blank" rel="noopener noreferrer">Cleveland Booker, Empath</a></td>
+      <td>4.55</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26482</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.20</td>
+      <td>64.26</td>
+      <td>6.06</td>
+      <td>803</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89312</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>64.36</td>
+      <td>6.06</td>
+      <td>1462</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92667</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.65</td>
+      <td>63.64</td>
+      <td>5.99</td>
+      <td>1136</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57897</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.60</td>
+      <td>65.56</td>
+      <td>5.96</td>
+      <td>2268</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18247</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.95</td>
+      <td>63.90</td>
+      <td>5.95</td>
+      <td>1723</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14587</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.40</td>
+      <td>61.31</td>
+      <td>5.91</td>
+      <td>168</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106625" target="_blank" rel="noopener noreferrer"><img src="img/Cetacean_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cetacean Ops.html" target="_blank" rel="noopener noreferrer">Cetacean Ops</a></td>
+      <td>11.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41732</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.70</td>
+      <td>64.56</td>
+      <td>5.86</td>
+      <td>158</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106714" target="_blank" rel="noopener noreferrer"><img src="img/Academy_Instructor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Academy Instructor.html" target="_blank" rel="noopener noreferrer">Academy Instructor</a></td>
+      <td>4.91</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>84432</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.95</td>
+      <td>63.77</td>
+      <td>5.82</td>
+      <td>138</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106855" target="_blank" rel="noopener noreferrer"><img src="img/Blood_Crypt.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blood Crypt.html" target="_blank" rel="noopener noreferrer">Blood Crypt</a></td>
+      <td>5.51</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>92057</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.55</td>
+      <td>63.35</td>
+      <td>5.80</td>
+      <td>1907</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63997</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.00</td>
+      <td>63.79</td>
+      <td>5.79</td>
+      <td>870</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20077</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.10</td>
+      <td>64.85</td>
+      <td>5.75</td>
+      <td>2424</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21602</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>64.04</td>
+      <td>5.74</td>
+      <td>1774</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85042</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.40</td>
+      <td>63.12</td>
+      <td>5.72</td>
+      <td>461</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86262</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.50</td>
+      <td>64.21</td>
+      <td>5.71</td>
+      <td>883</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63387</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.65</td>
+      <td>64.29</td>
+      <td>5.64</td>
+      <td>700</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106785" target="_blank" rel="noopener noreferrer"><img src="img/Mugato.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mugato.html" target="_blank" rel="noopener noreferrer">Mugato</a></td>
+      <td>3.71</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82602</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.70</td>
+      <td>64.26</td>
+      <td>5.56</td>
+      <td>333</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>84737</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.50</td>
+      <td>64.04</td>
+      <td>5.54</td>
+      <td>520</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106856" target="_blank" rel="noopener noreferrer"><img src="img/Breeding_Pool.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Breeding Pool.html" target="_blank" rel="noopener noreferrer">Breeding Pool</a></td>
+      <td>5.17</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>38072</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.20</td>
+      <td>64.69</td>
+      <td>5.49</td>
+      <td>286</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23127</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.65</td>
+      <td>63.12</td>
+      <td>5.47</td>
+      <td>1296</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56677</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>62.65</td>
+      <td>68.09</td>
+      <td>5.44</td>
+      <td>329</td>
+      <td>65.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106763" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Jonathan_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Jonathan Archer.html" target="_blank" rel="noopener noreferrer">Captain Jonathan Archer</a></td>
+      <td>1.74</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>78637</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.05</td>
+      <td>63.48</td>
+      <td>5.43</td>
+      <td>909</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24957</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.75</td>
+      <td>65.15</td>
+      <td>5.40</td>
+      <td>330</td>
+      <td>59.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106659" target="_blank" rel="noopener noreferrer"><img src="img/Subcommander_T'Pol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Subcommander T'Pol.html" target="_blank" rel="noopener noreferrer">Subcommander T'Pol</a></td>
+      <td>3.07</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>68267</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.30</td>
+      <td>64.55</td>
+      <td>5.25</td>
+      <td>2516</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49052</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.40</td>
+      <td>63.64</td>
+      <td>5.24</td>
+      <td>132</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30752</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.65</td>
+      <td>64.88</td>
+      <td>5.23</td>
+      <td>205</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58812</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.30</td>
+      <td>64.50</td>
+      <td>5.20</td>
+      <td>1093</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48747</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.10</td>
+      <td>64.29</td>
+      <td>5.19</td>
+      <td>182</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106737" target="_blank" rel="noopener noreferrer"><img src="img/Pah-Wraith.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pah-Wraith.html" target="_blank" rel="noopener noreferrer">Pah-Wraith</a></td>
+      <td>2.33</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>16722</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.90</td>
+      <td>61.08</td>
+      <td>5.18</td>
+      <td>203</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17027</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.00</td>
+      <td>63.17</td>
+      <td>5.17</td>
+      <td>676</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19467</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.10</td>
+      <td>63.12</td>
+      <td>5.02</td>
+      <td>789</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58202</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>63.31</td>
+      <td>5.01</td>
+      <td>357</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106768" target="_blank" rel="noopener noreferrer"><img src="img/Culber_and_Stamets,_Star-Crossed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Culber and Stamets, Star-Crossed.html" target="_blank" rel="noopener noreferrer">Culber and Stamets, Star-Crossed</a></td>
+      <td>7.07</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89007</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.15</td>
+      <td>63.15</td>
+      <td>5.00</td>
+      <td>1186</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87482</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.75</td>
+      <td>63.71</td>
+      <td>4.96</td>
+      <td>1309</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55457</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.95</td>
+      <td>62.89</td>
+      <td>4.94</td>
+      <td>714</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106759" target="_blank" rel="noopener noreferrer"><img src="img/Adversary_by_Algorithm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adversary by Algorithm.html" target="_blank" rel="noopener noreferrer">Adversary by Algorithm</a></td>
+      <td>5.37</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>90532</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.95</td>
+      <td>62.88</td>
+      <td>4.93</td>
+      <td>361</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106875" target="_blank" rel="noopener noreferrer"><img src="img/Steam_Vents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Steam Vents.html" target="_blank" rel="noopener noreferrer">Steam Vents</a></td>
+      <td>5.84</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>63692</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.95</td>
+      <td>61.82</td>
+      <td>4.87</td>
+      <td>351</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106786" target="_blank" rel="noopener noreferrer"><img src="img/Neelix,_Moral_Support.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Neelix, Moral Support.html" target="_blank" rel="noopener noreferrer">Neelix, Moral Support</a></td>
+      <td>7.70</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82907</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.35</td>
+      <td>64.12</td>
+      <td>4.77</td>
+      <td>131</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106850" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Enterprise-D,_Galaxy-Class.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Enterprise-D, Galaxy-Class.html" target="_blank" rel="noopener noreferrer">U.S.S. Enterprise-D, Galaxy-Class</a></td>
+      <td>1.20</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>57592</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.00</td>
+      <td>62.70</td>
+      <td>4.70</td>
+      <td>1606</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49357</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.45</td>
+      <td>63.11</td>
+      <td>4.66</td>
+      <td>534</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86872</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.15</td>
+      <td>61.67</td>
+      <td>4.52</td>
+      <td>300</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td>6.17</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>77417</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.65</td>
+      <td>63.98</td>
+      <td>4.33</td>
+      <td>744</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106832" target="_blank" rel="noopener noreferrer"><img src="img/Vash,_Freelance_Archaeologist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vash, Freelance Archaeologist.html" target="_blank" rel="noopener noreferrer">Vash, Freelance Archaeologist</a></td>
+      <td>4.33</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56067</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.35</td>
+      <td>62.67</td>
+      <td>4.32</td>
+      <td>2403</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86567</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.45</td>
+      <td>61.76</td>
+      <td>4.31</td>
+      <td>102</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106862" target="_blank" rel="noopener noreferrer"><img src="img/Godless_Shrine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Godless Shrine.html" target="_blank" rel="noopener noreferrer">Godless Shrine</a></td>
+      <td>5.97</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>21907</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.95</td>
+      <td>61.24</td>
+      <td>4.29</td>
+      <td>1522</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67657</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.70</td>
+      <td>62.94</td>
+      <td>4.24</td>
+      <td>823</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49967</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.05</td>
+      <td>63.26</td>
+      <td>4.21</td>
+      <td>773</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60337</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.00</td>
+      <td>61.18</td>
+      <td>4.18</td>
+      <td>1525</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89922</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.75</td>
+      <td>61.78</td>
+      <td>4.03</td>
+      <td>314</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106873" target="_blank" rel="noopener noreferrer"><img src="img/Spatial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spatial Anomaly.html" target="_blank" rel="noopener noreferrer">Spatial Anomaly</a></td>
+      <td>8.37</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66742</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.40</td>
+      <td>63.42</td>
+      <td>4.02</td>
+      <td>2441</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47222</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.30</td>
+      <td>64.31</td>
+      <td>4.01</td>
+      <td>297</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60642</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.45</td>
+      <td>62.44</td>
+      <td>3.99</td>
+      <td>1166</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88397</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.05</td>
+      <td>61.97</td>
+      <td>3.92</td>
+      <td>631</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83517</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.45</td>
+      <td>62.35</td>
+      <td>3.90</td>
+      <td>1466</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91447</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>62.16</td>
+      <td>3.86</td>
+      <td>296</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106878" target="_blank" rel="noopener noreferrer"><img src="img/Temple_Garden.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temple Garden.html" target="_blank" rel="noopener noreferrer">Temple Garden</a></td>
+      <td>5.94</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>75892</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.55</td>
+      <td>59.40</td>
+      <td>3.85</td>
+      <td>133</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106827" target="_blank" rel="noopener noreferrer"><img src="img/Phlox,_Unorthodox_Doctor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Phlox, Unorthodox Doctor.html" target="_blank" rel="noopener noreferrer">Phlox, Unorthodox Doctor</a></td>
+      <td>7.24</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46002</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.10</td>
+      <td>60.94</td>
+      <td>3.84</td>
+      <td>955</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15502</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.40</td>
+      <td>62.23</td>
+      <td>3.83</td>
+      <td>1284</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52102</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.70</td>
+      <td>61.51</td>
+      <td>3.81</td>
+      <td>252</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70097</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.45</td>
+      <td>63.15</td>
+      <td>3.70</td>
+      <td>445</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106808" target="_blank" rel="noopener noreferrer"><img src="img/Dal_R'El,_Augment_Orphan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dal R'El, Augment Orphan.html" target="_blank" rel="noopener noreferrer">Dal R'El, Augment Orphan</a></td>
+      <td>5.29</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14282</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.75</td>
+      <td>60.38</td>
+      <td>3.63</td>
+      <td>159</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106624" target="_blank" rel="noopener noreferrer"><img src="img/The_Caretaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Caretaker.html" target="_blank" rel="noopener noreferrer">The Caretaker</a></td>
+      <td>2.68</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>65217</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.60</td>
+      <td>62.18</td>
+      <td>3.58</td>
+      <td>928</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106791" target="_blank" rel="noopener noreferrer"><img src="img/Species_8472.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Species 8472.html" target="_blank" rel="noopener noreferrer">Species 8472</a></td>
+      <td>4.73</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>84127</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.45</td>
+      <td>60.91</td>
+      <td>3.46</td>
+      <td>486</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63082</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.60</td>
+      <td>61.95</td>
+      <td>3.35</td>
+      <td>1950</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79552</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.10</td>
+      <td>60.42</td>
+      <td>3.32</td>
+      <td>528</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22212</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.20</td>
+      <td>59.38</td>
+      <td>3.18</td>
+      <td>160</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106650" target="_blank" rel="noopener noreferrer"><img src="img/Melkotian_Adjudicator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Melkotian Adjudicator.html" target="_blank" rel="noopener noreferrer">Melkotian Adjudicator</a></td>
+      <td>10.34</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42952</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.20</td>
+      <td>62.30</td>
+      <td>3.10</td>
+      <td>191</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25262</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.70</td>
+      <td>60.71</td>
+      <td>3.01</td>
+      <td>840</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24652</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.25</td>
+      <td>60.15</td>
+      <td>2.90</td>
+      <td>946</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>90837</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.05</td>
+      <td>61.94</td>
+      <td>2.89</td>
+      <td>310</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106876" target="_blank" rel="noopener noreferrer"><img src="img/Stomping_Ground.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stomping Ground.html" target="_blank" rel="noopener noreferrer">Stomping Ground</a></td>
+      <td>5.19</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>72232</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.35</td>
+      <td>59.18</td>
+      <td>2.83</td>
+      <td>196</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106815" target="_blank" rel="noopener noreferrer"><img src="img/Gray_and_Adira,_Forever_Joined.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gray and Adira, Forever Joined.html" target="_blank" rel="noopener noreferrer">Gray and Adira, Forever Joined</a></td>
+      <td>7.10</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16417</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.70</td>
+      <td>59.50</td>
+      <td>2.80</td>
+      <td>363</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106631" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Saboteur.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Saboteur.html" target="_blank" rel="noopener noreferrer">Dominion Saboteur</a></td>
+      <td>8.50</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19772</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.30</td>
+      <td>59.09</td>
+      <td>2.79</td>
+      <td>1325</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62472</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.60</td>
+      <td>61.34</td>
+      <td>2.74</td>
+      <td>714</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106782" target="_blank" rel="noopener noreferrer"><img src="img/Jake_Sisko,_War_Correspondent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jake Sisko, War Correspondent.html" target="_blank" rel="noopener noreferrer">Jake Sisko, War Correspondent</a></td>
+      <td>4.95</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92972</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.45</td>
+      <td>61.10</td>
+      <td>2.65</td>
+      <td>347</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106883" target="_blank" rel="noopener noreferrer"><img src="img/Watery_Grave.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Watery Grave.html" target="_blank" rel="noopener noreferrer">Watery Grave</a></td>
+      <td>5.59</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>56372</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.65</td>
+      <td>60.22</td>
+      <td>2.57</td>
+      <td>181</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106762" target="_blank" rel="noopener noreferrer"><img src="img/Branching_Timeline.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Branching Timeline.html" target="_blank" rel="noopener noreferrer">Branching Timeline</a></td>
+      <td>6.68</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>69792</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.40</td>
+      <td>60.92</td>
+      <td>2.52</td>
+      <td>412</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54237</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.60</td>
+      <td>63.11</td>
+      <td>2.51</td>
+      <td>309</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60947</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.55</td>
+      <td>58.04</td>
+      <td>2.49</td>
+      <td>143</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106777" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Device.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Device.html" target="_blank" rel="noopener noreferrer">Genesis Device</a></td>
+      <td>5.82</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>13367</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.90</td>
+      <td>60.34</td>
+      <td>2.44</td>
+      <td>116</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106621" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Excelsior,_Cutting_Edge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Excelsior, Cutting Edge.html" target="_blank" rel="noopener noreferrer">U.S.S. Excelsior, Cutting Edge</a></td>
+      <td>3.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59117</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.35</td>
+      <td>60.77</td>
+      <td>2.42</td>
+      <td>1351</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62777</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.45</td>
+      <td>61.86</td>
+      <td>2.41</td>
+      <td>236</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106783" target="_blank" rel="noopener noreferrer"><img src="img/MACO_Strike_Team.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//MACO Strike Team.html" target="_blank" rel="noopener noreferrer">MACO Strike Team</a></td>
+      <td>2.72</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>30447</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.25</td>
+      <td>59.63</td>
+      <td>2.38</td>
+      <td>109</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106677" target="_blank" rel="noopener noreferrer"><img src="img/Commander_Raffi_Musiker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Commander Raffi Musiker.html" target="_blank" rel="noopener noreferrer">Commander Raffi Musiker</a></td>
+      <td>6.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27092</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.00</td>
+      <td>61.36</td>
+      <td>2.36</td>
+      <td>295</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106666" target="_blank" rel="noopener noreferrer"><img src="img/Wesley_Crusher,_Starfleet_Cadet.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wesley Crusher, Starfleet Cadet.html" target="_blank" rel="noopener noreferrer">Wesley Crusher, Starfleet Cadet</a></td>
+      <td>2.75</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18857</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.05</td>
+      <td>58.33</td>
+      <td>2.28</td>
+      <td>240</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106639" target="_blank" rel="noopener noreferrer"><img src="img/Highly_Illogical.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Highly Illogical.html" target="_blank" rel="noopener noreferrer">Highly Illogical</a></td>
+      <td>9.38</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67047</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.55</td>
+      <td>57.76</td>
+      <td>2.21</td>
+      <td>116</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td>10.18</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68572</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.05</td>
+      <td>60.16</td>
+      <td>2.11</td>
+      <td>1092</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37767</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.55</td>
+      <td>59.57</td>
+      <td>2.02</td>
+      <td>141</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>252</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.75</td>
+      <td>57.69</td>
+      <td>1.94</td>
+      <td>104</td>
+      <td>51.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106578" target="_blank" rel="noopener noreferrer"><img src="img/70,000_Light-Years_from_Home.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//70,000 Light-Years from Home.html" target="_blank" rel="noopener noreferrer">70,000 Light-Years from Home</a></td>
+      <td>4.80</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7877</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.25</td>
+      <td>60.19</td>
+      <td>1.94</td>
+      <td>103</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87787</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.30</td>
+      <td>60.23</td>
+      <td>1.93</td>
+      <td>347</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106866" target="_blank" rel="noopener noreferrer"><img src="img/Overgrown_Tomb.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Overgrown Tomb.html" target="_blank" rel="noopener noreferrer">Overgrown Tomb</a></td>
+      <td>5.22</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>87177</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.70</td>
+      <td>60.41</td>
+      <td>1.71</td>
+      <td>293</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106864" target="_blank" rel="noopener noreferrer"><img src="img/Ni'Var_Science_Academy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ni'Var Science Academy.html" target="_blank" rel="noopener noreferrer">Ni'Var Science Academy</a></td>
+      <td>5.24</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>25567</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.35</td>
+      <td>58.03</td>
+      <td>1.68</td>
+      <td>946</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71622</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.10</td>
+      <td>59.78</td>
+      <td>1.68</td>
+      <td>808</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106813" target="_blank" rel="noopener noreferrer"><img src="img/D'Vana_Tendi,_Optimistic_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Vana Tendi, Optimistic Ensign.html" target="_blank" rel="noopener noreferrer">D'Vana Tendi, Optimistic Ensign</a></td>
+      <td>7.28</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15197</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.10</td>
+      <td>58.73</td>
+      <td>1.63</td>
+      <td>664</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83822</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.35</td>
+      <td>58.95</td>
+      <td>1.60</td>
+      <td>190</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106853" target="_blank" rel="noopener noreferrer"><img src="img/Artificial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Artificial Anomaly.html" target="_blank" rel="noopener noreferrer">Artificial Anomaly</a></td>
+      <td>9.15</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22822</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>59.05</td>
+      <td>60.62</td>
+      <td>1.57</td>
+      <td>353</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106652" target="_blank" rel="noopener noreferrer"><img src="img/Nyota_Uhura,_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nyota Uhura, Communications.html" target="_blank" rel="noopener noreferrer">Nyota Uhura, Communications</a></td>
+      <td>3.43</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>77112</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.30</td>
+      <td>61.61</td>
+      <td>1.31</td>
+      <td>9178</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55152</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>61.85</td>
+      <td>63.10</td>
+      <td>1.25</td>
+      <td>168</td>
+      <td>63.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106758" target="_blank" rel="noopener noreferrer"><img src="img/The_Wrath_of_Khan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Wrath of Khan.html" target="_blank" rel="noopener noreferrer">The Wrath of Khan</a></td>
+      <td>1.58</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64912</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.35</td>
+      <td>58.40</td>
+      <td>1.05</td>
+      <td>1060</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88702</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.60</td>
+      <td>59.52</td>
+      <td>0.92</td>
+      <td>126</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106869" target="_blank" rel="noopener noreferrer"><img src="img/Quark's_Bar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Quark's Bar.html" target="_blank" rel="noopener noreferrer">Quark's Bar</a></td>
+      <td>5.65</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>89617</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.90</td>
+      <td>58.18</td>
+      <td>0.28</td>
+      <td>110</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106872" target="_blank" rel="noopener noreferrer"><img src="img/Sacred_Foundry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sacred Foundry.html" target="_blank" rel="noopener noreferrer">Sacred Foundry</a></td>
+      <td>6.14</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>25872</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.60</td>
+      <td>56.84</td>
+      <td>0.24</td>
+      <td>431</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15807</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.90</td>
+      <td>57.82</td>
+      <td>-0.08</td>
+      <td>531</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23432</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.25</td>
+      <td>56.15</td>
+      <td>-0.10</td>
+      <td>130</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td>3.22</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>59422</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.75</td>
+      <td>56.48</td>
+      <td>-0.27</td>
+      <td>347</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106772" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Supervisor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Supervisor.html" target="_blank" rel="noopener noreferrer">Dominion Supervisor</a></td>
+      <td>9.46</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46307</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.80</td>
+      <td>56.32</td>
+      <td>-0.48</td>
+      <td>277</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49662</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.60</td>
+      <td>57.87</td>
+      <td>-0.73</td>
+      <td>178</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58507</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.85</td>
+      <td>55.94</td>
+      <td>-0.91</td>
+      <td>143</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106769" target="_blank" rel="noopener noreferrer"><img src="img/Dathon_and_Picard_at_El-Adrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dathon and Picard at El-Adrel.html" target="_blank" rel="noopener noreferrer">Dathon and Picard at El-Adrel</a></td>
+      <td>11.39</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>76502</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>55.55</td>
+      <td>54.62</td>
+      <td>-0.93</td>
+      <td>119</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106829" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine.html" target="_blank" rel="noopener noreferrer">Seven of Nine</a></td>
+      <td>6.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92362</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.70</td>
+      <td>56.43</td>
+      <td>-1.27</td>
+      <td>140</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106881" target="_blank" rel="noopener noreferrer"><img src="img/The_Unicomplex.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Unicomplex.html" target="_blank" rel="noopener noreferrer">The Unicomplex</a></td>
+      <td>4.36</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64607</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.60</td>
+      <td>54.72</td>
+      <td>-1.88</td>
+      <td>254</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106789" target="_blank" rel="noopener noreferrer"><img src="img/Saru,_Unthreatened.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saru, Unthreatened.html" target="_blank" rel="noopener noreferrer">Saru, Unthreatened</a></td>
+      <td>8.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61862</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.75</td>
+      <td>54.37</td>
+      <td>-3.38</td>
+      <td>160</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td>11.34</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43562</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>58.35</td>
+      <td>54.46</td>
+      <td>-3.89</td>
+      <td>101</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106720" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Michael_Burnham.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Michael Burnham.html" target="_blank" rel="noopener noreferrer">Captain Michael Burnham</a></td>
+      <td>5.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54542</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>60.70</td>
+      <td>56.52</td>
+      <td>-4.18</td>
+      <td>115</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106756" target="_blank" rel="noopener noreferrer"><img src="img/Will_Riker,_First_in_the_Field.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Will Riker, First in the Field.html" target="_blank" rel="noopener noreferrer">Will Riker, First in the Field</a></td>
+      <td>2.24</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>17942</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>57.00</td>
+      <td>52.53</td>
+      <td>-4.47</td>
+      <td>396</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20382</th>
+      <td>uncommon</td>
+      <td>UG</td>
+      <td>5.6</td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.3</td>
+      <td>56.60</td>
+      <td>49.68</td>
+      <td>-6.92</td>
+      <td>155</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td>7.52</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

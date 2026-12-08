@@ -1,0 +1,1442 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>10110</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.25</td>
+      <td>59.43</td>
+      <td>10.18</td>
+      <td>106</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83005</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.95</td>
+      <td>56.00</td>
+      <td>7.05</td>
+      <td>175</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6450</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.05</td>
+      <td>55.49</td>
+      <td>4.44</td>
+      <td>164</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49150</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.20</td>
+      <td>55.50</td>
+      <td>4.30</td>
+      <td>373</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23225</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.00</td>
+      <td>53.04</td>
+      <td>4.04</td>
+      <td>115</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td>3.22</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>39390</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.50</td>
+      <td>52.99</td>
+      <td>3.49</td>
+      <td>117</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50980</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.30</td>
+      <td>53.55</td>
+      <td>3.25</td>
+      <td>155</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106745" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Impulse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Impulse.html" target="_blank" rel="noopener noreferrer">Reckless Impulse</a></td>
+      <td>10.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52810</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.00</td>
+      <td>52.88</td>
+      <td>2.88</td>
+      <td>295</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106751" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Analyst.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Analyst.html" target="_blank" rel="noopener noreferrer">Tal Shiar Analyst</a></td>
+      <td>9.77</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7670</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.00</td>
+      <td>53.64</td>
+      <td>2.64</td>
+      <td>110</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41525</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.45</td>
+      <td>54.01</td>
+      <td>2.56</td>
+      <td>287</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106714" target="_blank" rel="noopener noreferrer"><img src="img/Academy_Instructor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Academy Instructor.html" target="_blank" rel="noopener noreferrer">Academy Instructor</a></td>
+      <td>4.91</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46710</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>52.70</td>
+      <td>55.15</td>
+      <td>2.45</td>
+      <td>165</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76600</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>52.85</td>
+      <td>55.16</td>
+      <td>2.31</td>
+      <td>417</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14685</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>53.10</td>
+      <td>55.25</td>
+      <td>2.15</td>
+      <td>219</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21700</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.70</td>
+      <td>51.71</td>
+      <td>2.01</td>
+      <td>615</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>82395</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.45</td>
+      <td>53.45</td>
+      <td>2.00</td>
+      <td>116</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92460</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.40</td>
+      <td>52.17</td>
+      <td>1.77</td>
+      <td>207</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83920</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.20</td>
+      <td>51.89</td>
+      <td>1.69</td>
+      <td>106</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46100</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.55</td>
+      <td>51.01</td>
+      <td>1.46</td>
+      <td>149</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49760</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.80</td>
+      <td>53.23</td>
+      <td>1.43</td>
+      <td>387</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2180</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.70</td>
+      <td>51.06</td>
+      <td>1.36</td>
+      <td>141</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16820</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.75</td>
+      <td>51.86</td>
+      <td>1.11</td>
+      <td>295</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15600</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.65</td>
+      <td>51.70</td>
+      <td>1.05</td>
+      <td>294</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54030</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>53.35</td>
+      <td>54.37</td>
+      <td>1.02</td>
+      <td>206</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89105</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.05</td>
+      <td>51.98</td>
+      <td>0.93</td>
+      <td>227</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17125</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>52.15</td>
+      <td>53.04</td>
+      <td>0.89</td>
+      <td>181</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14380</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.15</td>
+      <td>48.82</td>
+      <td>0.67</td>
+      <td>338</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106625" target="_blank" rel="noopener noreferrer"><img src="img/Cetacean_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cetacean Ops.html" target="_blank" rel="noopener noreferrer">Cetacean Ops</a></td>
+      <td>11.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55860</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.10</td>
+      <td>51.69</td>
+      <td>0.59</td>
+      <td>118</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15295</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.15</td>
+      <td>51.69</td>
+      <td>0.54</td>
+      <td>590</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16515</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.65</td>
+      <td>48.96</td>
+      <td>0.31</td>
+      <td>192</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25665</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.35</td>
+      <td>49.60</td>
+      <td>0.25</td>
+      <td>250</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51895</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.45</td>
+      <td>50.57</td>
+      <td>0.12</td>
+      <td>263</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88190</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.80</td>
+      <td>50.81</td>
+      <td>0.01</td>
+      <td>124</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13770</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>45.80</td>
+      <td>45.77</td>
+      <td>-0.03</td>
+      <td>2137</td>
+      <td>45.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td>8.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24445</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.00</td>
+      <td>49.91</td>
+      <td>-0.09</td>
+      <td>531</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78430</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.80</td>
+      <td>50.32</td>
+      <td>-0.48</td>
+      <td>155</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31765</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.00</td>
+      <td>50.52</td>
+      <td>-0.48</td>
+      <td>194</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17430</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.95</td>
+      <td>48.44</td>
+      <td>-0.51</td>
+      <td>128</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106635" target="_blank" rel="noopener noreferrer"><img src="img/Enterprise_NX-01.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enterprise NX-01.html" target="_blank" rel="noopener noreferrer">Enterprise NX-01</a></td>
+      <td>7.48</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21395</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.05</td>
+      <td>50.43</td>
+      <td>-0.62</td>
+      <td>694</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25055</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.45</td>
+      <td>49.78</td>
+      <td>-0.67</td>
+      <td>450</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72025</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.10</td>
+      <td>48.42</td>
+      <td>-0.68</td>
+      <td>190</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106815" target="_blank" rel="noopener noreferrer"><img src="img/Gray_and_Adira,_Forever_Joined.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gray and Adira, Forever Joined.html" target="_blank" rel="noopener noreferrer">Gray and Adira, Forever Joined</a></td>
+      <td>7.10</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42135</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.25</td>
+      <td>50.53</td>
+      <td>-0.72</td>
+      <td>283</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86055</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.25</td>
+      <td>50.46</td>
+      <td>-0.79</td>
+      <td>218</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>83310</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.20</td>
+      <td>50.14</td>
+      <td>-1.06</td>
+      <td>363</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22920</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.40</td>
+      <td>48.93</td>
+      <td>-1.47</td>
+      <td>701</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18040</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.70</td>
+      <td>48.91</td>
+      <td>-1.79</td>
+      <td>597</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19870</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.85</td>
+      <td>49.65</td>
+      <td>-2.20</td>
+      <td>568</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37255</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.30</td>
+      <td>49.00</td>
+      <td>-2.30</td>
+      <td>100</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45795</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.85</td>
+      <td>47.42</td>
+      <td>-2.43</td>
+      <td>329</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52200</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.70</td>
+      <td>47.68</td>
+      <td>-3.02</td>
+      <td>151</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26275</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.95</td>
+      <td>47.92</td>
+      <td>-3.03</td>
+      <td>192</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>85140</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.70</td>
+      <td>48.57</td>
+      <td>-3.13</td>
+      <td>140</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38170</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.00</td>
+      <td>46.81</td>
+      <td>-3.19</td>
+      <td>141</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17735</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.75</td>
+      <td>45.85</td>
+      <td>-3.90</td>
+      <td>301</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18650</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.80</td>
+      <td>44.86</td>
+      <td>-3.94</td>
+      <td>214</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106639" target="_blank" rel="noopener noreferrer"><img src="img/Highly_Illogical.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Highly Illogical.html" target="_blank" rel="noopener noreferrer">Highly Illogical</a></td>
+      <td>9.38</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>50675</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.55</td>
+      <td>46.43</td>
+      <td>-4.12</td>
+      <td>196</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106744" target="_blank" rel="noopener noreferrer"><img src="img/Ravenous_Cosmozoan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ravenous Cosmozoan.html" target="_blank" rel="noopener noreferrer">Ravenous Cosmozoan</a></td>
+      <td>7.68</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69585</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.15</td>
+      <td>46.99</td>
+      <td>-4.16</td>
+      <td>183</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48845</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.15</td>
+      <td>46.90</td>
+      <td>-4.25</td>
+      <td>113</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14990</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.85</td>
+      <td>45.00</td>
+      <td>-4.85</td>
+      <td>280</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34510</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.45</td>
+      <td>46.36</td>
+      <td>-5.09</td>
+      <td>261</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39695</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.05</td>
+      <td>44.83</td>
+      <td>-5.22</td>
+      <td>116</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68060</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>52.05</td>
+      <td>46.73</td>
+      <td>-5.32</td>
+      <td>107</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>76295</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.30</td>
+      <td>42.86</td>
+      <td>-5.44</td>
+      <td>105</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106829" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine.html" target="_blank" rel="noopener noreferrer">Seven of Nine</a></td>
+      <td>6.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91850</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.30</td>
+      <td>44.79</td>
+      <td>-5.51</td>
+      <td>326</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89715</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.50</td>
+      <td>44.92</td>
+      <td>-5.58</td>
+      <td>118</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106873" target="_blank" rel="noopener noreferrer"><img src="img/Spatial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spatial Anomaly.html" target="_blank" rel="noopener noreferrer">Spatial Anomaly</a></td>
+      <td>8.37</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20175</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.35</td>
+      <td>43.75</td>
+      <td>-5.60</td>
+      <td>128</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td>7.52</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22005</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>48.95</td>
+      <td>43.15</td>
+      <td>-5.80</td>
+      <td>197</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106650" target="_blank" rel="noopener noreferrer"><img src="img/Melkotian_Adjudicator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Melkotian Adjudicator.html" target="_blank" rel="noopener noreferrer">Melkotian Adjudicator</a></td>
+      <td>10.34</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19260</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>50.85</td>
+      <td>44.72</td>
+      <td>-6.13</td>
+      <td>161</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19565</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.05</td>
+      <td>42.09</td>
+      <td>-6.96</td>
+      <td>430</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32375</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>51.75</td>
+      <td>42.19</td>
+      <td>-9.56</td>
+      <td>128</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25360</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.99</td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>45.8</td>
+      <td>49.10</td>
+      <td>39.42</td>
+      <td>-9.68</td>
+      <td>104</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

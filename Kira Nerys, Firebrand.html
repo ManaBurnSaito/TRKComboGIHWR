@@ -1,0 +1,834 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>10610</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.45</td>
+      <td>59.41</td>
+      <td>4.96</td>
+      <td>170</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106612" target="_blank" rel="noopener noreferrer"><img src="img/Shields_Up!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shields Up!.html" target="_blank" rel="noopener noreferrer">Shields Up!</a></td>
+      <td>9.20</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49040</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.85</td>
+      <td>60.00</td>
+      <td>4.15</td>
+      <td>170</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47515</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.80</td>
+      <td>59.38</td>
+      <td>3.58</td>
+      <td>128</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106733" target="_blank" rel="noopener noreferrer"><img src="img/La'An_Noonien-Singh,_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//La'An Noonien-Singh, Security.html" target="_blank" rel="noopener noreferrer">La'An Noonien-Singh, Security</a></td>
+      <td>4.99</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42940</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.65</td>
+      <td>60.15</td>
+      <td>3.50</td>
+      <td>271</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11525</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.65</td>
+      <td>57.59</td>
+      <td>2.94</td>
+      <td>290</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42025</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.95</td>
+      <td>57.04</td>
+      <td>2.09</td>
+      <td>142</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106715" target="_blank" rel="noopener noreferrer"><img src="img/Beckett_Mariner,_Impetuous_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Beckett Mariner, Impetuous Ensign.html" target="_blank" rel="noopener noreferrer">Beckett Mariner, Impetuous Ensign</a></td>
+      <td>5.53</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47210</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.75</td>
+      <td>59.65</td>
+      <td>1.90</td>
+      <td>114</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49650</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.05</td>
+      <td>57.79</td>
+      <td>1.74</td>
+      <td>199</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42330</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.95</td>
+      <td>57.20</td>
+      <td>1.25</td>
+      <td>250</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6645</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.75</td>
+      <td>56.83</td>
+      <td>1.08</td>
+      <td>271</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49955</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.50</td>
+      <td>57.44</td>
+      <td>0.94</td>
+      <td>242</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8780</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.40</td>
+      <td>55.17</td>
+      <td>0.77</td>
+      <td>116</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106606" target="_blank" rel="noopener noreferrer"><img src="img/Picard,_Leading_by_Example.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Picard, Leading by Example.html" target="_blank" rel="noopener noreferrer">Picard, Leading by Example</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52395</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.40</td>
+      <td>55.84</td>
+      <td>0.44</td>
+      <td>154</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77710</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.00</td>
+      <td>53.97</td>
+      <td>-0.03</td>
+      <td>126</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106833" target="_blank" rel="noopener noreferrer"><img src="img/Worf,_Honor-Bound_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Worf, Honor-Bound Warrior.html" target="_blank" rel="noopener noreferrer">Worf, Honor-Bound Warrior</a></td>
+      <td>6.44</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52090</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.15</td>
+      <td>54.91</td>
+      <td>-0.24</td>
+      <td>224</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6340</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.75</td>
+      <td>56.35</td>
+      <td>-0.40</td>
+      <td>126</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106598" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Janeway.html" target="_blank" rel="noopener noreferrer">Hologram Janeway</a></td>
+      <td>3.45</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>73745</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.20</td>
+      <td>54.78</td>
+      <td>-0.42</td>
+      <td>230</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106820" target="_blank" rel="noopener noreferrer"><img src="img/Kirk,_Commanding_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirk, Commanding Officer.html" target="_blank" rel="noopener noreferrer">Kirk, Commanding Officer</a></td>
+      <td>6.70</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1460</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.60</td>
+      <td>55.05</td>
+      <td>-0.55</td>
+      <td>109</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106582" target="_blank" rel="noopener noreferrer"><img src="img/Brad_Boimler,_Eager_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brad Boimler, Eager Ensign.html" target="_blank" rel="noopener noreferrer">Brad Boimler, Eager Ensign</a></td>
+      <td>5.06</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>73440</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.20</td>
+      <td>54.50</td>
+      <td>-0.70</td>
+      <td>1255</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td>5.42</td>
+      <td>WR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>7865</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.70</td>
+      <td>54.22</td>
+      <td>-1.48</td>
+      <td>166</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2375</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.40</td>
+      <td>52.85</td>
+      <td>-1.55</td>
+      <td>193</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54225</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>58.05</td>
+      <td>56.44</td>
+      <td>-1.61</td>
+      <td>101</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8475</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.80</td>
+      <td>51.97</td>
+      <td>-1.83</td>
+      <td>127</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106605" target="_blank" rel="noopener noreferrer"><img src="img/Pet_Sehlat.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pet Sehlat.html" target="_blank" rel="noopener noreferrer">Pet Sehlat</a></td>
+      <td>10.94</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44465</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.20</td>
+      <td>52.80</td>
+      <td>-2.40</td>
+      <td>161</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46905</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.40</td>
+      <td>55.00</td>
+      <td>-2.40</td>
+      <td>100</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>84115</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.90</td>
+      <td>52.36</td>
+      <td>-2.54</td>
+      <td>212</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10305</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.95</td>
+      <td>51.40</td>
+      <td>-2.55</td>
+      <td>107</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48125</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.95</td>
+      <td>55.24</td>
+      <td>-2.71</td>
+      <td>105</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49345</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.90</td>
+      <td>53.01</td>
+      <td>-2.89</td>
+      <td>249</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52700</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.00</td>
+      <td>51.35</td>
+      <td>-3.65</td>
+      <td>111</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106750" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Security.html" target="_blank" rel="noopener noreferrer">Starfleet Security</a></td>
+      <td>10.06</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45990</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.55</td>
+      <td>50.29</td>
+      <td>-4.26</td>
+      <td>173</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12745</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.90</td>
+      <td>49.52</td>
+      <td>-5.38</td>
+      <td>105</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106619" target="_blank" rel="noopener noreferrer"><img src="img/Una_Chin-Riley,_Number_One.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Una Chin-Riley, Number One.html" target="_blank" rel="noopener noreferrer">Una Chin-Riley, Number One</a></td>
+      <td>7.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5120</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.15</td>
+      <td>48.60</td>
+      <td>-5.55</td>
+      <td>107</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106594" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Field_Medic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Field Medic.html" target="_blank" rel="noopener noreferrer">Federation Field Medic</a></td>
+      <td>10.04</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6035</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.70</td>
+      <td>50.00</td>
+      <td>-5.70</td>
+      <td>114</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106597" target="_blank" rel="noopener noreferrer"><img src="img/Ghost_of_Illyria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ghost of Illyria.html" target="_blank" rel="noopener noreferrer">Ghost of Illyria</a></td>
+      <td>5.44</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46295</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.25</td>
+      <td>48.51</td>
+      <td>-5.74</td>
+      <td>134</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13660</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.85</td>
+      <td>47.33</td>
+      <td>-6.52</td>
+      <td>131</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106622" target="_blank" rel="noopener noreferrer"><img src="img/Vexing_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vexing Drone.html" target="_blank" rel="noopener noreferrer">Vexing Drone</a></td>
+      <td>9.28</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5730</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.05</td>
+      <td>47.13</td>
+      <td>-6.92</td>
+      <td>174</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51785</th>
+      <td>rare</td>
+      <td>WR</td>
+      <td>5.42</td>
+      <td><a href=".//Kira Nerys, Firebrand.html" target="_blank" rel="noopener noreferrer">Kira Nerys, Firebrand</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106819" target="_blank" rel="noopener noreferrer"><img src="img/Kira_Nerys,_Firebrand.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.05</td>
+      <td>44.95</td>
+      <td>-11.10</td>
+      <td>109</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106747" target="_blank" rel="noopener noreferrer"><img src="img/Sarcophagus,_Ship_of_the_Dead.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarcophagus, Ship of the Dead.html" target="_blank" rel="noopener noreferrer">Sarcophagus, Ship of the Dead</a></td>
+      <td>4.09</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

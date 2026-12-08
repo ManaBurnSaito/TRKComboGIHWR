@@ -1,0 +1,2221 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1422</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.60</td>
+      <td>66.90</td>
+      <td>11.30</td>
+      <td>145</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106582" target="_blank" rel="noopener noreferrer"><img src="img/Brad_Boimler,_Eager_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brad Boimler, Eager Ensign.html" target="_blank" rel="noopener noreferrer">Brad Boimler, Eager Ensign</a></td>
+      <td>5.06</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6302</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.75</td>
+      <td>65.96</td>
+      <td>9.21</td>
+      <td>141</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106598" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Janeway.html" target="_blank" rel="noopener noreferrer">Hologram Janeway</a></td>
+      <td>3.45</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70047</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.90</td>
+      <td>65.68</td>
+      <td>8.78</td>
+      <td>303</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106808" target="_blank" rel="noopener noreferrer"><img src="img/Dal_R'El,_Augment_Orphan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dal R'El, Augment Orphan.html" target="_blank" rel="noopener noreferrer">Dal R'El, Augment Orphan</a></td>
+      <td>5.29</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48087</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.95</td>
+      <td>65.69</td>
+      <td>7.74</td>
+      <td>239</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65167</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.05</td>
+      <td>63.01</td>
+      <td>6.96</td>
+      <td>219</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106791" target="_blank" rel="noopener noreferrer"><img src="img/Species_8472.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Species 8472.html" target="_blank" rel="noopener noreferrer">Species 8472</a></td>
+      <td>4.73</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21857</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.40</td>
+      <td>61.16</td>
+      <td>6.76</td>
+      <td>121</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21552</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.75</td>
+      <td>62.26</td>
+      <td>6.51</td>
+      <td>106</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49612</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.05</td>
+      <td>62.48</td>
+      <td>6.43</td>
+      <td>573</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47172</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.75</td>
+      <td>63.98</td>
+      <td>6.23</td>
+      <td>186</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10572</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.45</td>
+      <td>60.29</td>
+      <td>5.84</td>
+      <td>209</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106612" target="_blank" rel="noopener noreferrer"><img src="img/Shields_Up!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shields Up!.html" target="_blank" rel="noopener noreferrer">Shields Up!</a></td>
+      <td>9.20</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43817</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.25</td>
+      <td>60.92</td>
+      <td>5.67</td>
+      <td>238</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106721" target="_blank" rel="noopener noreferrer"><img src="img/Captain's_Tutelage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain's Tutelage.html" target="_blank" rel="noopener noreferrer">Captain's Tutelage</a></td>
+      <td>10.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49307</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.90</td>
+      <td>61.25</td>
+      <td>5.35</td>
+      <td>351</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69437</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.85</td>
+      <td>60.11</td>
+      <td>5.26</td>
+      <td>188</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106806" target="_blank" rel="noopener noreferrer"><img src="img/Cleveland_Booker,_Empath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cleveland Booker, Empath.html" target="_blank" rel="noopener noreferrer">Cleveland Booker, Empath</a></td>
+      <td>4.55</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41987</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.95</td>
+      <td>60.17</td>
+      <td>5.22</td>
+      <td>118</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106715" target="_blank" rel="noopener noreferrer"><img src="img/Beckett_Mariner,_Impetuous_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Beckett Mariner, Impetuous Ensign.html" target="_blank" rel="noopener noreferrer">Beckett Mariner, Impetuous Ensign</a></td>
+      <td>5.53</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>71267</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>58.15</td>
+      <td>63.19</td>
+      <td>5.04</td>
+      <td>163</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89872</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.20</td>
+      <td>60.14</td>
+      <td>4.94</td>
+      <td>148</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106873" target="_blank" rel="noopener noreferrer"><img src="img/Spatial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spatial Anomaly.html" target="_blank" rel="noopener noreferrer">Spatial Anomaly</a></td>
+      <td>8.37</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>85297</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.40</td>
+      <td>61.24</td>
+      <td>4.84</td>
+      <td>209</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19722</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.75</td>
+      <td>58.49</td>
+      <td>4.74</td>
+      <td>106</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42902</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.65</td>
+      <td>61.30</td>
+      <td>4.65</td>
+      <td>571</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85907</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.80</td>
+      <td>60.37</td>
+      <td>4.57</td>
+      <td>323</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46867</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.40</td>
+      <td>61.93</td>
+      <td>4.53</td>
+      <td>197</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>77367</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.10</td>
+      <td>61.48</td>
+      <td>4.38</td>
+      <td>244</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106832" target="_blank" rel="noopener noreferrer"><img src="img/Vash,_Freelance_Archaeologist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vash, Freelance Archaeologist.html" target="_blank" rel="noopener noreferrer">Vash, Freelance Archaeologist</a></td>
+      <td>4.33</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>44427</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.20</td>
+      <td>59.46</td>
+      <td>4.26</td>
+      <td>148</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62727</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.90</td>
+      <td>60.48</td>
+      <td>3.58</td>
+      <td>124</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106783" target="_blank" rel="noopener noreferrer"><img src="img/MACO_Strike_Team.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//MACO Strike Team.html" target="_blank" rel="noopener noreferrer">MACO Strike Team</a></td>
+      <td>2.72</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>66387</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.50</td>
+      <td>60.06</td>
+      <td>3.56</td>
+      <td>358</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106795" target="_blank" rel="noopener noreferrer"><img src="img/Syndicate_Liquidators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Syndicate Liquidators.html" target="_blank" rel="noopener noreferrer">Syndicate Liquidators</a></td>
+      <td>3.44</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49002</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.85</td>
+      <td>59.29</td>
+      <td>3.44</td>
+      <td>280</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55407</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.40</td>
+      <td>58.76</td>
+      <td>3.36</td>
+      <td>274</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106759" target="_blank" rel="noopener noreferrer"><img src="img/Adversary_by_Algorithm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adversary by Algorithm.html" target="_blank" rel="noopener noreferrer">Adversary by Algorithm</a></td>
+      <td>5.37</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61202</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>59.15</td>
+      <td>62.50</td>
+      <td>3.35</td>
+      <td>152</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106778" target="_blank" rel="noopener noreferrer"><img src="img/Holo-Engineer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Holo-Engineer.html" target="_blank" rel="noopener noreferrer">Holo-Engineer</a></td>
+      <td>1.67</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>71572</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.55</td>
+      <td>58.87</td>
+      <td>3.32</td>
+      <td>124</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106813" target="_blank" rel="noopener noreferrer"><img src="img/D'Vana_Tendi,_Optimistic_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Vana Tendi, Optimistic Ensign.html" target="_blank" rel="noopener noreferrer">D'Vana Tendi, Optimistic Ensign</a></td>
+      <td>7.28</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52662</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.00</td>
+      <td>58.10</td>
+      <td>3.10</td>
+      <td>105</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106750" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Security.html" target="_blank" rel="noopener noreferrer">Starfleet Security</a></td>
+      <td>10.06</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47477</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.80</td>
+      <td>58.90</td>
+      <td>3.10</td>
+      <td>146</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106733" target="_blank" rel="noopener noreferrer"><img src="img/La'An_Noonien-Singh,_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//La'An Noonien-Singh, Security.html" target="_blank" rel="noopener noreferrer">La'An Noonien-Singh, Security</a></td>
+      <td>4.99</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68217</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.75</td>
+      <td>59.76</td>
+      <td>3.01</td>
+      <td>820</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20027</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.55</td>
+      <td>59.50</td>
+      <td>2.95</td>
+      <td>200</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66082</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.60</td>
+      <td>59.53</td>
+      <td>2.93</td>
+      <td>425</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61507</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>58.20</td>
+      <td>61.02</td>
+      <td>2.82</td>
+      <td>413</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46257</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.25</td>
+      <td>57.02</td>
+      <td>2.77</td>
+      <td>228</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66692</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.85</td>
+      <td>59.61</td>
+      <td>2.76</td>
+      <td>973</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59982</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.10</td>
+      <td>59.76</td>
+      <td>2.66</td>
+      <td>164</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106774" target="_blank" rel="noopener noreferrer"><img src="img/Dr._Leonard__Bones__McCoy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dr. Leonard "Bones" McCoy.html" target="_blank" rel="noopener noreferrer">Dr. Leonard "Bones" McCoy</a></td>
+      <td>1.82</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>92007</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.00</td>
+      <td>57.46</td>
+      <td>2.46</td>
+      <td>503</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55712</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.95</td>
+      <td>59.38</td>
+      <td>2.43</td>
+      <td>325</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106760" target="_blank" rel="noopener noreferrer"><img src="img/Amok_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Amok Time.html" target="_blank" rel="noopener noreferrer">Amok Time</a></td>
+      <td>3.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>43512</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.80</td>
+      <td>58.00</td>
+      <td>2.20</td>
+      <td>150</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106720" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Michael_Burnham.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Michael Burnham.html" target="_blank" rel="noopener noreferrer">Captain Michael Burnham</a></td>
+      <td>5.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82552</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.15</td>
+      <td>58.33</td>
+      <td>2.18</td>
+      <td>168</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62422</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.05</td>
+      <td>58.14</td>
+      <td>2.09</td>
+      <td>301</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106782" target="_blank" rel="noopener noreferrer"><img src="img/Jake_Sisko,_War_Correspondent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jake Sisko, War Correspondent.html" target="_blank" rel="noopener noreferrer">Jake Sisko, War Correspondent</a></td>
+      <td>4.95</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34667</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.15</td>
+      <td>58.01</td>
+      <td>1.86</td>
+      <td>231</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49917</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.50</td>
+      <td>58.14</td>
+      <td>1.64</td>
+      <td>430</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81942</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.05</td>
+      <td>56.62</td>
+      <td>1.57</td>
+      <td>136</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106847" target="_blank" rel="noopener noreferrer"><img src="img/Tricorder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tricorder.html" target="_blank" rel="noopener noreferrer">Tricorder</a></td>
+      <td>10.57</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63337</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.10</td>
+      <td>57.65</td>
+      <td>1.55</td>
+      <td>340</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106785" target="_blank" rel="noopener noreferrer"><img src="img/Mugato.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mugato.html" target="_blank" rel="noopener noreferrer">Mugato</a></td>
+      <td>3.71</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>45952</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.55</td>
+      <td>55.99</td>
+      <td>1.44</td>
+      <td>309</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52052</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.15</td>
+      <td>56.46</td>
+      <td>1.31</td>
+      <td>418</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64862</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.80</td>
+      <td>56.11</td>
+      <td>1.31</td>
+      <td>622</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5082</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.15</td>
+      <td>55.45</td>
+      <td>1.30</td>
+      <td>202</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106594" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Field_Medic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Field Medic.html" target="_blank" rel="noopener noreferrer">Federation Field Medic</a></td>
+      <td>10.04</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79502</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.55</td>
+      <td>55.84</td>
+      <td>1.29</td>
+      <td>308</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42292</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.95</td>
+      <td>56.97</td>
+      <td>1.02</td>
+      <td>337</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68522</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.50</td>
+      <td>56.51</td>
+      <td>1.01</td>
+      <td>807</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61812</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.20</td>
+      <td>56.17</td>
+      <td>0.97</td>
+      <td>4114</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td>11.34</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57237</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.60</td>
+      <td>58.08</td>
+      <td>0.48</td>
+      <td>167</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106765" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Pike,_Fullness_of_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Pike, Fullness of Time.html" target="_blank" rel="noopener noreferrer">Captain Pike, Fullness of Time</a></td>
+      <td>1.97</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>2337</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.40</td>
+      <td>54.85</td>
+      <td>0.45</td>
+      <td>206</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56627</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>60.10</td>
+      <td>60.54</td>
+      <td>0.44</td>
+      <td>147</td>
+      <td>65.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106763" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Jonathan_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Jonathan Archer.html" target="_blank" rel="noopener noreferrer">Captain Jonathan Archer</a></td>
+      <td>1.74</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>11487</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.65</td>
+      <td>54.95</td>
+      <td>0.30</td>
+      <td>273</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59372</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.20</td>
+      <td>54.49</td>
+      <td>0.29</td>
+      <td>602</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106772" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Supervisor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Supervisor.html" target="_blank" rel="noopener noreferrer">Dominion Supervisor</a></td>
+      <td>9.46</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57847</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.05</td>
+      <td>57.30</td>
+      <td>0.25</td>
+      <td>925</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14842</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.80</td>
+      <td>58.02</td>
+      <td>0.22</td>
+      <td>131</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>88347</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.50</td>
+      <td>55.65</td>
+      <td>0.15</td>
+      <td>124</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78587</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.50</td>
+      <td>55.61</td>
+      <td>0.11</td>
+      <td>187</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58152</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.75</td>
+      <td>55.84</td>
+      <td>0.09</td>
+      <td>274</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106768" target="_blank" rel="noopener noreferrer"><img src="img/Culber_and_Stamets,_Star-Crossed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Culber and Stamets, Star-Crossed.html" target="_blank" rel="noopener noreferrer">Culber and Stamets, Star-Crossed</a></td>
+      <td>7.07</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6607</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.75</td>
+      <td>55.76</td>
+      <td>0.01</td>
+      <td>278</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7827</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.70</td>
+      <td>55.69</td>
+      <td>-0.01</td>
+      <td>167</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87432</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.20</td>
+      <td>56.12</td>
+      <td>-0.08</td>
+      <td>376</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84077</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.90</td>
+      <td>54.78</td>
+      <td>-0.12</td>
+      <td>115</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64557</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.05</td>
+      <td>53.85</td>
+      <td>-0.20</td>
+      <td>208</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106789" target="_blank" rel="noopener noreferrer"><img src="img/Saru,_Unthreatened.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saru, Unthreatened.html" target="_blank" rel="noopener noreferrer">Saru, Unthreatened</a></td>
+      <td>8.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57542</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.45</td>
+      <td>55.15</td>
+      <td>-0.30</td>
+      <td>718</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>75842</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.00</td>
+      <td>52.65</td>
+      <td>-0.35</td>
+      <td>245</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106827" target="_blank" rel="noopener noreferrer"><img src="img/Phlox,_Unorthodox_Doctor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Phlox, Unorthodox Doctor.html" target="_blank" rel="noopener noreferrer">Phlox, Unorthodox Doctor</a></td>
+      <td>7.24</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8742</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.40</td>
+      <td>53.97</td>
+      <td>-0.43</td>
+      <td>126</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106606" target="_blank" rel="noopener noreferrer"><img src="img/Picard,_Leading_by_Example.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Picard, Leading by Example.html" target="_blank" rel="noopener noreferrer">Picard, Leading by Example</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70962</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.15</td>
+      <td>52.63</td>
+      <td>-0.52</td>
+      <td>171</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106811" target="_blank" rel="noopener noreferrer"><img src="img/The_Doctor,_EMH.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Doctor, EMH.html" target="_blank" rel="noopener noreferrer">The Doctor, EMH</a></td>
+      <td>6.33</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32532</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.45</td>
+      <td>55.78</td>
+      <td>-0.67</td>
+      <td>199</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81332</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.45</td>
+      <td>54.76</td>
+      <td>-0.69</td>
+      <td>126</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106845" target="_blank" rel="noopener noreferrer"><img src="img/Sickbay.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sickbay.html" target="_blank" rel="noopener noreferrer">Sickbay</a></td>
+      <td>5.27</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70352</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.45</td>
+      <td>54.58</td>
+      <td>-0.87</td>
+      <td>240</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60592</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.90</td>
+      <td>55.00</td>
+      <td>-0.90</td>
+      <td>440</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67607</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.15</td>
+      <td>55.17</td>
+      <td>-0.98</td>
+      <td>232</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51137</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.00</td>
+      <td>53.69</td>
+      <td>-1.31</td>
+      <td>149</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106745" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Impulse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Impulse.html" target="_blank" rel="noopener noreferrer">Reckless Impulse</a></td>
+      <td>10.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39852</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.75</td>
+      <td>53.28</td>
+      <td>-1.47</td>
+      <td>137</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63032</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.05</td>
+      <td>54.55</td>
+      <td>-1.50</td>
+      <td>825</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88042</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.30</td>
+      <td>55.69</td>
+      <td>-1.61</td>
+      <td>167</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106867" target="_blank" rel="noopener noreferrer"><img src="img/Q_Continuum.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Q Continuum.html" target="_blank" rel="noopener noreferrer">Q Continuum</a></td>
+      <td>4.76</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>56017</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.80</td>
+      <td>54.12</td>
+      <td>-1.68</td>
+      <td>789</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54187</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>58.05</td>
+      <td>56.35</td>
+      <td>-1.70</td>
+      <td>181</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10267</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.95</td>
+      <td>52.14</td>
+      <td>-1.81</td>
+      <td>140</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31922</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.70</td>
+      <td>53.89</td>
+      <td>-1.81</td>
+      <td>167</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52357</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.40</td>
+      <td>53.52</td>
+      <td>-1.88</td>
+      <td>355</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58762</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.75</td>
+      <td>54.85</td>
+      <td>-1.90</td>
+      <td>299</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63947</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.45</td>
+      <td>53.52</td>
+      <td>-1.93</td>
+      <td>512</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83467</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.90</td>
+      <td>53.78</td>
+      <td>-2.12</td>
+      <td>119</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91702</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.55</td>
+      <td>53.89</td>
+      <td>-2.66</td>
+      <td>360</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106879" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Anomaly.html" target="_blank" rel="noopener noreferrer">Temporal Anomaly</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>29177</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.90</td>
+      <td>53.85</td>
+      <td>-3.05</td>
+      <td>104</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59067</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.80</td>
+      <td>52.61</td>
+      <td>-3.19</td>
+      <td>766</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77062</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>57.75</td>
+      <td>54.37</td>
+      <td>-3.38</td>
+      <td>160</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38327</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.70</td>
+      <td>51.28</td>
+      <td>-3.42</td>
+      <td>117</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63642</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.40</td>
+      <td>50.89</td>
+      <td>-3.51</td>
+      <td>169</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106786" target="_blank" rel="noopener noreferrer"><img src="img/Neelix,_Moral_Support.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Neelix, Moral Support.html" target="_blank" rel="noopener noreferrer">Neelix, Moral Support</a></td>
+      <td>7.70</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92617</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.10</td>
+      <td>50.88</td>
+      <td>-4.22</td>
+      <td>114</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88957</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.60</td>
+      <td>51.37</td>
+      <td>-4.23</td>
+      <td>292</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58457</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.30</td>
+      <td>50.00</td>
+      <td>-4.30</td>
+      <td>242</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106769" target="_blank" rel="noopener noreferrer"><img src="img/Dathon_and_Picard_at_El-Adrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dathon and Picard at El-Adrel.html" target="_blank" rel="noopener noreferrer">Dathon and Picard at El-Adrel</a></td>
+      <td>11.39</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13622</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>53.85</td>
+      <td>49.50</td>
+      <td>-4.35</td>
+      <td>101</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106622" target="_blank" rel="noopener noreferrer"><img src="img/Vexing_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vexing Drone.html" target="_blank" rel="noopener noreferrer">Vexing Drone</a></td>
+      <td>9.28</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18197</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.40</td>
+      <td>50.86</td>
+      <td>-4.54</td>
+      <td>116</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37412</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>56.00</td>
+      <td>51.36</td>
+      <td>-4.64</td>
+      <td>220</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65777</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>50.05</td>
+      <td>44.93</td>
+      <td>-5.12</td>
+      <td>138</td>
+      <td>44.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106793" target="_blank" rel="noopener noreferrer"><img src="img/Support_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Support Mission.html" target="_blank" rel="noopener noreferrer">Support Mission</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89262</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.75</td>
+      <td>50.41</td>
+      <td>-5.34</td>
+      <td>123</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4472</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.15</td>
+      <td>48.19</td>
+      <td>-5.96</td>
+      <td>166</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106592" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Medical_Hologram.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Medical Hologram.html" target="_blank" rel="noopener noreferrer">Emergency Medical Hologram</a></td>
+      <td>9.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5692</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.05</td>
+      <td>47.89</td>
+      <td>-6.16</td>
+      <td>142</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37717</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>55.00</td>
+      <td>48.80</td>
+      <td>-6.20</td>
+      <td>125</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39547</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.20</td>
+      <td>47.62</td>
+      <td>-6.58</td>
+      <td>168</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60287</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>54.45</td>
+      <td>47.33</td>
+      <td>-7.12</td>
+      <td>243</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4167</th>
+      <td>common</td>
+      <td>G</td>
+      <td>11.34</td>
+      <td><a href=".//I'm a Doctor, Not a . . ..html" target="_blank" rel="noopener noreferrer">I'm a Doctor, Not a . . .</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106780" target="_blank" rel="noopener noreferrer"><img src="img/I'm_a_Doctor,_Not_a_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>55.2</td>
+      <td>52.85</td>
+      <td>45.00</td>
+      <td>-7.85</td>
+      <td>100</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106591" target="_blank" rel="noopener noreferrer"><img src="img/Dr._McCoy,_Surly_Surgeon.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dr. McCoy, Surly Surgeon.html" target="_blank" rel="noopener noreferrer">Dr. McCoy, Surly Surgeon</a></td>
+      <td>5.81</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,2639 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>85126</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.35</td>
+      <td>68.32</td>
+      <td>10.97</td>
+      <td>101</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>73536</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.15</td>
+      <td>66.86</td>
+      <td>10.71</td>
+      <td>172</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106820" target="_blank" rel="noopener noreferrer"><img src="img/Kirk,_Commanding_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirk, Commanding Officer.html" target="_blank" rel="noopener noreferrer">Kirk, Commanding Officer</a></td>
+      <td>6.70</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>29006</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.85</td>
+      <td>68.24</td>
+      <td>10.39</td>
+      <td>170</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49441</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.00</td>
+      <td>66.19</td>
+      <td>9.19</td>
+      <td>139</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>74451</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.10</td>
+      <td>64.15</td>
+      <td>9.05</td>
+      <td>106</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106823" target="_blank" rel="noopener noreferrer"><img src="img/Lore,_Positronic_Provocateur.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lore, Positronic Provocateur.html" target="_blank" rel="noopener noreferrer">Lore, Positronic Provocateur</a></td>
+      <td>7.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82686</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.75</td>
+      <td>66.67</td>
+      <td>8.92</td>
+      <td>138</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106850" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Enterprise-D,_Galaxy-Class.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Enterprise-D, Galaxy-Class.html" target="_blank" rel="noopener noreferrer">U.S.S. Enterprise-D, Galaxy-Class</a></td>
+      <td>1.20</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>25041</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.10</td>
+      <td>64.52</td>
+      <td>8.42</td>
+      <td>544</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81161</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.40</td>
+      <td>64.78</td>
+      <td>8.38</td>
+      <td>230</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106845" target="_blank" rel="noopener noreferrer"><img src="img/Sickbay.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sickbay.html" target="_blank" rel="noopener noreferrer">Sickbay</a></td>
+      <td>5.27</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14976</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.50</td>
+      <td>63.76</td>
+      <td>8.26</td>
+      <td>218</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11011</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.70</td>
+      <td>63.89</td>
+      <td>8.19</td>
+      <td>216</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106614" target="_blank" rel="noopener noreferrer"><img src="img/Sulu,_Space_Swashbuckler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sulu, Space Swashbuckler.html" target="_blank" rel="noopener noreferrer">Sulu, Space Swashbuckler</a></td>
+      <td>3.12</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>78111</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.80</td>
+      <td>64.47</td>
+      <td>7.67</td>
+      <td>394</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106835" target="_blank" rel="noopener noreferrer"><img src="img/Zero,_Incorporeal_Sensate.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zero, Incorporeal Sensate.html" target="_blank" rel="noopener noreferrer">Zero, Incorporeal Sensate</a></td>
+      <td>4.46</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16501</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.30</td>
+      <td>61.92</td>
+      <td>7.62</td>
+      <td>239</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7656</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.65</td>
+      <td>64.25</td>
+      <td>7.60</td>
+      <td>1421</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83906</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.85</td>
+      <td>63.35</td>
+      <td>7.50</td>
+      <td>281</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72316</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.60</td>
+      <td>64.02</td>
+      <td>7.42</td>
+      <td>428</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12841</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>62.60</td>
+      <td>70.00</td>
+      <td>7.40</td>
+      <td>140</td>
+      <td>68.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106620" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Enterprise-A,_Free_Spirit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Enterprise-A, Free Spirit.html" target="_blank" rel="noopener noreferrer">U.S.S. Enterprise-A, Free Spirit</a></td>
+      <td>1.26</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>15586</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.30</td>
+      <td>63.64</td>
+      <td>7.34</td>
+      <td>220</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19856</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.50</td>
+      <td>64.64</td>
+      <td>7.14</td>
+      <td>577</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69571</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.80</td>
+      <td>63.78</td>
+      <td>6.98</td>
+      <td>439</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5826</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.65</td>
+      <td>63.61</td>
+      <td>6.96</td>
+      <td>415</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106597" target="_blank" rel="noopener noreferrer"><img src="img/Ghost_of_Illyria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ghost of Illyria.html" target="_blank" rel="noopener noreferrer">Ghost of Illyria</a></td>
+      <td>5.44</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22906</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.05</td>
+      <td>62.81</td>
+      <td>6.76</td>
+      <td>320</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83601</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.75</td>
+      <td>62.40</td>
+      <td>6.65</td>
+      <td>125</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106853" target="_blank" rel="noopener noreferrer"><img src="img/Artificial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Artificial Anomaly.html" target="_blank" rel="noopener noreferrer">Artificial Anomaly</a></td>
+      <td>9.15</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15281</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.80</td>
+      <td>63.35</td>
+      <td>6.55</td>
+      <td>281</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44256</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.15</td>
+      <td>62.60</td>
+      <td>6.45</td>
+      <td>131</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8571</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.35</td>
+      <td>61.38</td>
+      <td>6.03</td>
+      <td>448</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106606" target="_blank" rel="noopener noreferrer"><img src="img/Picard,_Leading_by_Example.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Picard, Leading by Example.html" target="_blank" rel="noopener noreferrer">Picard, Leading by Example</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>78416</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.45</td>
+      <td>62.41</td>
+      <td>5.96</td>
+      <td>423</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36936</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.25</td>
+      <td>62.94</td>
+      <td>5.69</td>
+      <td>143</td>
+      <td>57.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106699" target="_blank" rel="noopener noreferrer"><img src="img/Overflow_Submatrix.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Overflow Submatrix.html" target="_blank" rel="noopener noreferrer">Overflow Submatrix</a></td>
+      <td>2.17</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>86041</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.90</td>
+      <td>62.58</td>
+      <td>5.68</td>
+      <td>163</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13146</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.30</td>
+      <td>61.97</td>
+      <td>5.67</td>
+      <td>497</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106621" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Excelsior,_Cutting_Edge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Excelsior, Cutting Edge.html" target="_blank" rel="noopener noreferrer">U.S.S. Excelsior, Cutting Edge</a></td>
+      <td>3.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68046</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.70</td>
+      <td>63.25</td>
+      <td>5.55</td>
+      <td>166</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14671</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>58.75</td>
+      <td>64.03</td>
+      <td>5.28</td>
+      <td>139</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1251</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.55</td>
+      <td>61.72</td>
+      <td>5.17</td>
+      <td>512</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106582" target="_blank" rel="noopener noreferrer"><img src="img/Brad_Boimler,_Eager_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brad Boimler, Eager Ensign.html" target="_blank" rel="noopener noreferrer">Brad Boimler, Eager Ensign</a></td>
+      <td>5.06</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>75671</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>53.95</td>
+      <td>58.99</td>
+      <td>5.04</td>
+      <td>139</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106827" target="_blank" rel="noopener noreferrer"><img src="img/Phlox,_Unorthodox_Doctor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Phlox, Unorthodox Doctor.html" target="_blank" rel="noopener noreferrer">Phlox, Unorthodox Doctor</a></td>
+      <td>7.24</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82381</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.10</td>
+      <td>62.00</td>
+      <td>4.90</td>
+      <td>400</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3081</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.55</td>
+      <td>62.44</td>
+      <td>4.89</td>
+      <td>213</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106588" target="_blank" rel="noopener noreferrer"><img src="img/Deanna_Troi,_Psychic_Counsel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deanna Troi, Psychic Counsel.html" target="_blank" rel="noopener noreferrer">Deanna Troi, Psychic Counsel</a></td>
+      <td>1.60</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10706</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.05</td>
+      <td>59.93</td>
+      <td>4.88</td>
+      <td>267</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106613" target="_blank" rel="noopener noreferrer"><img src="img/Shuttle_Ace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shuttle Ace.html" target="_blank" rel="noopener noreferrer">Shuttle Ace</a></td>
+      <td>10.95</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16806</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.40</td>
+      <td>61.15</td>
+      <td>4.75</td>
+      <td>157</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>88786</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.55</td>
+      <td>61.26</td>
+      <td>4.71</td>
+      <td>222</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>946</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.70</td>
+      <td>60.36</td>
+      <td>4.66</td>
+      <td>555</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106581" target="_blank" rel="noopener noreferrer"><img src="img/Assembly_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assembly Specialist.html" target="_blank" rel="noopener noreferrer">Assembly Specialist</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64691</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.75</td>
+      <td>60.40</td>
+      <td>4.65</td>
+      <td>101</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>80551</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>52.85</td>
+      <td>57.28</td>
+      <td>4.43</td>
+      <td>103</td>
+      <td>48.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106843" target="_blank" rel="noopener noreferrer"><img src="img/Isolinear_Processor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Isolinear Processor.html" target="_blank" rel="noopener noreferrer">Isolinear Processor</a></td>
+      <td>11.00</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3996</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>53.80</td>
+      <td>58.20</td>
+      <td>4.40</td>
+      <td>256</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106591" target="_blank" rel="noopener noreferrer"><img src="img/Dr._McCoy,_Surly_Surgeon.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dr. McCoy, Surly Surgeon.html" target="_blank" rel="noopener noreferrer">Dr. McCoy, Surly Surgeon</a></td>
+      <td>5.81</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4911</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.10</td>
+      <td>59.49</td>
+      <td>4.39</td>
+      <td>511</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106594" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Field_Medic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Field Medic.html" target="_blank" rel="noopener noreferrer">Federation Field Medic</a></td>
+      <td>10.04</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4301</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.10</td>
+      <td>59.45</td>
+      <td>4.35</td>
+      <td>730</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106592" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Medical_Hologram.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Medical Hologram.html" target="_blank" rel="noopener noreferrer">Emergency Medical Hologram</a></td>
+      <td>9.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2166</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.35</td>
+      <td>59.48</td>
+      <td>4.13</td>
+      <td>1034</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57676</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>58.00</td>
+      <td>62.02</td>
+      <td>4.02</td>
+      <td>208</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19246</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.50</td>
+      <td>60.34</td>
+      <td>3.84</td>
+      <td>116</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>81771</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.00</td>
+      <td>59.83</td>
+      <td>3.83</td>
+      <td>346</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106847" target="_blank" rel="noopener noreferrer"><img src="img/Tricorder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tricorder.html" target="_blank" rel="noopener noreferrer">Tricorder</a></td>
+      <td>10.57</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85431</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.25</td>
+      <td>60.00</td>
+      <td>3.75</td>
+      <td>175</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106859" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Outpost.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Outpost.html" target="_blank" rel="noopener noreferrer">Federation Outpost</a></td>
+      <td>5.93</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>6436</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.70</td>
+      <td>60.44</td>
+      <td>3.74</td>
+      <td>1484</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>82991</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.60</td>
+      <td>58.22</td>
+      <td>3.62</td>
+      <td>225</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18026</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.35</td>
+      <td>59.95</td>
+      <td>3.60</td>
+      <td>377</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48831</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.80</td>
+      <td>60.38</td>
+      <td>3.58</td>
+      <td>106</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49136</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.85</td>
+      <td>60.38</td>
+      <td>3.53</td>
+      <td>159</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11316</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.60</td>
+      <td>58.99</td>
+      <td>3.39</td>
+      <td>734</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92446</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.05</td>
+      <td>59.34</td>
+      <td>3.29</td>
+      <td>391</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62861</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.00</td>
+      <td>60.28</td>
+      <td>3.28</td>
+      <td>141</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6131</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.70</td>
+      <td>60.92</td>
+      <td>3.22</td>
+      <td>568</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106598" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Janeway.html" target="_blank" rel="noopener noreferrer">Hologram Janeway</a></td>
+      <td>3.45</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21381</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.70</td>
+      <td>59.85</td>
+      <td>3.15</td>
+      <td>406</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49746</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.45</td>
+      <td>60.58</td>
+      <td>3.13</td>
+      <td>241</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11926</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.10</td>
+      <td>57.14</td>
+      <td>3.04</td>
+      <td>308</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106617" target="_blank" rel="noopener noreferrer"><img src="img/There's_Coffee_in_that_Nebula.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//There's Coffee in that Nebula.html" target="_blank" rel="noopener noreferrer">There's Coffee in that Nebula</a></td>
+      <td>8.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24431</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.65</td>
+      <td>58.62</td>
+      <td>2.97</td>
+      <td>232</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>74146</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.45</td>
+      <td>60.42</td>
+      <td>2.97</td>
+      <td>523</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106822" target="_blank" rel="noopener noreferrer"><img src="img/Locutus,_the_One_Who_Speaks.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Locutus, the One Who Speaks.html" target="_blank" rel="noopener noreferrer">Locutus, the One Who Speaks</a></td>
+      <td>4.78</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3386</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.30</td>
+      <td>58.22</td>
+      <td>2.92</td>
+      <td>639</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106589" target="_blank" rel="noopener noreferrer"><img src="img/DOT-7_Repair_Squad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//DOT-7 Repair Squad.html" target="_blank" rel="noopener noreferrer">DOT-7 Repair Squad</a></td>
+      <td>10.23</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42121</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.90</td>
+      <td>59.44</td>
+      <td>2.54</td>
+      <td>180</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37241</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.95</td>
+      <td>59.48</td>
+      <td>2.53</td>
+      <td>422</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34496</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.10</td>
+      <td>59.60</td>
+      <td>2.50</td>
+      <td>500</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6741</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.80</td>
+      <td>57.23</td>
+      <td>2.43</td>
+      <td>166</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106600" target="_blank" rel="noopener noreferrer"><img src="img/The_Measure_of_a_Man.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Measure of a Man.html" target="_blank" rel="noopener noreferrer">The Measure of a Man</a></td>
+      <td>8.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2471</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.15</td>
+      <td>59.38</td>
+      <td>2.23</td>
+      <td>576</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106586" target="_blank" rel="noopener noreferrer"><img src="img/Command_Subadjunct.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Subadjunct.html" target="_blank" rel="noopener noreferrer">Command Subadjunct</a></td>
+      <td>5.42</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>84821</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.80</td>
+      <td>57.97</td>
+      <td>2.17</td>
+      <td>464</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17721</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.40</td>
+      <td>57.56</td>
+      <td>2.16</td>
+      <td>344</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57371</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.40</td>
+      <td>58.50</td>
+      <td>2.10</td>
+      <td>147</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27176</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.55</td>
+      <td>56.64</td>
+      <td>2.09</td>
+      <td>226</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106667" target="_blank" rel="noopener noreferrer"><img src="img/Zefram_Cochrane,_Warp_Pioneer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zefram Cochrane, Warp Pioneer.html" target="_blank" rel="noopener noreferrer">Zefram Cochrane, Warp Pioneer</a></td>
+      <td>8.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38156</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.65</td>
+      <td>57.54</td>
+      <td>1.89</td>
+      <td>431</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8266</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.75</td>
+      <td>56.62</td>
+      <td>1.87</td>
+      <td>272</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106605" target="_blank" rel="noopener noreferrer"><img src="img/Pet_Sehlat.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pet Sehlat.html" target="_blank" rel="noopener noreferrer">Pet Sehlat</a></td>
+      <td>10.94</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51576</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.00</td>
+      <td>58.77</td>
+      <td>1.77</td>
+      <td>114</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106747" target="_blank" rel="noopener noreferrer"><img src="img/Sarcophagus,_Ship_of_the_Dead.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarcophagus, Ship of the Dead.html" target="_blank" rel="noopener noreferrer">Sarcophagus, Ship of the Dead</a></td>
+      <td>4.09</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9791</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.10</td>
+      <td>55.84</td>
+      <td>1.74</td>
+      <td>197</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106610" target="_blank" rel="noopener noreferrer"><img src="img/Saavik,_Stoic_Student.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saavik, Stoic Student.html" target="_blank" rel="noopener noreferrer">Saavik, Stoic Student</a></td>
+      <td>8.14</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5521</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.00</td>
+      <td>56.70</td>
+      <td>1.70</td>
+      <td>1074</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34801</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>53.45</td>
+      <td>55.09</td>
+      <td>1.64</td>
+      <td>265</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106692" target="_blank" rel="noopener noreferrer"><img src="img/Hive_Mind_Coprocessor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hive Mind Coprocessor.html" target="_blank" rel="noopener noreferrer">Hive Mind Coprocessor</a></td>
+      <td>6.09</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89091</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.70</td>
+      <td>58.33</td>
+      <td>1.63</td>
+      <td>132</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2776</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.80</td>
+      <td>57.26</td>
+      <td>1.46</td>
+      <td>372</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106587" target="_blank" rel="noopener noreferrer"><img src="img/Conquest_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Conquest Mission.html" target="_blank" rel="noopener noreferrer">Conquest Mission</a></td>
+      <td>6.19</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47001</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>58.70</td>
+      <td>60.00</td>
+      <td>1.30</td>
+      <td>120</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12536</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.85</td>
+      <td>57.14</td>
+      <td>1.29</td>
+      <td>266</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106619" target="_blank" rel="noopener noreferrer"><img src="img/Una_Chin-Riley,_Number_One.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Una Chin-Riley, Number One.html" target="_blank" rel="noopener noreferrer">Una Chin-Riley, Number One</a></td>
+      <td>7.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9486</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.10</td>
+      <td>58.22</td>
+      <td>1.12</td>
+      <td>5361</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td>5.50</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91836</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.95</td>
+      <td>57.04</td>
+      <td>1.09</td>
+      <td>398</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21686</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.35</td>
+      <td>56.43</td>
+      <td>1.08</td>
+      <td>319</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36631</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>53.45</td>
+      <td>54.36</td>
+      <td>0.91</td>
+      <td>241</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106698" target="_blank" rel="noopener noreferrer"><img src="img/Organic_Avulsion_Unit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Organic Avulsion Unit.html" target="_blank" rel="noopener noreferrer">Organic Avulsion Unit</a></td>
+      <td>7.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10401</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.40</td>
+      <td>56.08</td>
+      <td>0.68</td>
+      <td>724</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106612" target="_blank" rel="noopener noreferrer"><img src="img/Shields_Up!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shields Up!.html" target="_blank" rel="noopener noreferrer">Shields Up!</a></td>
+      <td>9.20</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17416</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.60</td>
+      <td>55.26</td>
+      <td>0.66</td>
+      <td>152</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106635" target="_blank" rel="noopener noreferrer"><img src="img/Enterprise_NX-01.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enterprise NX-01.html" target="_blank" rel="noopener noreferrer">Enterprise NX-01</a></td>
+      <td>7.48</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37851</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.60</td>
+      <td>58.21</td>
+      <td>0.61</td>
+      <td>201</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10096</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.90</td>
+      <td>55.48</td>
+      <td>0.58</td>
+      <td>602</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27786</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.45</td>
+      <td>55.87</td>
+      <td>0.42</td>
+      <td>682</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106669" target="_blank" rel="noopener noreferrer"><img src="img/Assault_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assault Drone.html" target="_blank" rel="noopener noreferrer">Assault Drone</a></td>
+      <td>8.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51881</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.10</td>
+      <td>56.52</td>
+      <td>0.42</td>
+      <td>115</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28396</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.45</td>
+      <td>55.85</td>
+      <td>0.40</td>
+      <td>188</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7046</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.80</td>
+      <td>56.19</td>
+      <td>0.39</td>
+      <td>194</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td>3.05</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>55846</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.75</td>
+      <td>57.04</td>
+      <td>0.29</td>
+      <td>135</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19551</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.70</td>
+      <td>54.98</td>
+      <td>0.28</td>
+      <td>251</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35411</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.60</td>
+      <td>55.88</td>
+      <td>0.28</td>
+      <td>136</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70181</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.40</td>
+      <td>56.56</td>
+      <td>0.16</td>
+      <td>122</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>90921</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.70</td>
+      <td>55.86</td>
+      <td>0.16</td>
+      <td>290</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106877" target="_blank" rel="noopener noreferrer"><img src="img/Subspace_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Subspace Anomaly.html" target="_blank" rel="noopener noreferrer">Subspace Anomaly</a></td>
+      <td>9.47</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68351</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.45</td>
+      <td>56.48</td>
+      <td>0.03</td>
+      <td>108</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8876</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>59.30</td>
+      <td>59.32</td>
+      <td>0.02</td>
+      <td>236</td>
+      <td>61.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106607" target="_blank" rel="noopener noreferrer"><img src="img/Primary_Unimatrix_Adjunct.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Primary Unimatrix Adjunct.html" target="_blank" rel="noopener noreferrer">Primary Unimatrix Adjunct</a></td>
+      <td>2.07</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.15</td>
+      <td>54.07</td>
+      <td>-0.08</td>
+      <td>381</td>
+      <td>51.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106578" target="_blank" rel="noopener noreferrer"><img src="img/70,000_Light-Years_from_Home.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//70,000 Light-Years from Home.html" target="_blank" rel="noopener noreferrer">70,000 Light-Years from Home</a></td>
+      <td>4.80</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25651</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.00</td>
+      <td>54.87</td>
+      <td>-0.13</td>
+      <td>113</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>641</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>58.25</td>
+      <td>58.10</td>
+      <td>-0.15</td>
+      <td>284</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td>2.03</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>11621</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>52.45</td>
+      <td>52.04</td>
+      <td>-0.41</td>
+      <td>196</td>
+      <td>47.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106616" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Conviction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Conviction.html" target="_blank" rel="noopener noreferrer">Test of Conviction</a></td>
+      <td>7.33</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13451</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.80</td>
+      <td>54.38</td>
+      <td>-0.42</td>
+      <td>833</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106622" target="_blank" rel="noopener noreferrer"><img src="img/Vexing_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vexing Drone.html" target="_blank" rel="noopener noreferrer">Vexing Drone</a></td>
+      <td>9.28</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>336</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.85</td>
+      <td>54.15</td>
+      <td>-0.70</td>
+      <td>530</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106579" target="_blank" rel="noopener noreferrer"><img src="img/Andromedan_Automatons.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andromedan Automatons.html" target="_blank" rel="noopener noreferrer">Andromedan Automatons</a></td>
+      <td>8.57</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40291</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.05</td>
+      <td>55.07</td>
+      <td>-0.98</td>
+      <td>601</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37546</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.95</td>
+      <td>54.81</td>
+      <td>-1.14</td>
+      <td>540</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39376</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.15</td>
+      <td>53.95</td>
+      <td>-1.20</td>
+      <td>152</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26261</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.60</td>
+      <td>55.37</td>
+      <td>-1.23</td>
+      <td>177</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>81466</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.85</td>
+      <td>53.47</td>
+      <td>-1.38</td>
+      <td>101</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106846" target="_blank" rel="noopener noreferrer"><img src="img/Tea,_Earl_Grey,_Hot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tea, Earl Grey, Hot.html" target="_blank" rel="noopener noreferrer">Tea, Earl Grey, Hot</a></td>
+      <td>11.51</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79331</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.50</td>
+      <td>54.11</td>
+      <td>-1.39</td>
+      <td>377</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31751</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.65</td>
+      <td>55.14</td>
+      <td>-1.51</td>
+      <td>564</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66521</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.80</td>
+      <td>56.07</td>
+      <td>-1.73</td>
+      <td>107</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86346</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.85</td>
+      <td>54.01</td>
+      <td>-1.84</td>
+      <td>137</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106862" target="_blank" rel="noopener noreferrer"><img src="img/Godless_Shrine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Godless Shrine.html" target="_blank" rel="noopener noreferrer">Godless Shrine</a></td>
+      <td>5.97</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>45781</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.50</td>
+      <td>53.52</td>
+      <td>-1.98</td>
+      <td>142</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28091</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.40</td>
+      <td>52.16</td>
+      <td>-2.24</td>
+      <td>439</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68656</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>58.70</td>
+      <td>56.30</td>
+      <td>-2.40</td>
+      <td>119</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106804" target="_blank" rel="noopener noreferrer"><img src="img/Borg_Cube.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Borg Cube.html" target="_blank" rel="noopener noreferrer">Borg Cube</a></td>
+      <td>1.54</td>
+      <td>WB</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>29921</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.65</td>
+      <td>52.05</td>
+      <td>-2.60</td>
+      <td>317</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106676" target="_blank" rel="noopener noreferrer"><img src="img/Collective_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Collective Drone.html" target="_blank" rel="noopener noreferrer">Collective Drone</a></td>
+      <td>6.85</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32361</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.40</td>
+      <td>54.66</td>
+      <td>-2.74</td>
+      <td>311</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29616</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.70</td>
+      <td>52.86</td>
+      <td>-2.84</td>
+      <td>140</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106675" target="_blank" rel="noopener noreferrer"><img src="img/Collation_Trimatrix.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Collation Trimatrix.html" target="_blank" rel="noopener noreferrer">Collation Trimatrix</a></td>
+      <td>3.64</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>39681</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.70</td>
+      <td>52.59</td>
+      <td>-3.11</td>
+      <td>135</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52186</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>56.35</td>
+      <td>52.99</td>
+      <td>-3.36</td>
+      <td>117</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42731</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>57.60</td>
+      <td>54.17</td>
+      <td>-3.43</td>
+      <td>192</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77501</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.95</td>
+      <td>50.75</td>
+      <td>-4.20</td>
+      <td>201</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106833" target="_blank" rel="noopener noreferrer"><img src="img/Worf,_Honor-Bound_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Worf, Honor-Bound Warrior.html" target="_blank" rel="noopener noreferrer">Worf, Honor-Bound Warrior</a></td>
+      <td>6.44</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70791</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>54.10</td>
+      <td>49.11</td>
+      <td>-4.99</td>
+      <td>169</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106811" target="_blank" rel="noopener noreferrer"><img src="img/The_Doctor,_EMH.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Doctor, EMH.html" target="_blank" rel="noopener noreferrer">The Doctor, EMH</a></td>
+      <td>6.33</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30531</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>58.05</td>
+      <td>53.05</td>
+      <td>-5.00</td>
+      <td>164</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31446</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.50</td>
+      <td>50.49</td>
+      <td>-5.01</td>
+      <td>103</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106681" target="_blank" rel="noopener noreferrer"><img src="img/De-evolve.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//De-evolve.html" target="_blank" rel="noopener noreferrer">De-evolve</a></td>
+      <td>6.13</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28701</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>55.60</td>
+      <td>49.19</td>
+      <td>-6.41</td>
+      <td>124</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71096</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>59.10</td>
+      <td>50.00</td>
+      <td>-9.10</td>
+      <td>112</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9181</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>5.5</td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.1</td>
+      <td>53.05</td>
+      <td>42.22</td>
+      <td>-10.83</td>
+      <td>135</td>
+      <td>49.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106608" target="_blank" rel="noopener noreferrer"><img src="img/Pure_Energy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pure Energy.html" target="_blank" rel="noopener noreferrer">Pure Energy</a></td>
+      <td>11.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

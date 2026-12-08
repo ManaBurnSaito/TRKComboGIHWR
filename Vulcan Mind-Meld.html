@@ -1,0 +1,302 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>15337</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>54.05</td>
+      <td>61.54</td>
+      <td>7.49</td>
+      <td>130</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19912</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>54.75</td>
+      <td>59.26</td>
+      <td>4.51</td>
+      <td>135</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24487</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>52.90</td>
+      <td>56.78</td>
+      <td>3.88</td>
+      <td>118</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22962</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>53.30</td>
+      <td>55.19</td>
+      <td>1.89</td>
+      <td>154</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21437</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>53.95</td>
+      <td>55.65</td>
+      <td>1.70</td>
+      <td>124</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>76642</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>55.75</td>
+      <td>56.19</td>
+      <td>0.44</td>
+      <td>105</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26622</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>51.60</td>
+      <td>50.24</td>
+      <td>-1.36</td>
+      <td>625</td>
+      <td>51.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td>11.66</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18082</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>53.60</td>
+      <td>51.90</td>
+      <td>-1.70</td>
+      <td>158</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19607</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>51.95</td>
+      <td>47.27</td>
+      <td>-4.68</td>
+      <td>110</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21742</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>11.66</td>
+      <td><a href=".//Vulcan Mind-Meld.html" target="_blank" rel="noopener noreferrer">Vulcan Mind-Meld</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106665" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan_Mind-Meld.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.6</td>
+      <td>52.60</td>
+      <td>47.37</td>
+      <td>-5.23</td>
+      <td>133</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

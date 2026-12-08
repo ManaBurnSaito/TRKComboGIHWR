@@ -1,0 +1,1043 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>88255</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.40</td>
+      <td>60.00</td>
+      <td>7.60</td>
+      <td>135</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>74225</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.40</td>
+      <td>58.94</td>
+      <td>5.54</td>
+      <td>151</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106822" target="_blank" rel="noopener noreferrer"><img src="img/Locutus,_the_One_Who_Speaks.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Locutus, the One Who Speaks.html" target="_blank" rel="noopener noreferrer">Locutus, the One Who Speaks</a></td>
+      <td>4.78</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30305</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.60</td>
+      <td>57.01</td>
+      <td>5.41</td>
+      <td>107</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106677" target="_blank" rel="noopener noreferrer"><img src="img/Commander_Raffi_Musiker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Commander Raffi Musiker.html" target="_blank" rel="noopener noreferrer">Commander Raffi Musiker</a></td>
+      <td>6.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>29085</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.80</td>
+      <td>56.57</td>
+      <td>2.77</td>
+      <td>175</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42810</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.55</td>
+      <td>56.12</td>
+      <td>2.57</td>
+      <td>196</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36710</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>49.40</td>
+      <td>51.96</td>
+      <td>2.56</td>
+      <td>102</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106698" target="_blank" rel="noopener noreferrer"><img src="img/Organic_Avulsion_Unit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Organic Avulsion Unit.html" target="_blank" rel="noopener noreferrer">Organic Avulsion Unit</a></td>
+      <td>7.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47995</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>54.85</td>
+      <td>57.26</td>
+      <td>2.41</td>
+      <td>124</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49520</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.95</td>
+      <td>55.26</td>
+      <td>2.31</td>
+      <td>152</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49215</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.80</td>
+      <td>55.00</td>
+      <td>2.20</td>
+      <td>200</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48910</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.75</td>
+      <td>54.35</td>
+      <td>1.60</td>
+      <td>138</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52265</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.30</td>
+      <td>53.62</td>
+      <td>1.32</td>
+      <td>138</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6515</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.65</td>
+      <td>53.64</td>
+      <td>0.99</td>
+      <td>110</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5600</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>50.95</td>
+      <td>51.82</td>
+      <td>0.87</td>
+      <td>137</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78190</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.75</td>
+      <td>53.38</td>
+      <td>0.63</td>
+      <td>133</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106835" target="_blank" rel="noopener noreferrer"><img src="img/Zero,_Incorporeal_Sensate.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zero, Incorporeal Sensate.html" target="_blank" rel="noopener noreferrer">Zero, Incorporeal Sensate</a></td>
+      <td>4.46</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>71175</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>55.05</td>
+      <td>55.67</td>
+      <td>0.62</td>
+      <td>203</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42200</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.85</td>
+      <td>53.47</td>
+      <td>0.62</td>
+      <td>245</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39760</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.65</td>
+      <td>52.26</td>
+      <td>0.61</td>
+      <td>287</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33660</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>49.00</td>
+      <td>49.49</td>
+      <td>0.49</td>
+      <td>1881</td>
+      <td>49.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td>11.87</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44335</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.10</td>
+      <td>52.32</td>
+      <td>0.22</td>
+      <td>237</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37625</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.90</td>
+      <td>52.09</td>
+      <td>0.19</td>
+      <td>382</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>74835</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.95</td>
+      <td>53.88</td>
+      <td>-0.07</td>
+      <td>232</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106824" target="_blank" rel="noopener noreferrer"><img src="img/L'Rell,_Fierce_Visionary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//L'Rell, Fierce Visionary.html" target="_blank" rel="noopener noreferrer">L'Rell, Fierce Visionary</a></td>
+      <td>4.34</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37930</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.55</td>
+      <td>53.44</td>
+      <td>-0.11</td>
+      <td>131</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39150</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>54.05</td>
+      <td>53.85</td>
+      <td>-0.20</td>
+      <td>260</td>
+      <td>59.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106706" target="_blank" rel="noopener noreferrer"><img src="img/Storied_Veteran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Storied Veteran.html" target="_blank" rel="noopener noreferrer">Storied Veteran</a></td>
+      <td>5.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>81850</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.95</td>
+      <td>51.75</td>
+      <td>-0.20</td>
+      <td>114</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106847" target="_blank" rel="noopener noreferrer"><img src="img/Tricorder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tricorder.html" target="_blank" rel="noopener noreferrer">Tricorder</a></td>
+      <td>10.57</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35490</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.55</td>
+      <td>50.96</td>
+      <td>-0.59</td>
+      <td>104</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49825</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.40</td>
+      <td>52.63</td>
+      <td>-0.77</td>
+      <td>190</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37320</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.90</td>
+      <td>51.89</td>
+      <td>-1.01</td>
+      <td>291</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51960</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.05</td>
+      <td>50.62</td>
+      <td>-1.43</td>
+      <td>160</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31830</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.60</td>
+      <td>50.82</td>
+      <td>-1.78</td>
+      <td>364</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30000</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>50.60</td>
+      <td>48.76</td>
+      <td>-1.84</td>
+      <td>121</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106676" target="_blank" rel="noopener noreferrer"><img src="img/Collective_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Collective Drone.html" target="_blank" rel="noopener noreferrer">Collective Drone</a></td>
+      <td>6.85</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>45860</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.45</td>
+      <td>49.23</td>
+      <td>-2.22</td>
+      <td>130</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28475</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.40</td>
+      <td>48.95</td>
+      <td>-2.45</td>
+      <td>143</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34575</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.05</td>
+      <td>50.46</td>
+      <td>-2.59</td>
+      <td>325</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28780</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.55</td>
+      <td>48.93</td>
+      <td>-2.62</td>
+      <td>421</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32440</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>53.35</td>
+      <td>49.63</td>
+      <td>-3.72</td>
+      <td>401</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29390</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.85</td>
+      <td>49.08</td>
+      <td>-3.77</td>
+      <td>271</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40370</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.00</td>
+      <td>48.06</td>
+      <td>-3.94</td>
+      <td>439</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>53180</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>52.00</td>
+      <td>47.58</td>
+      <td>-4.42</td>
+      <td>124</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106752" target="_blank" rel="noopener noreferrer"><img src="img/Targ_Wrangler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Targ Wrangler.html" target="_blank" rel="noopener noreferrer">Targ Wrangler</a></td>
+      <td>7.33</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30610</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>54.00</td>
+      <td>49.08</td>
+      <td>-4.92</td>
+      <td>163</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38235</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.60</td>
+      <td>46.06</td>
+      <td>-5.54</td>
+      <td>241</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91915</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.90</td>
+      <td>45.80</td>
+      <td>-6.10</td>
+      <td>131</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39455</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.10</td>
+      <td>44.39</td>
+      <td>-6.71</td>
+      <td>196</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79410</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.45</td>
+      <td>44.60</td>
+      <td>-6.85</td>
+      <td>139</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2245</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.30</td>
+      <td>44.04</td>
+      <td>-7.26</td>
+      <td>109</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28170</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>50.35</td>
+      <td>41.72</td>
+      <td>-8.63</td>
+      <td>314</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27865</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.40</td>
+      <td>41.40</td>
+      <td>-10.00</td>
+      <td>215</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106669" target="_blank" rel="noopener noreferrer"><img src="img/Assault_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assault Drone.html" target="_blank" rel="noopener noreferrer">Assault Drone</a></td>
+      <td>8.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52570</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>51.90</td>
+      <td>41.62</td>
+      <td>-10.28</td>
+      <td>197</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106750" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Security.html" target="_blank" rel="noopener noreferrer">Starfleet Security</a></td>
+      <td>10.06</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13530</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>50.75</td>
+      <td>40.00</td>
+      <td>-10.75</td>
+      <td>145</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106622" target="_blank" rel="noopener noreferrer"><img src="img/Vexing_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vexing Drone.html" target="_blank" rel="noopener noreferrer">Vexing Drone</a></td>
+      <td>9.28</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34880</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.87</td>
+      <td><a href=".//A Good Day to Die.html" target="_blank" rel="noopener noreferrer">A Good Day to Die</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106688" target="_blank" rel="noopener noreferrer"><img src="img/A_Good_Day_to_Die.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.0</td>
+      <td>49.40</td>
+      <td>38.53</td>
+      <td>-10.87</td>
+      <td>109</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106692" target="_blank" rel="noopener noreferrer"><img src="img/Hive_Mind_Coprocessor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hive Mind Coprocessor.html" target="_blank" rel="noopener noreferrer">Hive Mind Coprocessor</a></td>
+      <td>6.09</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

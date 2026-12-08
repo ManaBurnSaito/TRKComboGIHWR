@@ -1,0 +1,1100 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>18667</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.40</td>
+      <td>63.73</td>
+      <td>11.33</td>
+      <td>102</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106639" target="_blank" rel="noopener noreferrer"><img src="img/Highly_Illogical.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Highly Illogical.html" target="_blank" rel="noopener noreferrer">Highly Illogical</a></td>
+      <td>9.38</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76922</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>56.65</td>
+      <td>67.42</td>
+      <td>10.77</td>
+      <td>132</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60147</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.35</td>
+      <td>63.30</td>
+      <td>9.95</td>
+      <td>109</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21717</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.30</td>
+      <td>62.91</td>
+      <td>9.61</td>
+      <td>302</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25377</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.70</td>
+      <td>59.43</td>
+      <td>6.73</td>
+      <td>106</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57707</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.95</td>
+      <td>62.50</td>
+      <td>6.55</td>
+      <td>136</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16532</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.25</td>
+      <td>58.62</td>
+      <td>6.37</td>
+      <td>174</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20192</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.95</td>
+      <td>58.65</td>
+      <td>5.70</td>
+      <td>104</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td>7.52</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68077</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.65</td>
+      <td>61.08</td>
+      <td>5.43</td>
+      <td>167</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16837</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.35</td>
+      <td>59.56</td>
+      <td>5.21</td>
+      <td>136</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14397</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>51.75</td>
+      <td>56.19</td>
+      <td>4.44</td>
+      <td>315</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106625" target="_blank" rel="noopener noreferrer"><img src="img/Cetacean_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cetacean Ops.html" target="_blank" rel="noopener noreferrer">Cetacean Ops</a></td>
+      <td>11.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91867</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.90</td>
+      <td>57.99</td>
+      <td>4.09</td>
+      <td>219</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49777</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.40</td>
+      <td>59.18</td>
+      <td>3.78</td>
+      <td>147</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66552</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.75</td>
+      <td>59.48</td>
+      <td>3.73</td>
+      <td>116</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72347</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.55</td>
+      <td>58.18</td>
+      <td>3.63</td>
+      <td>110</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89122</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.65</td>
+      <td>58.06</td>
+      <td>3.41</td>
+      <td>186</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18057</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.30</td>
+      <td>57.35</td>
+      <td>3.05</td>
+      <td>340</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86072</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.85</td>
+      <td>57.83</td>
+      <td>2.98</td>
+      <td>166</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15617</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.25</td>
+      <td>57.23</td>
+      <td>2.98</td>
+      <td>159</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25682</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.95</td>
+      <td>55.83</td>
+      <td>2.88</td>
+      <td>120</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92477</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.00</td>
+      <td>56.67</td>
+      <td>2.67</td>
+      <td>180</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21412</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.65</td>
+      <td>57.26</td>
+      <td>2.61</td>
+      <td>351</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62892</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.95</td>
+      <td>57.38</td>
+      <td>2.43</td>
+      <td>122</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19887</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.45</td>
+      <td>57.68</td>
+      <td>2.23</td>
+      <td>319</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24462</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.60</td>
+      <td>55.45</td>
+      <td>1.85</td>
+      <td>303</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15312</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.75</td>
+      <td>56.41</td>
+      <td>1.66</td>
+      <td>312</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55877</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.70</td>
+      <td>56.25</td>
+      <td>1.55</td>
+      <td>160</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15007</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.45</td>
+      <td>54.90</td>
+      <td>1.45</td>
+      <td>204</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17752</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.35</td>
+      <td>54.42</td>
+      <td>1.07</td>
+      <td>215</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85157</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.30</td>
+      <td>55.95</td>
+      <td>0.65</td>
+      <td>168</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17142</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.75</td>
+      <td>56.39</td>
+      <td>0.64</td>
+      <td>133</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25072</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.05</td>
+      <td>54.58</td>
+      <td>0.53</td>
+      <td>273</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83327</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.80</td>
+      <td>55.31</td>
+      <td>0.51</td>
+      <td>179</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22022</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.55</td>
+      <td>52.99</td>
+      <td>0.44</td>
+      <td>117</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106650" target="_blank" rel="noopener noreferrer"><img src="img/Melkotian_Adjudicator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Melkotian Adjudicator.html" target="_blank" rel="noopener noreferrer">Melkotian Adjudicator</a></td>
+      <td>10.34</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18972</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.00</td>
+      <td>52.54</td>
+      <td>-0.46</td>
+      <td>1635</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td>3.72</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>19582</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.65</td>
+      <td>52.01</td>
+      <td>-0.64</td>
+      <td>546</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69602</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.75</td>
+      <td>53.72</td>
+      <td>-1.03</td>
+      <td>121</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19277</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.45</td>
+      <td>52.86</td>
+      <td>-1.59</td>
+      <td>140</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27207</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.50</td>
+      <td>50.83</td>
+      <td>-1.67</td>
+      <td>120</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106667" target="_blank" rel="noopener noreferrer"><img src="img/Zefram_Cochrane,_Warp_Pioneer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zefram Cochrane, Warp Pioneer.html" target="_blank" rel="noopener noreferrer">Zefram Cochrane, Warp Pioneer</a></td>
+      <td>8.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39712</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.65</td>
+      <td>51.89</td>
+      <td>-1.76</td>
+      <td>106</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26292</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.55</td>
+      <td>52.74</td>
+      <td>-1.81</td>
+      <td>146</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49167</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.80</td>
+      <td>52.85</td>
+      <td>-1.95</td>
+      <td>123</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34527</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>55.05</td>
+      <td>52.94</td>
+      <td>-2.11</td>
+      <td>153</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6467</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.65</td>
+      <td>52.20</td>
+      <td>-2.45</td>
+      <td>182</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45812</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.45</td>
+      <td>50.74</td>
+      <td>-2.71</td>
+      <td>136</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22937</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.00</td>
+      <td>51.06</td>
+      <td>-2.94</td>
+      <td>282</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78447</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.40</td>
+      <td>51.03</td>
+      <td>-3.37</td>
+      <td>145</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14702</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>56.70</td>
+      <td>53.16</td>
+      <td>-3.54</td>
+      <td>158</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31782</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>54.60</td>
+      <td>50.37</td>
+      <td>-4.23</td>
+      <td>135</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38187</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.60</td>
+      <td>49.07</td>
+      <td>-4.53</td>
+      <td>108</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83022</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>52.55</td>
+      <td>47.97</td>
+      <td>-4.58</td>
+      <td>123</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2197</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>3.72</td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.0</td>
+      <td>53.30</td>
+      <td>47.97</td>
+      <td>-5.33</td>
+      <td>123</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,2107 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>23551</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.10</td>
+      <td>66.00</td>
+      <td>13.90</td>
+      <td>100</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106655" target="_blank" rel="noopener noreferrer"><img src="img/Rules_of_Acquisition.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rules of Acquisition.html" target="_blank" rel="noopener noreferrer">Rules of Acquisition</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7691</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.55</td>
+      <td>65.73</td>
+      <td>11.18</td>
+      <td>178</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30566</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.95</td>
+      <td>65.58</td>
+      <td>9.63</td>
+      <td>215</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>86991</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.00</td>
+      <td>64.53</td>
+      <td>9.53</td>
+      <td>234</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106864" target="_blank" rel="noopener noreferrer"><img src="img/Ni'Var_Science_Academy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ni'Var Science Academy.html" target="_blank" rel="noopener noreferrer">Ni'Var Science Academy</a></td>
+      <td>5.24</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>24771</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>56.05</td>
+      <td>65.24</td>
+      <td>9.19</td>
+      <td>187</td>
+      <td>59.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106659" target="_blank" rel="noopener noreferrer"><img src="img/Subcommander_T'Pol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Subcommander T'Pol.html" target="_blank" rel="noopener noreferrer">Subcommander T'Pol</a></td>
+      <td>3.07</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>82416</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.00</td>
+      <td>64.18</td>
+      <td>9.18</td>
+      <td>134</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32091</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.40</td>
+      <td>64.15</td>
+      <td>8.75</td>
+      <td>159</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106683" target="_blank" rel="noopener noreferrer"><img src="img/Elim_Garak,_Simple_Tailor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Elim Garak, Simple Tailor.html" target="_blank" rel="noopener noreferrer">Elim Garak, Simple Tailor</a></td>
+      <td>2.52</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>87296</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.05</td>
+      <td>63.64</td>
+      <td>8.59</td>
+      <td>110</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22636</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.35</td>
+      <td>63.83</td>
+      <td>8.48</td>
+      <td>141</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106652" target="_blank" rel="noopener noreferrer"><img src="img/Nyota_Uhura,_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nyota Uhura, Communications.html" target="_blank" rel="noopener noreferrer">Nyota Uhura, Communications</a></td>
+      <td>3.43</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>76621</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>56.40</td>
+      <td>62.87</td>
+      <td>6.47</td>
+      <td>167</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37886</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.50</td>
+      <td>61.90</td>
+      <td>6.40</td>
+      <td>252</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>74486</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.00</td>
+      <td>59.34</td>
+      <td>6.34</td>
+      <td>332</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106823" target="_blank" rel="noopener noreferrer"><img src="img/Lore,_Positronic_Provocateur.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lore, Positronic Provocateur.html" target="_blank" rel="noopener noreferrer">Lore, Positronic Provocateur</a></td>
+      <td>7.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39411</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.05</td>
+      <td>59.32</td>
+      <td>6.27</td>
+      <td>381</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78146</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.70</td>
+      <td>60.87</td>
+      <td>6.17</td>
+      <td>115</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106835" target="_blank" rel="noopener noreferrer"><img src="img/Zero,_Incorporeal_Sensate.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zero, Incorporeal Sensate.html" target="_blank" rel="noopener noreferrer">Zero, Incorporeal Sensate</a></td>
+      <td>4.46</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49171</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.75</td>
+      <td>60.84</td>
+      <td>6.09</td>
+      <td>143</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66556</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.70</td>
+      <td>61.64</td>
+      <td>5.94</td>
+      <td>146</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18976</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.95</td>
+      <td>58.65</td>
+      <td>5.70</td>
+      <td>104</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106640" target="_blank" rel="noopener noreferrer"><img src="img/H.M.S._Bounty,_Unlikely_Timeship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//H.M.S. Bounty, Unlikely Timeship.html" target="_blank" rel="noopener noreferrer">H.M.S. Bounty, Unlikely Timeship</a></td>
+      <td>3.72</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>21416</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.60</td>
+      <td>60.26</td>
+      <td>5.66</td>
+      <td>1145</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4946</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.00</td>
+      <td>58.55</td>
+      <td>5.55</td>
+      <td>152</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106594" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Field_Medic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Field Medic.html" target="_blank" rel="noopener noreferrer">Federation Field Medic</a></td>
+      <td>10.04</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26296</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.50</td>
+      <td>59.77</td>
+      <td>5.27</td>
+      <td>435</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17146</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.70</td>
+      <td>60.93</td>
+      <td>5.23</td>
+      <td>215</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42156</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.80</td>
+      <td>60.00</td>
+      <td>5.20</td>
+      <td>105</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2201</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.25</td>
+      <td>58.37</td>
+      <td>5.12</td>
+      <td>257</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31786</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.55</td>
+      <td>59.57</td>
+      <td>5.02</td>
+      <td>517</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67776</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.60</td>
+      <td>59.62</td>
+      <td>5.02</td>
+      <td>104</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106800" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Speed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Speed.html" target="_blank" rel="noopener noreferrer">Warp Speed</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14096</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.05</td>
+      <td>57.94</td>
+      <td>4.89</td>
+      <td>252</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106624" target="_blank" rel="noopener noreferrer"><img src="img/The_Caretaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Caretaker.html" target="_blank" rel="noopener noreferrer">The Caretaker</a></td>
+      <td>2.68</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>27211</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.45</td>
+      <td>57.29</td>
+      <td>4.84</td>
+      <td>192</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106667" target="_blank" rel="noopener noreferrer"><img src="img/Zefram_Cochrane,_Warp_Pioneer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zefram Cochrane, Warp Pioneer.html" target="_blank" rel="noopener noreferrer">Zefram Cochrane, Warp Pioneer</a></td>
+      <td>8.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16841</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.30</td>
+      <td>59.02</td>
+      <td>4.72</td>
+      <td>327</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>83026</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.50</td>
+      <td>57.14</td>
+      <td>4.64</td>
+      <td>140</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19891</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.40</td>
+      <td>59.93</td>
+      <td>4.53</td>
+      <td>921</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39716</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.60</td>
+      <td>58.05</td>
+      <td>4.45</td>
+      <td>565</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>75096</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.10</td>
+      <td>58.33</td>
+      <td>4.23</td>
+      <td>180</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106825" target="_blank" rel="noopener noreferrer"><img src="img/Mirror_Universe_Intrusion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mirror Universe Intrusion.html" target="_blank" rel="noopener noreferrer">Mirror Universe Intrusion</a></td>
+      <td>2.85</td>
+      <td>UB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>16536</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.20</td>
+      <td>56.36</td>
+      <td>4.16</td>
+      <td>582</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85771</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.65</td>
+      <td>58.76</td>
+      <td>4.11</td>
+      <td>177</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85161</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.25</td>
+      <td>59.30</td>
+      <td>4.05</td>
+      <td>258</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10131</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.80</td>
+      <td>56.74</td>
+      <td>3.94</td>
+      <td>178</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45816</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.40</td>
+      <td>57.28</td>
+      <td>3.88</td>
+      <td>206</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55881</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.65</td>
+      <td>58.39</td>
+      <td>3.74</td>
+      <td>137</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40326</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.95</td>
+      <td>57.50</td>
+      <td>3.55</td>
+      <td>120</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72351</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.50</td>
+      <td>58.01</td>
+      <td>3.51</td>
+      <td>181</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22941</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.95</td>
+      <td>57.43</td>
+      <td>3.48</td>
+      <td>653</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15316</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.70</td>
+      <td>58.18</td>
+      <td>3.48</td>
+      <td>1162</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72046</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.65</td>
+      <td>56.13</td>
+      <td>3.48</td>
+      <td>212</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106815" target="_blank" rel="noopener noreferrer"><img src="img/Gray_and_Adira,_Forever_Joined.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gray and Adira, Forever Joined.html" target="_blank" rel="noopener noreferrer">Gray and Adira, Forever Joined</a></td>
+      <td>7.10</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25076</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.00</td>
+      <td>57.43</td>
+      <td>3.43</td>
+      <td>693</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25381</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.65</td>
+      <td>56.05</td>
+      <td>3.40</td>
+      <td>157</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25686</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.90</td>
+      <td>56.26</td>
+      <td>3.36</td>
+      <td>455</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14706</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>56.65</td>
+      <td>59.86</td>
+      <td>3.21</td>
+      <td>289</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37276</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.85</td>
+      <td>57.63</td>
+      <td>2.78</td>
+      <td>262</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19586</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.60</td>
+      <td>55.33</td>
+      <td>2.73</td>
+      <td>629</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69606</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.70</td>
+      <td>57.26</td>
+      <td>2.56</td>
+      <td>351</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70216</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.30</td>
+      <td>56.59</td>
+      <td>2.29</td>
+      <td>129</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17451</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.50</td>
+      <td>54.68</td>
+      <td>2.18</td>
+      <td>267</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106635" target="_blank" rel="noopener noreferrer"><img src="img/Enterprise_NX-01.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enterprise NX-01.html" target="_blank" rel="noopener noreferrer">Enterprise NX-01</a></td>
+      <td>7.48</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31481</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.40</td>
+      <td>55.56</td>
+      <td>2.16</td>
+      <td>135</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106681" target="_blank" rel="noopener noreferrer"><img src="img/De-evolve.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//De-evolve.html" target="_blank" rel="noopener noreferrer">De-evolve</a></td>
+      <td>6.13</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>86076</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.80</td>
+      <td>56.66</td>
+      <td>1.86</td>
+      <td>323</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17756</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.30</td>
+      <td>55.14</td>
+      <td>1.84</td>
+      <td>1041</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13181</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.20</td>
+      <td>56.03</td>
+      <td>1.83</td>
+      <td>116</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106621" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Excelsior,_Cutting_Edge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Excelsior, Cutting Edge.html" target="_blank" rel="noopener noreferrer">U.S.S. Excelsior, Cutting Edge</a></td>
+      <td>3.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24466</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.55</td>
+      <td>55.20</td>
+      <td>1.65</td>
+      <td>567</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92481</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.95</td>
+      <td>55.56</td>
+      <td>1.61</td>
+      <td>351</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83331</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.75</td>
+      <td>56.27</td>
+      <td>1.52</td>
+      <td>295</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36361</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>50.75</td>
+      <td>52.19</td>
+      <td>1.44</td>
+      <td>320</td>
+      <td>48.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td>11.44</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19281</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.40</td>
+      <td>55.79</td>
+      <td>1.39</td>
+      <td>328</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>81501</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.75</td>
+      <td>54.12</td>
+      <td>1.37</td>
+      <td>194</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106846" target="_blank" rel="noopener noreferrer"><img src="img/Tea,_Earl_Grey,_Hot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tea, Earl Grey, Hot.html" target="_blank" rel="noopener noreferrer">Tea, Earl Grey, Hot</a></td>
+      <td>11.51</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26906</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.30</td>
+      <td>56.36</td>
+      <td>1.06</td>
+      <td>275</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106666" target="_blank" rel="noopener noreferrer"><img src="img/Wesley_Crusher,_Starfleet_Cadet.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wesley Crusher, Starfleet Cadet.html" target="_blank" rel="noopener noreferrer">Wesley Crusher, Starfleet Cadet</a></td>
+      <td>2.75</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>91871</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.85</td>
+      <td>54.87</td>
+      <td>1.02</td>
+      <td>472</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49781</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.35</td>
+      <td>56.25</td>
+      <td>0.90</td>
+      <td>192</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20196</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.90</td>
+      <td>53.79</td>
+      <td>0.89</td>
+      <td>3664</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td>7.52</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32396</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.30</td>
+      <td>56.19</td>
+      <td>0.89</td>
+      <td>315</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37581</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.85</td>
+      <td>54.72</td>
+      <td>0.87</td>
+      <td>106</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40631</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.40</td>
+      <td>53.25</td>
+      <td>0.85</td>
+      <td>154</td>
+      <td>51.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106711" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Loyalty.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Loyalty.html" target="_blank" rel="noopener noreferrer">Test of Loyalty</a></td>
+      <td>8.01</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22026</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.50</td>
+      <td>53.33</td>
+      <td>0.83</td>
+      <td>872</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106650" target="_blank" rel="noopener noreferrer"><img src="img/Melkotian_Adjudicator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Melkotian Adjudicator.html" target="_blank" rel="noopener noreferrer">Melkotian Adjudicator</a></td>
+      <td>10.34</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18671</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.35</td>
+      <td>53.14</td>
+      <td>0.79</td>
+      <td>207</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106639" target="_blank" rel="noopener noreferrer"><img src="img/Highly_Illogical.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Highly Illogical.html" target="_blank" rel="noopener noreferrer">Highly Illogical</a></td>
+      <td>9.38</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>79366</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.40</td>
+      <td>54.10</td>
+      <td>0.70</td>
+      <td>122</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92786</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.75</td>
+      <td>55.41</td>
+      <td>0.66</td>
+      <td>148</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106883" target="_blank" rel="noopener noreferrer"><img src="img/Watery_Grave.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Watery Grave.html" target="_blank" rel="noopener noreferrer">Watery Grave</a></td>
+      <td>5.59</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>71436</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.40</td>
+      <td>54.78</td>
+      <td>0.38</td>
+      <td>157</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106813" target="_blank" rel="noopener noreferrer"><img src="img/D'Vana_Tendi,_Optimistic_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Vana Tendi, Optimistic Ensign.html" target="_blank" rel="noopener noreferrer">D'Vana Tendi, Optimistic Ensign</a></td>
+      <td>7.28</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57711</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.90</td>
+      <td>56.22</td>
+      <td>0.32</td>
+      <td>201</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15621</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.20</td>
+      <td>54.52</td>
+      <td>0.32</td>
+      <td>420</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>40021</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>48.45</td>
+      <td>48.72</td>
+      <td>0.27</td>
+      <td>273</td>
+      <td>44.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106709" target="_blank" rel="noopener noreferrer"><img src="img/Tell_Me_What_You_See.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tell Me What You See.html" target="_blank" rel="noopener noreferrer">Tell Me What You See</a></td>
+      <td>8.18</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76316</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>51.85</td>
+      <td>52.09</td>
+      <td>0.24</td>
+      <td>503</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106829" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine.html" target="_blank" rel="noopener noreferrer">Seven of Nine</a></td>
+      <td>6.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18061</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.25</td>
+      <td>54.36</td>
+      <td>0.11</td>
+      <td>745</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89126</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.60</td>
+      <td>54.58</td>
+      <td>-0.02</td>
+      <td>546</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23246</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.55</td>
+      <td>52.48</td>
+      <td>-0.07</td>
+      <td>141</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106654" target="_blank" rel="noopener noreferrer"><img src="img/Romulan_Bird-of-Prey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulan Bird-of-Prey.html" target="_blank" rel="noopener noreferrer">Romulan Bird-of-Prey</a></td>
+      <td>3.22</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>78451</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.35</td>
+      <td>54.10</td>
+      <td>-0.25</td>
+      <td>329</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21721</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.25</td>
+      <td>52.93</td>
+      <td>-0.32</td>
+      <td>786</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16231</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.00</td>
+      <td>52.63</td>
+      <td>-0.37</td>
+      <td>171</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106631" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Saboteur.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Saboteur.html" target="_blank" rel="noopener noreferrer">Dominion Saboteur</a></td>
+      <td>8.50</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15011</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.40</td>
+      <td>52.92</td>
+      <td>-0.48</td>
+      <td>463</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28431</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.35</td>
+      <td>52.67</td>
+      <td>-0.68</td>
+      <td>150</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38191</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.55</td>
+      <td>52.72</td>
+      <td>-0.83</td>
+      <td>423</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6471</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.60</td>
+      <td>53.37</td>
+      <td>-1.23</td>
+      <td>341</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5556</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.90</td>
+      <td>51.59</td>
+      <td>-1.31</td>
+      <td>126</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84856</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.70</td>
+      <td>52.29</td>
+      <td>-1.41</td>
+      <td>153</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30261</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.55</td>
+      <td>52.03</td>
+      <td>-1.52</td>
+      <td>246</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106677" target="_blank" rel="noopener noreferrer"><img src="img/Commander_Raffi_Musiker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Commander Raffi Musiker.html" target="_blank" rel="noopener noreferrer">Commander Raffi Musiker</a></td>
+      <td>6.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62896</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.90</td>
+      <td>53.25</td>
+      <td>-1.65</td>
+      <td>154</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35141</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>52.20</td>
+      <td>50.44</td>
+      <td>-1.76</td>
+      <td>226</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106693" target="_blank" rel="noopener noreferrer"><img src="img/Impossible_Choice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Impossible Choice.html" target="_blank" rel="noopener noreferrer">Impossible Choice</a></td>
+      <td>6.19</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34531</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.00</td>
+      <td>53.15</td>
+      <td>-1.85</td>
+      <td>587</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60151</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.30</td>
+      <td>51.39</td>
+      <td>-1.91</td>
+      <td>144</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67471</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.00</td>
+      <td>52.88</td>
+      <td>-2.12</td>
+      <td>104</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14401</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>51.70</td>
+      <td>48.78</td>
+      <td>-2.92</td>
+      <td>164</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106625" target="_blank" rel="noopener noreferrer"><img src="img/Cetacean_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cetacean Ops.html" target="_blank" rel="noopener noreferrer">Cetacean Ops</a></td>
+      <td>11.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68081</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>55.60</td>
+      <td>52.59</td>
+      <td>-3.01</td>
+      <td>232</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58931</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.65</td>
+      <td>50.68</td>
+      <td>-3.97</td>
+      <td>146</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32701</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>50.85</td>
+      <td>46.84</td>
+      <td>-4.01</td>
+      <td>158</td>
+      <td>48.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106685" target="_blank" rel="noopener noreferrer"><img src="img/Gabriel_Lorca,_Mirror_Menace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gabriel Lorca, Mirror Menace.html" target="_blank" rel="noopener noreferrer">Gabriel Lorca, Mirror Menace</a></td>
+      <td>8.40</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13791</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>49.35</td>
+      <td>43.75</td>
+      <td>-5.60</td>
+      <td>128</td>
+      <td>45.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106623" target="_blank" rel="noopener noreferrer"><img src="img/Anthropological_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Anthropological Mission.html" target="_blank" rel="noopener noreferrer">Anthropological Mission</a></td>
+      <td>8.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35446</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>53.50</td>
+      <td>46.67</td>
+      <td>-6.83</td>
+      <td>135</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76926</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>56.60</td>
+      <td>49.68</td>
+      <td>-6.92</td>
+      <td>155</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>88821</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.45</td>
+      <td>46.36</td>
+      <td>-8.09</td>
+      <td>110</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57406</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>7.52</td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>52.9</td>
+      <td>54.30</td>
+      <td>46.15</td>
+      <td>-8.15</td>
+      <td>130</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

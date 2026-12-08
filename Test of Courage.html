@@ -1,0 +1,1081 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>14859</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>55.60</td>
+      <td>67.46</td>
+      <td>11.86</td>
+      <td>126</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21569</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.55</td>
+      <td>60.77</td>
+      <td>7.22</td>
+      <td>130</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37429</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.80</td>
+      <td>60.69</td>
+      <td>6.89</td>
+      <td>173</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77384</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.90</td>
+      <td>59.52</td>
+      <td>4.62</td>
+      <td>210</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106832" target="_blank" rel="noopener noreferrer"><img src="img/Vash,_Freelance_Archaeologist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vash, Freelance Archaeologist.html" target="_blank" rel="noopener noreferrer">Vash, Freelance Archaeologist</a></td>
+      <td>4.33</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>79519</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.35</td>
+      <td>56.96</td>
+      <td>4.61</td>
+      <td>158</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38344</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.50</td>
+      <td>56.92</td>
+      <td>4.42</td>
+      <td>130</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20044</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.35</td>
+      <td>58.45</td>
+      <td>4.10</td>
+      <td>142</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18214</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.20</td>
+      <td>56.86</td>
+      <td>3.66</td>
+      <td>102</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89279</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.55</td>
+      <td>56.92</td>
+      <td>3.37</td>
+      <td>130</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88974</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.40</td>
+      <td>56.64</td>
+      <td>3.24</td>
+      <td>143</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92024</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.80</td>
+      <td>55.89</td>
+      <td>3.09</td>
+      <td>263</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87449</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.00</td>
+      <td>56.92</td>
+      <td>2.92</td>
+      <td>130</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19739</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>51.55</td>
+      <td>54.21</td>
+      <td>2.66</td>
+      <td>107</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67624</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.95</td>
+      <td>56.43</td>
+      <td>2.48</td>
+      <td>140</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>85314</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.20</td>
+      <td>56.42</td>
+      <td>2.22</td>
+      <td>179</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77079</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>55.55</td>
+      <td>57.76</td>
+      <td>2.21</td>
+      <td>116</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39564</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.00</td>
+      <td>53.62</td>
+      <td>1.62</td>
+      <td>138</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91719</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.35</td>
+      <td>55.75</td>
+      <td>1.40</td>
+      <td>174</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106879" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Anomaly.html" target="_blank" rel="noopener noreferrer">Temporal Anomaly</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21874</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.20</td>
+      <td>53.40</td>
+      <td>1.20</td>
+      <td>103</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57559</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.25</td>
+      <td>54.36</td>
+      <td>1.11</td>
+      <td>298</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34684</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.95</td>
+      <td>54.77</td>
+      <td>0.82</td>
+      <td>199</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32549</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.25</td>
+      <td>55.00</td>
+      <td>0.75</td>
+      <td>120</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66404</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.30</td>
+      <td>54.78</td>
+      <td>0.48</td>
+      <td>115</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106795" target="_blank" rel="noopener noreferrer"><img src="img/Syndicate_Liquidators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Syndicate Liquidators.html" target="_blank" rel="noopener noreferrer">Syndicate Liquidators</a></td>
+      <td>3.44</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67014</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>50.80</td>
+      <td>50.88</td>
+      <td>0.08</td>
+      <td>1600</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td>10.18</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68234</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.55</td>
+      <td>54.57</td>
+      <td>0.02</td>
+      <td>372</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63964</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.25</td>
+      <td>53.04</td>
+      <td>-0.21</td>
+      <td>230</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66709</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.65</td>
+      <td>53.75</td>
+      <td>-0.90</td>
+      <td>320</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85924</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.60</td>
+      <td>52.67</td>
+      <td>-0.93</td>
+      <td>262</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66099</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.40</td>
+      <td>53.33</td>
+      <td>-1.07</td>
+      <td>165</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57864</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.85</td>
+      <td>53.62</td>
+      <td>-1.23</td>
+      <td>345</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62439</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.85</td>
+      <td>52.07</td>
+      <td>-1.78</td>
+      <td>121</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106782" target="_blank" rel="noopener noreferrer"><img src="img/Jake_Sisko,_War_Correspondent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jake Sisko, War Correspondent.html" target="_blank" rel="noopener noreferrer">Jake Sisko, War Correspondent</a></td>
+      <td>4.95</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65184</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.85</td>
+      <td>51.80</td>
+      <td>-2.05</td>
+      <td>139</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106791" target="_blank" rel="noopener noreferrer"><img src="img/Species_8472.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Species 8472.html" target="_blank" rel="noopener noreferrer">Species 8472</a></td>
+      <td>4.73</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49934</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.30</td>
+      <td>52.14</td>
+      <td>-2.16</td>
+      <td>117</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59389</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.00</td>
+      <td>49.36</td>
+      <td>-2.64</td>
+      <td>156</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106772" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Supervisor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Supervisor.html" target="_blank" rel="noopener noreferrer">Dominion Supervisor</a></td>
+      <td>9.46</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63049</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.85</td>
+      <td>51.19</td>
+      <td>-2.66</td>
+      <td>336</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56034</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.60</td>
+      <td>50.79</td>
+      <td>-2.81</td>
+      <td>315</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68539</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.30</td>
+      <td>50.38</td>
+      <td>-2.92</td>
+      <td>262</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58779</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.55</td>
+      <td>51.61</td>
+      <td>-2.94</td>
+      <td>124</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39869</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.55</td>
+      <td>49.52</td>
+      <td>-3.03</td>
+      <td>105</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31939</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.50</td>
+      <td>50.26</td>
+      <td>-3.24</td>
+      <td>191</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45969</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.35</td>
+      <td>48.87</td>
+      <td>-3.48</td>
+      <td>133</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55424</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.20</td>
+      <td>49.58</td>
+      <td>-3.62</td>
+      <td>119</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106759" target="_blank" rel="noopener noreferrer"><img src="img/Adversary_by_Algorithm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adversary by Algorithm.html" target="_blank" rel="noopener noreferrer">Adversary by Algorithm</a></td>
+      <td>5.37</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70369</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.25</td>
+      <td>49.55</td>
+      <td>-3.70</td>
+      <td>111</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61524</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>56.00</td>
+      <td>52.13</td>
+      <td>-3.87</td>
+      <td>211</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60304</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.25</td>
+      <td>48.06</td>
+      <td>-4.19</td>
+      <td>206</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59084</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.60</td>
+      <td>47.84</td>
+      <td>-5.76</td>
+      <td>255</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55729</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>54.75</td>
+      <td>48.36</td>
+      <td>-6.39</td>
+      <td>122</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106760" target="_blank" rel="noopener noreferrer"><img src="img/Amok_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Amok Time.html" target="_blank" rel="noopener noreferrer">Amok Time</a></td>
+      <td>3.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63354</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.90</td>
+      <td>47.29</td>
+      <td>-6.61</td>
+      <td>129</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106785" target="_blank" rel="noopener noreferrer"><img src="img/Mugato.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mugato.html" target="_blank" rel="noopener noreferrer">Mugato</a></td>
+      <td>3.71</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64879</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>52.60</td>
+      <td>45.73</td>
+      <td>-6.87</td>
+      <td>199</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60609</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.70</td>
+      <td>45.85</td>
+      <td>-7.85</td>
+      <td>205</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78604</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>10.18</td>
+      <td><a href=".//Test of Courage.html" target="_blank" rel="noopener noreferrer">Test of Courage</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106797" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Courage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>50.8</td>
+      <td>53.30</td>
+      <td>43.69</td>
+      <td>-9.61</td>
+      <td>103</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

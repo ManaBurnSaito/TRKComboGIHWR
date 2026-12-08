@@ -1,0 +1,1442 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>81132</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.55</td>
+      <td>68.60</td>
+      <td>11.05</td>
+      <td>121</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106845" target="_blank" rel="noopener noreferrer"><img src="img/Sickbay.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sickbay.html" target="_blank" rel="noopener noreferrer">Sickbay</a></td>
+      <td>5.27</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8847</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>60.45</td>
+      <td>69.23</td>
+      <td>8.78</td>
+      <td>130</td>
+      <td>61.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106607" target="_blank" rel="noopener noreferrer"><img src="img/Primary_Unimatrix_Adjunct.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Primary Unimatrix Adjunct.html" target="_blank" rel="noopener noreferrer">Primary Unimatrix Adjunct</a></td>
+      <td>2.07</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>37822</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.75</td>
+      <td>67.42</td>
+      <td>8.67</td>
+      <td>132</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28367</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.60</td>
+      <td>65.14</td>
+      <td>8.54</td>
+      <td>109</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>83877</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.00</td>
+      <td>65.52</td>
+      <td>8.52</td>
+      <td>145</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2747</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.95</td>
+      <td>65.00</td>
+      <td>8.05</td>
+      <td>180</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106587" target="_blank" rel="noopener noreferrer"><img src="img/Conquest_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Conquest Mission.html" target="_blank" rel="noopener noreferrer">Conquest Mission</a></td>
+      <td>6.19</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12507</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.00</td>
+      <td>64.44</td>
+      <td>7.44</td>
+      <td>135</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106619" target="_blank" rel="noopener noreferrer"><img src="img/Una_Chin-Riley,_Number_One.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Una Chin-Riley, Number One.html" target="_blank" rel="noopener noreferrer">Una Chin-Riley, Number One</a></td>
+      <td>7.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>917</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.85</td>
+      <td>63.86</td>
+      <td>7.01</td>
+      <td>321</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106581" target="_blank" rel="noopener noreferrer"><img src="img/Assembly_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assembly Specialist.html" target="_blank" rel="noopener noreferrer">Assembly Specialist</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13117</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.45</td>
+      <td>64.07</td>
+      <td>6.62</td>
+      <td>167</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106621" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Excelsior,_Cutting_Edge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Excelsior, Cutting Edge.html" target="_blank" rel="noopener noreferrer">U.S.S. Excelsior, Cutting Edge</a></td>
+      <td>3.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4882</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.25</td>
+      <td>62.84</td>
+      <td>6.59</td>
+      <td>148</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106594" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Field_Medic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Field Medic.html" target="_blank" rel="noopener noreferrer">Federation Field Medic</a></td>
+      <td>10.04</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10372</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.55</td>
+      <td>62.88</td>
+      <td>6.33</td>
+      <td>326</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106612" target="_blank" rel="noopener noreferrer"><img src="img/Shields_Up!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shields Up!.html" target="_blank" rel="noopener noreferrer">Shields Up!</a></td>
+      <td>9.20</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27757</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.60</td>
+      <td>62.69</td>
+      <td>6.09</td>
+      <td>461</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106669" target="_blank" rel="noopener noreferrer"><img src="img/Assault_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assault Drone.html" target="_blank" rel="noopener noreferrer">Assault Drone</a></td>
+      <td>8.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28062</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.55</td>
+      <td>61.29</td>
+      <td>5.74</td>
+      <td>341</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7627</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.80</td>
+      <td>63.20</td>
+      <td>5.40</td>
+      <td>587</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78387</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.60</td>
+      <td>62.50</td>
+      <td>4.90</td>
+      <td>200</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6407</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.85</td>
+      <td>62.61</td>
+      <td>4.76</td>
+      <td>591</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>82352</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.25</td>
+      <td>62.99</td>
+      <td>4.74</td>
+      <td>154</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38127</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.80</td>
+      <td>61.50</td>
+      <td>4.70</td>
+      <td>187</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2137</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.50</td>
+      <td>61.16</td>
+      <td>4.66</td>
+      <td>466</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5797</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.80</td>
+      <td>62.16</td>
+      <td>4.36</td>
+      <td>148</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106597" target="_blank" rel="noopener noreferrer"><img src="img/Ghost_of_Illyria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ghost of Illyria.html" target="_blank" rel="noopener noreferrer">Ghost of Illyria</a></td>
+      <td>5.44</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3357</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.45</td>
+      <td>60.76</td>
+      <td>4.31</td>
+      <td>316</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106589" target="_blank" rel="noopener noreferrer"><img src="img/DOT-7_Repair_Squad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//DOT-7 Repair Squad.html" target="_blank" rel="noopener noreferrer">DOT-7 Repair Squad</a></td>
+      <td>10.23</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32332</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.55</td>
+      <td>62.71</td>
+      <td>4.16</td>
+      <td>177</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28672</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.75</td>
+      <td>60.78</td>
+      <td>4.03</td>
+      <td>102</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>74117</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.60</td>
+      <td>62.41</td>
+      <td>3.81</td>
+      <td>290</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106822" target="_blank" rel="noopener noreferrer"><img src="img/Locutus,_the_One_Who_Speaks.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Locutus, the One Who Speaks.html" target="_blank" rel="noopener noreferrer">Locutus, the One Who Speaks</a></td>
+      <td>4.78</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1222</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.70</td>
+      <td>61.45</td>
+      <td>3.75</td>
+      <td>166</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106582" target="_blank" rel="noopener noreferrer"><img src="img/Brad_Boimler,_Eager_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brad Boimler, Eager Ensign.html" target="_blank" rel="noopener noreferrer">Brad Boimler, Eager Ensign</a></td>
+      <td>5.06</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37212</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.10</td>
+      <td>61.79</td>
+      <td>3.69</td>
+      <td>212</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37517</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.10</td>
+      <td>60.73</td>
+      <td>3.63</td>
+      <td>303</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>90892</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.85</td>
+      <td>60.48</td>
+      <td>3.63</td>
+      <td>124</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106877" target="_blank" rel="noopener noreferrer"><img src="img/Subspace_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Subspace Anomaly.html" target="_blank" rel="noopener noreferrer">Subspace Anomaly</a></td>
+      <td>9.47</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42702</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.75</td>
+      <td>62.26</td>
+      <td>3.51</td>
+      <td>159</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29892</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.80</td>
+      <td>59.05</td>
+      <td>3.25</td>
+      <td>210</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106676" target="_blank" rel="noopener noreferrer"><img src="img/Collective_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Collective Drone.html" target="_blank" rel="noopener noreferrer">Collective Drone</a></td>
+      <td>6.85</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49717</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.60</td>
+      <td>61.79</td>
+      <td>3.19</td>
+      <td>123</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84792</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.95</td>
+      <td>60.07</td>
+      <td>3.12</td>
+      <td>268</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5492</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.15</td>
+      <td>59.20</td>
+      <td>3.05</td>
+      <td>527</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8542</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.50</td>
+      <td>59.46</td>
+      <td>2.96</td>
+      <td>185</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106606" target="_blank" rel="noopener noreferrer"><img src="img/Picard,_Leading_by_Example.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Picard, Leading by Example.html" target="_blank" rel="noopener noreferrer">Picard, Leading by Example</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21657</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.50</td>
+      <td>59.23</td>
+      <td>2.73</td>
+      <td>130</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34772</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>54.60</td>
+      <td>57.33</td>
+      <td>2.73</td>
+      <td>150</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106692" target="_blank" rel="noopener noreferrer"><img src="img/Hive_Mind_Coprocessor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hive Mind Coprocessor.html" target="_blank" rel="noopener noreferrer">Hive Mind Coprocessor</a></td>
+      <td>6.09</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2442</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.30</td>
+      <td>60.86</td>
+      <td>2.56</td>
+      <td>304</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106586" target="_blank" rel="noopener noreferrer"><img src="img/Command_Subadjunct.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Subadjunct.html" target="_blank" rel="noopener noreferrer">Command Subadjunct</a></td>
+      <td>5.42</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8237</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.90</td>
+      <td>58.40</td>
+      <td>2.50</td>
+      <td>125</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106605" target="_blank" rel="noopener noreferrer"><img src="img/Pet_Sehlat.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pet Sehlat.html" target="_blank" rel="noopener noreferrer">Pet Sehlat</a></td>
+      <td>10.94</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72287</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.75</td>
+      <td>60.00</td>
+      <td>2.25</td>
+      <td>130</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69542</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.95</td>
+      <td>60.12</td>
+      <td>2.17</td>
+      <td>173</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17692</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.55</td>
+      <td>58.39</td>
+      <td>1.84</td>
+      <td>149</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25012</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.25</td>
+      <td>58.85</td>
+      <td>1.60</td>
+      <td>192</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92417</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.20</td>
+      <td>58.67</td>
+      <td>1.47</td>
+      <td>196</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4272</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.25</td>
+      <td>57.70</td>
+      <td>1.45</td>
+      <td>331</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106592" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Medical_Hologram.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Medical Hologram.html" target="_blank" rel="noopener noreferrer">Emergency Medical Hologram</a></td>
+      <td>9.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78082</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.95</td>
+      <td>59.35</td>
+      <td>1.40</td>
+      <td>214</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106835" target="_blank" rel="noopener noreferrer"><img src="img/Zero,_Incorporeal_Sensate.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zero, Incorporeal Sensate.html" target="_blank" rel="noopener noreferrer">Zero, Incorporeal Sensate</a></td>
+      <td>4.46</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57647</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>59.15</td>
+      <td>60.40</td>
+      <td>1.25</td>
+      <td>101</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>612</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>59.40</td>
+      <td>60.10</td>
+      <td>0.70</td>
+      <td>2574</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td>2.03</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>45752</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.65</td>
+      <td>57.00</td>
+      <td>0.35</td>
+      <td>100</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31722</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.80</td>
+      <td>58.09</td>
+      <td>0.29</td>
+      <td>272</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49107</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.00</td>
+      <td>58.26</td>
+      <td>0.26</td>
+      <td>115</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13422</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.95</td>
+      <td>56.12</td>
+      <td>0.17</td>
+      <td>433</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106622" target="_blank" rel="noopener noreferrer"><img src="img/Vexing_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vexing Drone.html" target="_blank" rel="noopener noreferrer">Vexing Drone</a></td>
+      <td>9.28</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10067</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.05</td>
+      <td>56.21</td>
+      <td>0.16</td>
+      <td>306</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40262</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.20</td>
+      <td>57.34</td>
+      <td>0.14</td>
+      <td>354</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11287</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.75</td>
+      <td>56.82</td>
+      <td>0.07</td>
+      <td>308</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>307</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.00</td>
+      <td>55.95</td>
+      <td>-0.05</td>
+      <td>336</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106579" target="_blank" rel="noopener noreferrer"><img src="img/Andromedan_Automatons.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andromedan Automatons.html" target="_blank" rel="noopener noreferrer">Andromedan Automatons</a></td>
+      <td>8.57</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79302</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>56.65</td>
+      <td>56.52</td>
+      <td>-0.13</td>
+      <td>184</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9457</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.25</td>
+      <td>58.10</td>
+      <td>-0.15</td>
+      <td>284</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td>5.50</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>81742</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.15</td>
+      <td>56.81</td>
+      <td>-0.34</td>
+      <td>213</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106847" target="_blank" rel="noopener noreferrer"><img src="img/Tricorder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tricorder.html" target="_blank" rel="noopener noreferrer">Tricorder</a></td>
+      <td>10.57</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19827</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.65</td>
+      <td>57.74</td>
+      <td>-0.91</td>
+      <td>239</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34467</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.25</td>
+      <td>57.26</td>
+      <td>-0.99</td>
+      <td>234</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36602</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>54.60</td>
+      <td>52.63</td>
+      <td>-1.97</td>
+      <td>133</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106698" target="_blank" rel="noopener noreferrer"><img src="img/Organic_Avulsion_Unit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Organic Avulsion Unit.html" target="_blank" rel="noopener noreferrer">Organic Avulsion Unit</a></td>
+      <td>7.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15252</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.95</td>
+      <td>55.96</td>
+      <td>-1.99</td>
+      <td>109</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.30</td>
+      <td>53.25</td>
+      <td>-2.05</td>
+      <td>154</td>
+      <td>51.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106578" target="_blank" rel="noopener noreferrer"><img src="img/70,000_Light-Years_from_Home.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//70,000 Light-Years from Home.html" target="_blank" rel="noopener noreferrer">70,000 Light-Years from Home</a></td>
+      <td>4.80</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22877</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.20</td>
+      <td>53.98</td>
+      <td>-3.22</td>
+      <td>113</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11897</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.25</td>
+      <td>51.35</td>
+      <td>-3.90</td>
+      <td>111</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106617" target="_blank" rel="noopener noreferrer"><img src="img/There's_Coffee_in_that_Nebula.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//There's Coffee in that Nebula.html" target="_blank" rel="noopener noreferrer">There's Coffee in that Nebula</a></td>
+      <td>8.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91807</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.10</td>
+      <td>52.91</td>
+      <td>-4.19</td>
+      <td>189</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17997</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.50</td>
+      <td>52.76</td>
+      <td>-4.74</td>
+      <td>163</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6102</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>58.85</td>
+      <td>53.51</td>
+      <td>-5.34</td>
+      <td>271</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106598" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Janeway.html" target="_blank" rel="noopener noreferrer">Hologram Janeway</a></td>
+      <td>3.45</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21352</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>57.85</td>
+      <td>50.94</td>
+      <td>-6.91</td>
+      <td>106</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19522</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>2.03</td>
+      <td><a href=".//Antagonist Incorporator.html" target="_blank" rel="noopener noreferrer">Antagonist Incorporator</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106580" target="_blank" rel="noopener noreferrer"><img src="img/Antagonist_Incorporator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.4</td>
+      <td>55.85</td>
+      <td>48.28</td>
+      <td>-7.57</td>
+      <td>116</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

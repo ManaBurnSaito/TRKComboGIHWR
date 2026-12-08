@@ -1,0 +1,416 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>57907</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.00</td>
+      <td>63.46</td>
+      <td>8.46</td>
+      <td>104</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20087</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.50</td>
+      <td>60.66</td>
+      <td>6.16</td>
+      <td>122</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49977</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.45</td>
+      <td>60.38</td>
+      <td>5.93</td>
+      <td>106</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85967</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.75</td>
+      <td>59.65</td>
+      <td>5.90</td>
+      <td>114</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66752</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.80</td>
+      <td>59.85</td>
+      <td>5.05</td>
+      <td>137</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57602</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.40</td>
+      <td>58.18</td>
+      <td>4.78</td>
+      <td>110</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87492</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.15</td>
+      <td>58.82</td>
+      <td>4.67</td>
+      <td>102</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85357</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.35</td>
+      <td>58.77</td>
+      <td>4.42</td>
+      <td>114</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92067</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.95</td>
+      <td>57.35</td>
+      <td>4.40</td>
+      <td>136</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46012</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.50</td>
+      <td>56.73</td>
+      <td>4.23</td>
+      <td>104</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14902</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.75</td>
+      <td>57.60</td>
+      <td>1.85</td>
+      <td>125</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23137</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.05</td>
+      <td>54.87</td>
+      <td>1.82</td>
+      <td>113</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>80172</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.10</td>
+      <td>50.83</td>
+      <td>-0.27</td>
+      <td>781</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td>6.82</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>56077</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.75</td>
+      <td>53.33</td>
+      <td>-0.42</td>
+      <td>150</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68277</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.70</td>
+      <td>54.05</td>
+      <td>-0.65</td>
+      <td>148</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21612</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.82</td>
+      <td><a href=".//Engineered Explosives.html" target="_blank" rel="noopener noreferrer">Engineered Explosives</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106841" target="_blank" rel="noopener noreferrer"><img src="img/Engineered_Explosives.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.70</td>
+      <td>49.17</td>
+      <td>-4.53</td>
+      <td>120</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

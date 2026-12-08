@@ -1,0 +1,1233 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>26959</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.15</td>
+      <td>62.04</td>
+      <td>8.89</td>
+      <td>108</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106666" target="_blank" rel="noopener noreferrer"><img src="img/Wesley_Crusher,_Starfleet_Cadet.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wesley Crusher, Starfleet Cadet.html" target="_blank" rel="noopener noreferrer">Wesley Crusher, Starfleet Cadet</a></td>
+      <td>2.75</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>19944</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.25</td>
+      <td>60.62</td>
+      <td>7.37</td>
+      <td>325</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81554</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.60</td>
+      <td>56.40</td>
+      <td>5.80</td>
+      <td>172</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106846" target="_blank" rel="noopener noreferrer"><img src="img/Tea,_Earl_Grey,_Hot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tea, Earl Grey, Hot.html" target="_blank" rel="noopener noreferrer">Tea, Earl Grey, Hot</a></td>
+      <td>11.51</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16589</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.05</td>
+      <td>55.12</td>
+      <td>5.07</td>
+      <td>283</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39464</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.90</td>
+      <td>53.83</td>
+      <td>2.93</td>
+      <td>444</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37939</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.35</td>
+      <td>56.01</td>
+      <td>2.66</td>
+      <td>291</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22079</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.35</td>
+      <td>52.74</td>
+      <td>2.39</td>
+      <td>584</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106650" target="_blank" rel="noopener noreferrer"><img src="img/Melkotian_Adjudicator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Melkotian Adjudicator.html" target="_blank" rel="noopener noreferrer">Melkotian Adjudicator</a></td>
+      <td>10.34</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15369</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.55</td>
+      <td>54.69</td>
+      <td>2.14</td>
+      <td>448</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28484</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.20</td>
+      <td>53.30</td>
+      <td>2.10</td>
+      <td>182</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69659</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.55</td>
+      <td>54.44</td>
+      <td>1.89</td>
+      <td>169</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>74539</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.85</td>
+      <td>52.71</td>
+      <td>1.86</td>
+      <td>277</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106823" target="_blank" rel="noopener noreferrer"><img src="img/Lore,_Positronic_Provocateur.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lore, Positronic Provocateur.html" target="_blank" rel="noopener noreferrer">Lore, Positronic Provocateur</a></td>
+      <td>7.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>75149</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.95</td>
+      <td>53.57</td>
+      <td>1.62</td>
+      <td>140</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106825" target="_blank" rel="noopener noreferrer"><img src="img/Mirror_Universe_Intrusion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mirror Universe Intrusion.html" target="_blank" rel="noopener noreferrer">Mirror Universe Intrusion</a></td>
+      <td>2.85</td>
+      <td>UB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>40074</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>46.30</td>
+      <td>47.86</td>
+      <td>1.56</td>
+      <td>374</td>
+      <td>44.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106709" target="_blank" rel="noopener noreferrer"><img src="img/Tell_Me_What_You_See.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tell Me What You See.html" target="_blank" rel="noopener noreferrer">Tell Me What You See</a></td>
+      <td>8.18</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17809</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.15</td>
+      <td>52.68</td>
+      <td>1.53</td>
+      <td>522</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20249</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.75</td>
+      <td>52.19</td>
+      <td>1.44</td>
+      <td>320</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106644" target="_blank" rel="noopener noreferrer"><img src="img/Jett_Reno,_Problem_Solver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jett Reno, Problem Solver.html" target="_blank" rel="noopener noreferrer">Jett Reno, Problem Solver</a></td>
+      <td>7.52</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35499</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.35</td>
+      <td>52.60</td>
+      <td>1.25</td>
+      <td>173</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21469</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.45</td>
+      <td>53.43</td>
+      <td>0.98</td>
+      <td>496</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32449</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.15</td>
+      <td>54.11</td>
+      <td>0.96</td>
+      <td>414</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40684</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.25</td>
+      <td>50.85</td>
+      <td>0.60</td>
+      <td>236</td>
+      <td>51.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106711" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Loyalty.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Loyalty.html" target="_blank" rel="noopener noreferrer">Test of Loyalty</a></td>
+      <td>8.01</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15674</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.05</td>
+      <td>52.55</td>
+      <td>0.50</td>
+      <td>137</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25129</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.85</td>
+      <td>52.11</td>
+      <td>0.26</td>
+      <td>190</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39769</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.45</td>
+      <td>51.43</td>
+      <td>-0.02</td>
+      <td>733</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32754</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>48.70</td>
+      <td>48.65</td>
+      <td>-0.05</td>
+      <td>222</td>
+      <td>48.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106685" target="_blank" rel="noopener noreferrer"><img src="img/Gabriel_Lorca,_Mirror_Menace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gabriel Lorca, Mirror Menace.html" target="_blank" rel="noopener noreferrer">Gabriel Lorca, Mirror Menace</a></td>
+      <td>8.40</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32144</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.25</td>
+      <td>53.00</td>
+      <td>-0.25</td>
+      <td>200</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106683" target="_blank" rel="noopener noreferrer"><img src="img/Elim_Garak,_Simple_Tailor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Elim Garak, Simple Tailor.html" target="_blank" rel="noopener noreferrer">Elim Garak, Simple Tailor</a></td>
+      <td>2.52</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>37329</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.70</td>
+      <td>52.27</td>
+      <td>-0.43</td>
+      <td>352</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26349</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.35</td>
+      <td>51.74</td>
+      <td>-0.61</td>
+      <td>230</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36414</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>48.60</td>
+      <td>47.83</td>
+      <td>-0.77</td>
+      <td>2216</td>
+      <td>48.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td>11.44</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19639</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.45</td>
+      <td>49.62</td>
+      <td>-0.83</td>
+      <td>264</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14149</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.90</td>
+      <td>50.00</td>
+      <td>-0.90</td>
+      <td>132</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106624" target="_blank" rel="noopener noreferrer"><img src="img/The_Caretaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Caretaker.html" target="_blank" rel="noopener noreferrer">The Caretaker</a></td>
+      <td>2.68</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>30314</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.40</td>
+      <td>50.34</td>
+      <td>-1.06</td>
+      <td>296</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106677" target="_blank" rel="noopener noreferrer"><img src="img/Commander_Raffi_Musiker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Commander Raffi Musiker.html" target="_blank" rel="noopener noreferrer">Commander Raffi Musiker</a></td>
+      <td>6.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>83689</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.50</td>
+      <td>50.38</td>
+      <td>-1.12</td>
+      <td>131</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106853" target="_blank" rel="noopener noreferrer"><img src="img/Artificial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Artificial Anomaly.html" target="_blank" rel="noopener noreferrer">Artificial Anomaly</a></td>
+      <td>9.15</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35194</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.05</td>
+      <td>48.91</td>
+      <td>-1.14</td>
+      <td>276</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106693" target="_blank" rel="noopener noreferrer"><img src="img/Impossible_Choice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Impossible Choice.html" target="_blank" rel="noopener noreferrer">Impossible Choice</a></td>
+      <td>6.19</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31839</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.40</td>
+      <td>51.22</td>
+      <td>-1.18</td>
+      <td>531</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38244</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.40</td>
+      <td>50.21</td>
+      <td>-1.19</td>
+      <td>468</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78504</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.20</td>
+      <td>50.94</td>
+      <td>-1.26</td>
+      <td>106</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85824</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.50</td>
+      <td>50.94</td>
+      <td>-1.56</td>
+      <td>106</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21774</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.10</td>
+      <td>48.80</td>
+      <td>-2.30</td>
+      <td>332</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34584</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.85</td>
+      <td>50.50</td>
+      <td>-2.35</td>
+      <td>497</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>76369</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>49.70</td>
+      <td>47.29</td>
+      <td>-2.41</td>
+      <td>387</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106829" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine.html" target="_blank" rel="noopener noreferrer">Seven of Nine</a></td>
+      <td>6.90</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30619</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.80</td>
+      <td>51.10</td>
+      <td>-2.70</td>
+      <td>272</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25739</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.75</td>
+      <td>47.91</td>
+      <td>-2.84</td>
+      <td>215</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37634</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.70</td>
+      <td>48.79</td>
+      <td>-2.91</td>
+      <td>207</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15064</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.25</td>
+      <td>47.73</td>
+      <td>-3.52</td>
+      <td>176</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88264</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.20</td>
+      <td>48.60</td>
+      <td>-3.60</td>
+      <td>107</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18114</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.10</td>
+      <td>48.31</td>
+      <td>-3.79</td>
+      <td>236</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24519</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.40</td>
+      <td>47.53</td>
+      <td>-3.87</td>
+      <td>223</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22994</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.80</td>
+      <td>47.62</td>
+      <td>-4.18</td>
+      <td>210</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57764</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>53.75</td>
+      <td>49.53</td>
+      <td>-4.22</td>
+      <td>107</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31534</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.25</td>
+      <td>46.58</td>
+      <td>-4.67</td>
+      <td>161</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106681" target="_blank" rel="noopener noreferrer"><img src="img/De-evolve.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//De-evolve.html" target="_blank" rel="noopener noreferrer">De-evolve</a></td>
+      <td>6.13</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16894</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.15</td>
+      <td>47.27</td>
+      <td>-4.88</td>
+      <td>165</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91924</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.70</td>
+      <td>46.61</td>
+      <td>-5.09</td>
+      <td>236</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>79419</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.25</td>
+      <td>46.15</td>
+      <td>-5.10</td>
+      <td>117</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89179</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.45</td>
+      <td>47.33</td>
+      <td>-5.12</td>
+      <td>281</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84909</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.55</td>
+      <td>45.71</td>
+      <td>-5.84</td>
+      <td>105</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40379</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.80</td>
+      <td>45.62</td>
+      <td>-6.18</td>
+      <td>217</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29399</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>52.65</td>
+      <td>45.64</td>
+      <td>-7.01</td>
+      <td>149</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28789</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>51.35</td>
+      <td>43.37</td>
+      <td>-7.98</td>
+      <td>166</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18724</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.20</td>
+      <td>41.35</td>
+      <td>-8.85</td>
+      <td>104</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106639" target="_blank" rel="noopener noreferrer"><img src="img/Highly_Illogical.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Highly Illogical.html" target="_blank" rel="noopener noreferrer">Highly Illogical</a></td>
+      <td>9.38</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28179</th>
+      <td>common</td>
+      <td>B</td>
+      <td>11.44</td>
+      <td><a href=".//Obsidian Order Operative.html" target="_blank" rel="noopener noreferrer">Obsidian Order Operative</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106697" target="_blank" rel="noopener noreferrer"><img src="img/Obsidian_Order_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.6</td>
+      <td>50.15</td>
+      <td>38.10</td>
+      <td>-12.05</td>
+      <td>126</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

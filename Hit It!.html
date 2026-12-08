@@ -1,0 +1,1214 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>83503</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.55</td>
+      <td>69.08</td>
+      <td>13.53</td>
+      <td>152</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49038</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.50</td>
+      <td>65.07</td>
+      <td>9.57</td>
+      <td>146</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47208</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>57.40</td>
+      <td>66.44</td>
+      <td>9.04</td>
+      <td>146</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20063</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.20</td>
+      <td>64.34</td>
+      <td>8.14</td>
+      <td>129</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46293</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.90</td>
+      <td>61.73</td>
+      <td>7.83</td>
+      <td>243</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61543</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>57.85</td>
+      <td>65.15</td>
+      <td>7.30</td>
+      <td>198</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66423</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.15</td>
+      <td>62.35</td>
+      <td>6.20</td>
+      <td>170</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106795" target="_blank" rel="noopener noreferrer"><img src="img/Syndicate_Liquidators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Syndicate Liquidators.html" target="_blank" rel="noopener noreferrer">Syndicate Liquidators</a></td>
+      <td>3.44</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14878</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>57.45</td>
+      <td>62.28</td>
+      <td>4.83</td>
+      <td>114</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48123</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>57.60</td>
+      <td>62.32</td>
+      <td>4.72</td>
+      <td>138</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63983</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.10</td>
+      <td>59.50</td>
+      <td>4.40</td>
+      <td>200</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55748</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.60</td>
+      <td>60.93</td>
+      <td>4.33</td>
+      <td>151</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106760" target="_blank" rel="noopener noreferrer"><img src="img/Amok_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Amok Time.html" target="_blank" rel="noopener noreferrer">Amok Time</a></td>
+      <td>3.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>88993</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.25</td>
+      <td>59.35</td>
+      <td>4.10</td>
+      <td>123</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69473</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.50</td>
+      <td>58.46</td>
+      <td>3.96</td>
+      <td>130</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106806" target="_blank" rel="noopener noreferrer"><img src="img/Cleveland_Booker,_Empath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cleveland Booker, Empath.html" target="_blank" rel="noopener noreferrer">Cleveland Booker, Empath</a></td>
+      <td>4.55</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89908</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.85</td>
+      <td>58.49</td>
+      <td>3.64</td>
+      <td>106</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106873" target="_blank" rel="noopener noreferrer"><img src="img/Spatial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spatial Anomaly.html" target="_blank" rel="noopener noreferrer">Spatial Anomaly</a></td>
+      <td>8.37</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63068</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.70</td>
+      <td>59.00</td>
+      <td>3.30</td>
+      <td>339</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87468</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.85</td>
+      <td>58.90</td>
+      <td>3.05</td>
+      <td>326</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52088</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.80</td>
+      <td>57.55</td>
+      <td>2.75</td>
+      <td>351</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91738</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.20</td>
+      <td>58.90</td>
+      <td>2.70</td>
+      <td>163</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106879" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Anomaly.html" target="_blank" rel="noopener noreferrer">Temporal Anomaly</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68253</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.40</td>
+      <td>58.89</td>
+      <td>2.49</td>
+      <td>377</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42938</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.30</td>
+      <td>58.78</td>
+      <td>2.48</td>
+      <td>279</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85333</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.05</td>
+      <td>58.24</td>
+      <td>2.19</td>
+      <td>170</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59103</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.45</td>
+      <td>57.61</td>
+      <td>2.16</td>
+      <td>309</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85943</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.45</td>
+      <td>57.46</td>
+      <td>2.01</td>
+      <td>181</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42328</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.60</td>
+      <td>57.35</td>
+      <td>1.75</td>
+      <td>204</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72828</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.50</td>
+      <td>56.21</td>
+      <td>1.71</td>
+      <td>1939</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td>3.89</td>
+      <td>RG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>49953</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.15</td>
+      <td>57.75</td>
+      <td>1.60</td>
+      <td>355</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49343</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.55</td>
+      <td>57.14</td>
+      <td>1.59</td>
+      <td>329</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43548</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.45</td>
+      <td>57.03</td>
+      <td>1.58</td>
+      <td>128</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106720" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Michael_Burnham.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Michael Burnham.html" target="_blank" rel="noopener noreferrer">Captain Michael Burnham</a></td>
+      <td>5.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46903</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>57.05</td>
+      <td>58.16</td>
+      <td>1.11</td>
+      <td>141</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56053</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.45</td>
+      <td>56.42</td>
+      <td>0.97</td>
+      <td>374</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17318</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.50</td>
+      <td>57.43</td>
+      <td>0.93</td>
+      <td>101</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64898</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.45</td>
+      <td>55.22</td>
+      <td>0.77</td>
+      <td>297</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45988</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.20</td>
+      <td>54.83</td>
+      <td>0.63</td>
+      <td>352</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60628</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.55</td>
+      <td>56.05</td>
+      <td>0.50</td>
+      <td>157</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44463</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.85</td>
+      <td>55.17</td>
+      <td>0.32</td>
+      <td>116</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58798</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.40</td>
+      <td>56.64</td>
+      <td>0.24</td>
+      <td>143</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55443</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.05</td>
+      <td>55.17</td>
+      <td>0.12</td>
+      <td>116</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106759" target="_blank" rel="noopener noreferrer"><img src="img/Adversary_by_Algorithm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adversary by Algorithm.html" target="_blank" rel="noopener noreferrer">Adversary by Algorithm</a></td>
+      <td>5.37</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68558</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.15</td>
+      <td>55.14</td>
+      <td>-0.01</td>
+      <td>321</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62458</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.70</td>
+      <td>55.63</td>
+      <td>-0.07</td>
+      <td>151</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106782" target="_blank" rel="noopener noreferrer"><img src="img/Jake_Sisko,_War_Correspondent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jake Sisko, War Correspondent.html" target="_blank" rel="noopener noreferrer">Jake Sisko, War Correspondent</a></td>
+      <td>4.95</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>79538</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.20</td>
+      <td>53.85</td>
+      <td>-0.35</td>
+      <td>104</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65203</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.70</td>
+      <td>55.26</td>
+      <td>-0.44</td>
+      <td>152</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106791" target="_blank" rel="noopener noreferrer"><img src="img/Species_8472.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Species 8472.html" target="_blank" rel="noopener noreferrer">Species 8472</a></td>
+      <td>4.73</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66118</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.25</td>
+      <td>55.47</td>
+      <td>-0.78</td>
+      <td>128</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66728</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.50</td>
+      <td>55.53</td>
+      <td>-0.97</td>
+      <td>398</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54223</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>57.70</td>
+      <td>56.69</td>
+      <td>-1.01</td>
+      <td>157</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49648</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.70</td>
+      <td>54.60</td>
+      <td>-1.10</td>
+      <td>315</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57883</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.70</td>
+      <td>55.53</td>
+      <td>-1.17</td>
+      <td>416</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70083</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.55</td>
+      <td>55.25</td>
+      <td>-1.30</td>
+      <td>257</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106808" target="_blank" rel="noopener noreferrer"><img src="img/Dal_R'El,_Augment_Orphan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dal R'El, Augment Orphan.html" target="_blank" rel="noopener noreferrer">Dal R'El, Augment Orphan</a></td>
+      <td>5.29</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57578</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.10</td>
+      <td>53.72</td>
+      <td>-1.38</td>
+      <td>296</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84113</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.55</td>
+      <td>53.15</td>
+      <td>-1.40</td>
+      <td>111</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88383</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.15</td>
+      <td>53.49</td>
+      <td>-1.66</td>
+      <td>129</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52393</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.05</td>
+      <td>53.36</td>
+      <td>-1.69</td>
+      <td>283</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92043</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.65</td>
+      <td>52.92</td>
+      <td>-1.73</td>
+      <td>274</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63373</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.75</td>
+      <td>52.89</td>
+      <td>-2.86</td>
+      <td>121</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106785" target="_blank" rel="noopener noreferrer"><img src="img/Mugato.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mugato.html" target="_blank" rel="noopener noreferrer">Mugato</a></td>
+      <td>3.71</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60323</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.10</td>
+      <td>50.24</td>
+      <td>-3.86</td>
+      <td>205</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47513</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.45</td>
+      <td>51.49</td>
+      <td>-3.96</td>
+      <td>101</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106733" target="_blank" rel="noopener noreferrer"><img src="img/La'An_Noonien-Singh,_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//La'An Noonien-Singh, Security.html" target="_blank" rel="noopener noreferrer">La'An Noonien-Singh, Security</a></td>
+      <td>4.99</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67643</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.80</td>
+      <td>50.88</td>
+      <td>-4.92</td>
+      <td>114</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59408</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.85</td>
+      <td>47.40</td>
+      <td>-6.45</td>
+      <td>173</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106772" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Supervisor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Supervisor.html" target="_blank" rel="noopener noreferrer">Dominion Supervisor</a></td>
+      <td>9.46</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34703</th>
+      <td>rare</td>
+      <td>RG</td>
+      <td>3.89</td>
+      <td><a href=".//Hit It!.html" target="_blank" rel="noopener noreferrer">Hit It!</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106817" target="_blank" rel="noopener noreferrer"><img src="img/Hit_It!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.80</td>
+      <td>47.27</td>
+      <td>-8.53</td>
+      <td>110</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

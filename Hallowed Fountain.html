@@ -1,0 +1,1784 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>65249</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.45</td>
+      <td>67.18</td>
+      <td>11.73</td>
+      <td>131</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106791" target="_blank" rel="noopener noreferrer"><img src="img/Species_8472.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Species 8472.html" target="_blank" rel="noopener noreferrer">Species 8472</a></td>
+      <td>4.73</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76839</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.95</td>
+      <td>68.60</td>
+      <td>11.65</td>
+      <td>121</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31394</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>58.70</td>
+      <td>69.52</td>
+      <td>10.82</td>
+      <td>105</td>
+      <td>63.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106680" target="_blank" rel="noopener noreferrer"><img src="img/The_Destruction_of_Praxis.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Destruction of Praxis.html" target="_blank" rel="noopener noreferrer">The Destruction of Praxis</a></td>
+      <td>2.35</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>70434</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.85</td>
+      <td>65.55</td>
+      <td>10.70</td>
+      <td>119</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32004</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.10</td>
+      <td>65.24</td>
+      <td>10.14</td>
+      <td>164</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>76229</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.85</td>
+      <td>63.89</td>
+      <td>10.04</td>
+      <td>108</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106828" target="_blank" rel="noopener noreferrer"><img src="img/Sarek,_Federation_Ambassador.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarek, Federation Ambassador.html" target="_blank" rel="noopener noreferrer">Sarek, Federation Ambassador</a></td>
+      <td>5.48</td>
+      <td>WUG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>61589</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>57.60</td>
+      <td>66.87</td>
+      <td>9.27</td>
+      <td>166</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49389</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.30</td>
+      <td>64.46</td>
+      <td>9.16</td>
+      <td>121</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22854</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.90</td>
+      <td>64.49</td>
+      <td>8.59</td>
+      <td>107</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106652" target="_blank" rel="noopener noreferrer"><img src="img/Nyota_Uhura,_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nyota Uhura, Communications.html" target="_blank" rel="noopener noreferrer">Nyota Uhura, Communications</a></td>
+      <td>3.43</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>83549</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.30</td>
+      <td>63.56</td>
+      <td>8.26</td>
+      <td>225</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17059</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.85</td>
+      <td>62.70</td>
+      <td>7.85</td>
+      <td>185</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106633" target="_blank" rel="noopener noreferrer"><img src="img/Energize.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Energize.html" target="_blank" rel="noopener noreferrer">Energize</a></td>
+      <td>7.06</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17364</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.25</td>
+      <td>63.48</td>
+      <td>7.23</td>
+      <td>293</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106634" target="_blank" rel="noopener noreferrer"><img src="img/Ensign_Pavel_Chekov.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ensign Pavel Chekov.html" target="_blank" rel="noopener noreferrer">Ensign Pavel Chekov</a></td>
+      <td>5.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89344</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.15</td>
+      <td>62.36</td>
+      <td>7.21</td>
+      <td>271</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25904</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.45</td>
+      <td>60.49</td>
+      <td>7.04</td>
+      <td>162</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106662" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Priorities.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Priorities.html" target="_blank" rel="noopener noreferrer">Test of Priorities</a></td>
+      <td>7.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91784</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.95</td>
+      <td>62.93</td>
+      <td>6.98</td>
+      <td>116</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106879" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Anomaly.html" target="_blank" rel="noopener noreferrer">Temporal Anomaly</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68604</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.90</td>
+      <td>61.84</td>
+      <td>6.94</td>
+      <td>152</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69824</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.25</td>
+      <td>61.67</td>
+      <td>6.42</td>
+      <td>227</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38409</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.10</td>
+      <td>60.50</td>
+      <td>6.40</td>
+      <td>119</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20109</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.95</td>
+      <td>62.31</td>
+      <td>6.36</td>
+      <td>642</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6079</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.10</td>
+      <td>61.11</td>
+      <td>6.01</td>
+      <td>108</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106597" target="_blank" rel="noopener noreferrer"><img src="img/Ghost_of_Illyria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ghost of Illyria.html" target="_blank" rel="noopener noreferrer">Ghost of Illyria</a></td>
+      <td>5.44</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19804</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.15</td>
+      <td>58.89</td>
+      <td>5.74</td>
+      <td>360</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>87514</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.60</td>
+      <td>61.27</td>
+      <td>5.67</td>
+      <td>173</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57624</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.85</td>
+      <td>60.23</td>
+      <td>5.38</td>
+      <td>259</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84159</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.30</td>
+      <td>59.62</td>
+      <td>5.32</td>
+      <td>156</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57929</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.45</td>
+      <td>61.74</td>
+      <td>5.29</td>
+      <td>311</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19499</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.95</td>
+      <td>60.00</td>
+      <td>5.05</td>
+      <td>195</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106641" target="_blank" rel="noopener noreferrer"><img src="img/Hoshi_Sato,_Exolinguist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hoshi Sato, Exolinguist.html" target="_blank" rel="noopener noreferrer">Hoshi Sato, Exolinguist</a></td>
+      <td>7.39</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>79584</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.95</td>
+      <td>58.87</td>
+      <td>4.92</td>
+      <td>141</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89039</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.00</td>
+      <td>59.86</td>
+      <td>4.86</td>
+      <td>279</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86294</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.35</td>
+      <td>60.10</td>
+      <td>4.75</td>
+      <td>193</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106861" target="_blank" rel="noopener noreferrer"><img src="img/Gaseous_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gaseous Anomaly.html" target="_blank" rel="noopener noreferrer">Gaseous Anomaly</a></td>
+      <td>8.38</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55794</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.35</td>
+      <td>61.06</td>
+      <td>4.71</td>
+      <td>113</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106760" target="_blank" rel="noopener noreferrer"><img src="img/Amok_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Amok Time.html" target="_blank" rel="noopener noreferrer">Amok Time</a></td>
+      <td>3.02</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>77144</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>57.15</td>
+      <td>61.67</td>
+      <td>4.52</td>
+      <td>300</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106831" target="_blank" rel="noopener noreferrer"><img src="img/The_Traveler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Traveler.html" target="_blank" rel="noopener noreferrer">The Traveler</a></td>
+      <td>5.60</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6689</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.15</td>
+      <td>59.58</td>
+      <td>4.43</td>
+      <td>475</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60369</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.85</td>
+      <td>58.13</td>
+      <td>4.28</td>
+      <td>246</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67689</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.55</td>
+      <td>59.66</td>
+      <td>4.11</td>
+      <td>119</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106799" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Voyager,_Lone_Wanderer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Voyager, Lone Wanderer.html" target="_blank" rel="noopener noreferrer">U.S.S. Voyager, Lone Wanderer</a></td>
+      <td>3.34</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>84769</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.35</td>
+      <td>59.43</td>
+      <td>4.08</td>
+      <td>106</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106856" target="_blank" rel="noopener noreferrer"><img src="img/Breeding_Pool.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Breeding Pool.html" target="_blank" rel="noopener noreferrer">Breeding Pool</a></td>
+      <td>5.17</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>77449</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.50</td>
+      <td>60.58</td>
+      <td>4.08</td>
+      <td>104</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106832" target="_blank" rel="noopener noreferrer"><img src="img/Vash,_Freelance_Archaeologist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vash, Freelance Archaeologist.html" target="_blank" rel="noopener noreferrer">Vash, Freelance Archaeologist</a></td>
+      <td>4.33</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21634</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.15</td>
+      <td>59.07</td>
+      <td>3.92</td>
+      <td>496</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56099</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.20</td>
+      <td>59.04</td>
+      <td>3.84</td>
+      <td>376</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18279</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.80</td>
+      <td>58.50</td>
+      <td>3.70</td>
+      <td>412</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64029</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.85</td>
+      <td>58.49</td>
+      <td>3.64</td>
+      <td>106</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14924</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>57.20</td>
+      <td>60.84</td>
+      <td>3.64</td>
+      <td>383</td>
+      <td>60.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106626" target="_blank" rel="noopener noreferrer"><img src="img/Cloak_and_Phaser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloak and Phaser.html" target="_blank" rel="noopener noreferrer">Cloak and Phaser</a></td>
+      <td>4.49</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13399</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.75</td>
+      <td>58.39</td>
+      <td>3.64</td>
+      <td>137</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106621" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Excelsior,_Cutting_Edge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Excelsior, Cutting Edge.html" target="_blank" rel="noopener noreferrer">U.S.S. Excelsior, Cutting Edge</a></td>
+      <td>3.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66774</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.25</td>
+      <td>59.77</td>
+      <td>3.52</td>
+      <td>343</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60674</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.30</td>
+      <td>58.76</td>
+      <td>3.46</td>
+      <td>177</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23159</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.50</td>
+      <td>57.88</td>
+      <td>3.38</td>
+      <td>368</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5774</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.45</td>
+      <td>56.69</td>
+      <td>3.24</td>
+      <td>157</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83244</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.05</td>
+      <td>56.25</td>
+      <td>3.20</td>
+      <td>144</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106851" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Core.html" target="_blank" rel="noopener noreferrer">Warp Core</a></td>
+      <td>10.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46034</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.95</td>
+      <td>56.91</td>
+      <td>2.96</td>
+      <td>188</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16754</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>52.75</td>
+      <td>55.56</td>
+      <td>2.81</td>
+      <td>144</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21939</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.80</td>
+      <td>56.60</td>
+      <td>2.80</td>
+      <td>394</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63114</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.45</td>
+      <td>58.09</td>
+      <td>2.64</td>
+      <td>303</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66164</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.00</td>
+      <td>58.62</td>
+      <td>2.62</td>
+      <td>116</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68299</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.15</td>
+      <td>58.62</td>
+      <td>2.47</td>
+      <td>435</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24684</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.10</td>
+      <td>56.51</td>
+      <td>2.41</td>
+      <td>292</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15534</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.25</td>
+      <td>57.54</td>
+      <td>2.29</td>
+      <td>398</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58844</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.15</td>
+      <td>58.39</td>
+      <td>2.24</td>
+      <td>149</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106770" target="_blank" rel="noopener noreferrer"><img src="img/David_and_Carol_Marcus,_Creators.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//David and Carol Marcus, Creators.html" target="_blank" rel="noopener noreferrer">David and Carol Marcus, Creators</a></td>
+      <td>3.35</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25294</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.55</td>
+      <td>56.76</td>
+      <td>2.21</td>
+      <td>333</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85379</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.80</td>
+      <td>58.01</td>
+      <td>2.21</td>
+      <td>312</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62504</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.45</td>
+      <td>57.39</td>
+      <td>1.94</td>
+      <td>115</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106782" target="_blank" rel="noopener noreferrer"><img src="img/Jake_Sisko,_War_Correspondent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Jake Sisko, War Correspondent.html" target="_blank" rel="noopener noreferrer">Jake Sisko, War Correspondent</a></td>
+      <td>4.95</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>88429</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.90</td>
+      <td>56.76</td>
+      <td>1.86</td>
+      <td>111</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26514</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.05</td>
+      <td>56.90</td>
+      <td>1.85</td>
+      <td>232</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106664" target="_blank" rel="noopener noreferrer"><img src="img/V'Ger,_the_Intruder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//V'Ger, the Intruder.html" target="_blank" rel="noopener noreferrer">V'Ger, the Intruder</a></td>
+      <td>4.95</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34749</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.55</td>
+      <td>57.21</td>
+      <td>1.66</td>
+      <td>208</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>284</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>52.60</td>
+      <td>54.11</td>
+      <td>1.51</td>
+      <td>146</td>
+      <td>51.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106578" target="_blank" rel="noopener noreferrer"><img src="img/70,000_Light-Years_from_Home.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//70,000 Light-Years from Home.html" target="_blank" rel="noopener noreferrer">70,000 Light-Years from Home</a></td>
+      <td>4.80</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24379</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>57.15</td>
+      <td>58.65</td>
+      <td>1.50</td>
+      <td>104</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106657" target="_blank" rel="noopener noreferrer"><img src="img/Seven_of_Nine,_Unassimilated.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Seven of Nine, Unassimilated.html" target="_blank" rel="noopener noreferrer">Seven of Nine, Unassimilated</a></td>
+      <td>2.05</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>15229</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.95</td>
+      <td>55.41</td>
+      <td>1.46</td>
+      <td>231</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106627" target="_blank" rel="noopener noreferrer"><img src="img/Cloistered_Telepath.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cloistered Telepath.html" target="_blank" rel="noopener noreferrer">Cloistered Telepath</a></td>
+      <td>10.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15839</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.75</td>
+      <td>56.03</td>
+      <td>1.28</td>
+      <td>141</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106629" target="_blank" rel="noopener noreferrer"><img src="img/Data,_New_Life.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Data, New Life.html" target="_blank" rel="noopener noreferrer">Data, New Life</a></td>
+      <td>4.32</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25599</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.20</td>
+      <td>54.47</td>
+      <td>1.27</td>
+      <td>235</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106661" target="_blank" rel="noopener noreferrer"><img src="img/Suus_Mahna_Practitioner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suus Mahna Practitioner.html" target="_blank" rel="noopener noreferrer">Suus Mahna Practitioner</a></td>
+      <td>11.48</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>86904</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.00</td>
+      <td>55.09</td>
+      <td>1.09</td>
+      <td>2271</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td>6.17</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>59149</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.20</td>
+      <td>56.11</td>
+      <td>0.91</td>
+      <td>180</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49999</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.90</td>
+      <td>56.77</td>
+      <td>0.87</td>
+      <td>155</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85074</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.25</td>
+      <td>55.06</td>
+      <td>0.81</td>
+      <td>178</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85989</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.20</td>
+      <td>56.00</td>
+      <td>0.80</td>
+      <td>225</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10349</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.35</td>
+      <td>52.94</td>
+      <td>-0.41</td>
+      <td>153</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>72569</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.05</td>
+      <td>54.60</td>
+      <td>-0.45</td>
+      <td>174</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55489</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.80</td>
+      <td>54.13</td>
+      <td>-0.67</td>
+      <td>109</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106759" target="_blank" rel="noopener noreferrer"><img src="img/Adversary_by_Algorithm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adversary by Algorithm.html" target="_blank" rel="noopener noreferrer">Adversary by Algorithm</a></td>
+      <td>5.37</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>92089</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.40</td>
+      <td>53.61</td>
+      <td>-0.79</td>
+      <td>360</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37494</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.40</td>
+      <td>54.17</td>
+      <td>-1.23</td>
+      <td>144</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92699</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.50</td>
+      <td>53.00</td>
+      <td>-1.50</td>
+      <td>383</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7909</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.10</td>
+      <td>53.49</td>
+      <td>-1.61</td>
+      <td>215</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78669</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.90</td>
+      <td>53.09</td>
+      <td>-1.81</td>
+      <td>243</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71654</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.95</td>
+      <td>53.05</td>
+      <td>-1.90</td>
+      <td>164</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106813" target="_blank" rel="noopener noreferrer"><img src="img/D'Vana_Tendi,_Optimistic_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Vana Tendi, Optimistic Ensign.html" target="_blank" rel="noopener noreferrer">D'Vana Tendi, Optimistic Ensign</a></td>
+      <td>7.28</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11569</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.05</td>
+      <td>52.07</td>
+      <td>-1.98</td>
+      <td>121</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17974</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.85</td>
+      <td>51.50</td>
+      <td>-2.35</td>
+      <td>200</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67994</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>55.15</td>
+      <td>52.70</td>
+      <td>-2.45</td>
+      <td>148</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106800" target="_blank" rel="noopener noreferrer"><img src="img/Warp_Speed.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warp Speed.html" target="_blank" rel="noopener noreferrer">Warp Speed</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64944</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>54.20</td>
+      <td>51.68</td>
+      <td>-2.52</td>
+      <td>149</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10654</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.85</td>
+      <td>51.13</td>
+      <td>-2.72</td>
+      <td>133</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106612" target="_blank" rel="noopener noreferrer"><img src="img/Shields_Up!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shields Up!.html" target="_blank" rel="noopener noreferrer">Shields Up!</a></td>
+      <td>9.20</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2419</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>53.80</td>
+      <td>50.85</td>
+      <td>-2.95</td>
+      <td>236</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6384</th>
+      <td>rare</td>
+      <td></td>
+      <td>6.17</td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106863" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.0</td>
+      <td>56.15</td>
+      <td>47.22</td>
+      <td>-8.93</td>
+      <td>108</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106598" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Janeway.html" target="_blank" rel="noopener noreferrer">Hologram Janeway</a></td>
+      <td>3.45</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

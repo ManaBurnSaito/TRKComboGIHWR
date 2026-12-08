@@ -1,0 +1,1727 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>39184</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.05</td>
+      <td>72.09</td>
+      <td>14.04</td>
+      <td>172</td>
+      <td>59.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106706" target="_blank" rel="noopener noreferrer"><img src="img/Storied_Veteran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Storied Veteran.html" target="_blank" rel="noopener noreferrer">Storied Veteran</a></td>
+      <td>5.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>53214</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.00</td>
+      <td>66.21</td>
+      <td>10.21</td>
+      <td>219</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106752" target="_blank" rel="noopener noreferrer"><img src="img/Targ_Wrangler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Targ Wrangler.html" target="_blank" rel="noopener noreferrer">Targ Wrangler</a></td>
+      <td>7.33</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>71209</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>59.05</td>
+      <td>69.23</td>
+      <td>10.18</td>
+      <td>260</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42234</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.85</td>
+      <td>64.97</td>
+      <td>8.12</td>
+      <td>688</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40404</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.00</td>
+      <td>63.06</td>
+      <td>7.06</td>
+      <td>222</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42844</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.55</td>
+      <td>64.46</td>
+      <td>6.91</td>
+      <td>650</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81884</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.95</td>
+      <td>62.73</td>
+      <td>6.78</td>
+      <td>110</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106847" target="_blank" rel="noopener noreferrer"><img src="img/Tricorder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tricorder.html" target="_blank" rel="noopener noreferrer">Tricorder</a></td>
+      <td>10.57</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88289</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.40</td>
+      <td>62.92</td>
+      <td>6.52</td>
+      <td>240</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24544</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.60</td>
+      <td>61.48</td>
+      <td>5.88</td>
+      <td>122</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49249</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.80</td>
+      <td>62.63</td>
+      <td>5.83</td>
+      <td>677</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7769</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.60</td>
+      <td>62.18</td>
+      <td>5.58</td>
+      <td>119</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47114</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.65</td>
+      <td>63.97</td>
+      <td>5.32</td>
+      <td>272</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48029</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.85</td>
+      <td>63.97</td>
+      <td>5.12</td>
+      <td>272</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>44369</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.10</td>
+      <td>60.99</td>
+      <td>4.89</td>
+      <td>487</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52299</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.30</td>
+      <td>61.07</td>
+      <td>4.77</td>
+      <td>447</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52909</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.60</td>
+      <td>60.36</td>
+      <td>4.76</td>
+      <td>275</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106751" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Analyst.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Analyst.html" target="_blank" rel="noopener noreferrer">Tal Shiar Analyst</a></td>
+      <td>9.77</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59009</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.70</td>
+      <td>61.45</td>
+      <td>4.75</td>
+      <td>179</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34609</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.05</td>
+      <td>61.73</td>
+      <td>4.68</td>
+      <td>243</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28204</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>54.35</td>
+      <td>58.93</td>
+      <td>4.58</td>
+      <td>168</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>53519</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.80</td>
+      <td>62.38</td>
+      <td>4.58</td>
+      <td>101</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106753" target="_blank" rel="noopener noreferrer"><img src="img/Tasha_Yar,_Out_of_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tasha Yar, Out of Time.html" target="_blank" rel="noopener noreferrer">Tasha Yar, Out of Time</a></td>
+      <td>2.29</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>6549</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.65</td>
+      <td>61.05</td>
+      <td>4.40</td>
+      <td>172</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29424</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.85</td>
+      <td>61.09</td>
+      <td>4.24</td>
+      <td>257</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50774</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.15</td>
+      <td>60.16</td>
+      <td>4.01</td>
+      <td>128</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106744" target="_blank" rel="noopener noreferrer"><img src="img/Ravenous_Cosmozoan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ravenous Cosmozoan.html" target="_blank" rel="noopener noreferrer">Ravenous Cosmozoan</a></td>
+      <td>7.68</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>74869</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.95</td>
+      <td>61.57</td>
+      <td>3.62</td>
+      <td>229</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106824" target="_blank" rel="noopener noreferrer"><img src="img/L'Rell,_Fierce_Visionary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//L'Rell, Fierce Visionary.html" target="_blank" rel="noopener noreferrer">L'Rell, Fierce Visionary</a></td>
+      <td>4.34</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28814</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.55</td>
+      <td>58.92</td>
+      <td>3.37</td>
+      <td>241</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43759</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.15</td>
+      <td>59.51</td>
+      <td>3.36</td>
+      <td>205</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106721" target="_blank" rel="noopener noreferrer"><img src="img/Captain's_Tutelage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain's Tutelage.html" target="_blank" rel="noopener noreferrer">Captain's Tutelage</a></td>
+      <td>10.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49859</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.40</td>
+      <td>60.74</td>
+      <td>3.34</td>
+      <td>703</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32474</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.35</td>
+      <td>60.46</td>
+      <td>3.11</td>
+      <td>263</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41624</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.05</td>
+      <td>60.09</td>
+      <td>3.04</td>
+      <td>233</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106714" target="_blank" rel="noopener noreferrer"><img src="img/Academy_Instructor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Academy Instructor.html" target="_blank" rel="noopener noreferrer">Academy Instructor</a></td>
+      <td>4.91</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11429</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.55</td>
+      <td>58.57</td>
+      <td>3.02</td>
+      <td>140</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2279</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.30</td>
+      <td>58.25</td>
+      <td>2.95</td>
+      <td>103</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29119</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.80</td>
+      <td>60.74</td>
+      <td>2.94</td>
+      <td>135</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30644</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.00</td>
+      <td>60.71</td>
+      <td>2.71</td>
+      <td>112</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41929</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.85</td>
+      <td>58.45</td>
+      <td>2.60</td>
+      <td>219</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106715" target="_blank" rel="noopener noreferrer"><img src="img/Beckett_Mariner,_Impetuous_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Beckett Mariner, Impetuous Ensign.html" target="_blank" rel="noopener noreferrer">Beckett Mariner, Impetuous Ensign</a></td>
+      <td>5.53</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>73649</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.10</td>
+      <td>58.33</td>
+      <td>2.23</td>
+      <td>120</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106820" target="_blank" rel="noopener noreferrer"><img src="img/Kirk,_Commanding_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirk, Commanding Officer.html" target="_blank" rel="noopener noreferrer">Kirk, Commanding Officer</a></td>
+      <td>6.70</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52604</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.90</td>
+      <td>58.04</td>
+      <td>2.14</td>
+      <td>286</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106750" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Security.html" target="_blank" rel="noopener noreferrer">Starfleet Security</a></td>
+      <td>10.06</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49554</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.95</td>
+      <td>59.06</td>
+      <td>2.11</td>
+      <td>596</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19969</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.45</td>
+      <td>59.52</td>
+      <td>2.07</td>
+      <td>210</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48944</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.75</td>
+      <td>58.68</td>
+      <td>1.93</td>
+      <td>363</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63889</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.35</td>
+      <td>58.26</td>
+      <td>1.91</td>
+      <td>115</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55959</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.70</td>
+      <td>58.48</td>
+      <td>1.78</td>
+      <td>171</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66024</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.50</td>
+      <td>59.26</td>
+      <td>1.76</td>
+      <td>108</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106794" target="_blank" rel="noopener noreferrer"><img src="img/Sylvia_Tilly,_Joy_of_Discovery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sylvia Tilly, Joy of Discovery.html" target="_blank" rel="noopener noreferrer">Sylvia Tilly, Joy of Discovery</a></td>
+      <td>3.96</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>89814</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.10</td>
+      <td>57.80</td>
+      <td>1.70</td>
+      <td>173</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106873" target="_blank" rel="noopener noreferrer"><img src="img/Spatial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spatial Anomaly.html" target="_blank" rel="noopener noreferrer">Spatial Anomaly</a></td>
+      <td>8.37</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82494</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.05</td>
+      <td>58.73</td>
+      <td>1.68</td>
+      <td>126</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>76699</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.45</td>
+      <td>60.00</td>
+      <td>1.55</td>
+      <td>165</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106830" target="_blank" rel="noopener noreferrer"><img src="img/Spock,_Always_Your_Friend.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spock, Always Your Friend.html" target="_blank" rel="noopener noreferrer">Spock, Always Your Friend</a></td>
+      <td>6.11</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>87374</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.10</td>
+      <td>58.43</td>
+      <td>1.33</td>
+      <td>166</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106865" target="_blank" rel="noopener noreferrer"><img src="img/Orion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Orion.html" target="_blank" rel="noopener noreferrer">Orion</a></td>
+      <td>7.28</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44064</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.00</td>
+      <td>58.26</td>
+      <td>1.26</td>
+      <td>3220</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td>1.75</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>19664</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>54.65</td>
+      <td>55.88</td>
+      <td>1.23</td>
+      <td>102</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66634</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.75</td>
+      <td>58.94</td>
+      <td>1.19</td>
+      <td>246</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21494</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.65</td>
+      <td>57.78</td>
+      <td>1.13</td>
+      <td>180</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31864</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.60</td>
+      <td>57.62</td>
+      <td>1.02</td>
+      <td>302</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37659</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.90</td>
+      <td>56.83</td>
+      <td>0.93</td>
+      <td>183</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37354</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.90</td>
+      <td>57.80</td>
+      <td>0.90</td>
+      <td>173</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47419</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.70</td>
+      <td>57.55</td>
+      <td>0.85</td>
+      <td>278</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106733" target="_blank" rel="noopener noreferrer"><img src="img/La'An_Noonien-Singh,_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//La'An Noonien-Singh, Security.html" target="_blank" rel="noopener noreferrer">La'An Noonien-Singh, Security</a></td>
+      <td>4.99</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37964</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.55</td>
+      <td>58.33</td>
+      <td>0.78</td>
+      <td>108</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51994</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.05</td>
+      <td>56.79</td>
+      <td>0.74</td>
+      <td>574</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84019</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.80</td>
+      <td>56.50</td>
+      <td>0.70</td>
+      <td>177</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51689</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.95</td>
+      <td>57.56</td>
+      <td>0.61</td>
+      <td>238</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106747" target="_blank" rel="noopener noreferrer"><img src="img/Sarcophagus,_Ship_of_the_Dead.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarcophagus, Ship of the Dead.html" target="_blank" rel="noopener noreferrer">Sarcophagus, Ship of the Dead</a></td>
+      <td>4.09</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54129</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.95</td>
+      <td>59.55</td>
+      <td>0.60</td>
+      <td>267</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>45894</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.45</td>
+      <td>55.93</td>
+      <td>0.48</td>
+      <td>447</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46809</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>58.30</td>
+      <td>58.66</td>
+      <td>0.36</td>
+      <td>254</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57484</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.35</td>
+      <td>56.69</td>
+      <td>0.34</td>
+      <td>157</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21799</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.30</td>
+      <td>55.63</td>
+      <td>0.33</td>
+      <td>142</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>53824</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.15</td>
+      <td>55.12</td>
+      <td>-0.03</td>
+      <td>127</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106754" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Identity.html" target="_blank" rel="noopener noreferrer">Test of Identity</a></td>
+      <td>8.66</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5634</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>54.95</td>
+      <td>54.90</td>
+      <td>-0.05</td>
+      <td>102</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64804</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.70</td>
+      <td>55.56</td>
+      <td>-0.14</td>
+      <td>171</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77614</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>54.90</td>
+      <td>54.63</td>
+      <td>-0.27</td>
+      <td>108</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106833" target="_blank" rel="noopener noreferrer"><img src="img/Worf,_Honor-Bound_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Worf, Honor-Bound Warrior.html" target="_blank" rel="noopener noreferrer">Worf, Honor-Bound Warrior</a></td>
+      <td>6.44</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39794</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.65</td>
+      <td>54.55</td>
+      <td>-1.10</td>
+      <td>176</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83409</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.80</td>
+      <td>55.36</td>
+      <td>-1.44</td>
+      <td>168</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106852" target="_blank" rel="noopener noreferrer"><img src="img/Andoria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andoria.html" target="_blank" rel="noopener noreferrer">Andoria</a></td>
+      <td>8.13</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69989</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.80</td>
+      <td>56.35</td>
+      <td>-1.45</td>
+      <td>126</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106808" target="_blank" rel="noopener noreferrer"><img src="img/Dal_R'El,_Augment_Orphan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dal R'El, Augment Orphan.html" target="_blank" rel="noopener noreferrer">Dal R'El, Augment Orphan</a></td>
+      <td>5.29</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15394</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.75</td>
+      <td>55.19</td>
+      <td>-1.56</td>
+      <td>154</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62974</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.95</td>
+      <td>55.29</td>
+      <td>-1.66</td>
+      <td>170</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57789</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.95</td>
+      <td>55.97</td>
+      <td>-1.98</td>
+      <td>243</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51079</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.90</td>
+      <td>53.71</td>
+      <td>-2.19</td>
+      <td>283</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106745" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Impulse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Impulse.html" target="_blank" rel="noopener noreferrer">Reckless Impulse</a></td>
+      <td>10.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23019</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.00</td>
+      <td>53.70</td>
+      <td>-2.30</td>
+      <td>162</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43454</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.70</td>
+      <td>54.00</td>
+      <td>-2.70</td>
+      <td>150</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106720" target="_blank" rel="noopener noreferrer"><img src="img/Captain_Michael_Burnham.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain Michael Burnham.html" target="_blank" rel="noopener noreferrer">Captain Michael Burnham</a></td>
+      <td>5.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68464</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.40</td>
+      <td>53.55</td>
+      <td>-2.85</td>
+      <td>183</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46199</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.15</td>
+      <td>52.15</td>
+      <td>-3.00</td>
+      <td>326</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38269</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.60</td>
+      <td>52.07</td>
+      <td>-3.53</td>
+      <td>121</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91949</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.90</td>
+      <td>51.77</td>
+      <td>-4.13</td>
+      <td>282</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54739</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.90</td>
+      <td>52.00</td>
+      <td>-4.90</td>
+      <td>100</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106757" target="_blank" rel="noopener noreferrer"><img src="img/Worf,_Intelligence_Contractor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Worf, Intelligence Contractor.html" target="_blank" rel="noopener noreferrer">Worf, Intelligence Contractor</a></td>
+      <td>2.73</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18139</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.30</td>
+      <td>51.22</td>
+      <td>-5.08</td>
+      <td>123</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68159</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>57.65</td>
+      <td>51.14</td>
+      <td>-6.51</td>
+      <td>219</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48334</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>55.35</td>
+      <td>44.78</td>
+      <td>-10.57</td>
+      <td>134</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106736" target="_blank" rel="noopener noreferrer"><img src="img/The_Naked_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Naked Time.html" target="_blank" rel="noopener noreferrer">The Naked Time</a></td>
+      <td>6.49</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25154</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>1.75</td>
+      <td><a href=".//D-7 Battle Cruiser.html" target="_blank" rel="noopener noreferrer">D-7 Battle Cruiser</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106722" target="_blank" rel="noopener noreferrer"><img src="img/D-7_Battle_Cruiser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>57.0</td>
+      <td>56.05</td>
+      <td>44.44</td>
+      <td>-11.61</td>
+      <td>126</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

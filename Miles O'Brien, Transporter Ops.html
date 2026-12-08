@@ -1,0 +1,1499 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>10698</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.75</td>
+      <td>64.29</td>
+      <td>10.54</td>
+      <td>112</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106613" target="_blank" rel="noopener noreferrer"><img src="img/Shuttle_Ace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shuttle Ace.html" target="_blank" rel="noopener noreferrer">Shuttle Ace</a></td>
+      <td>10.95</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17713</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.10</td>
+      <td>62.87</td>
+      <td>8.77</td>
+      <td>167</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106636" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Probe.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Probe.html" target="_blank" rel="noopener noreferrer">Federation Probe</a></td>
+      <td>9.72</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37538</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.65</td>
+      <td>62.39</td>
+      <td>7.74</td>
+      <td>109</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2463</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.85</td>
+      <td>63.33</td>
+      <td>7.48</td>
+      <td>120</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106586" target="_blank" rel="noopener noreferrer"><img src="img/Command_Subadjunct.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Subadjunct.html" target="_blank" rel="noopener noreferrer">Command Subadjunct</a></td>
+      <td>5.42</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>78408</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.15</td>
+      <td>62.50</td>
+      <td>7.35</td>
+      <td>144</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15273</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.50</td>
+      <td>62.68</td>
+      <td>7.18</td>
+      <td>142</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68038</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.40</td>
+      <td>63.25</td>
+      <td>6.85</td>
+      <td>166</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42113</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.60</td>
+      <td>62.26</td>
+      <td>6.66</td>
+      <td>106</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>78103</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.50</td>
+      <td>62.02</td>
+      <td>6.52</td>
+      <td>129</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106835" target="_blank" rel="noopener noreferrer"><img src="img/Zero,_Incorporeal_Sensate.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Zero, Incorporeal Sensate.html" target="_blank" rel="noopener noreferrer">Zero, Incorporeal Sensate</a></td>
+      <td>4.46</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21678</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.05</td>
+      <td>60.53</td>
+      <td>6.48</td>
+      <td>190</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19848</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.20</td>
+      <td>62.20</td>
+      <td>6.00</td>
+      <td>254</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13443</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.50</td>
+      <td>59.50</td>
+      <td>6.00</td>
+      <td>242</td>
+      <td>52.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106622" target="_blank" rel="noopener noreferrer"><img src="img/Vexing_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vexing Drone.html" target="_blank" rel="noopener noreferrer">Vexing Drone</a></td>
+      <td>9.28</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4293</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.80</td>
+      <td>59.65</td>
+      <td>5.85</td>
+      <td>285</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106592" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Medical_Hologram.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Medical Hologram.html" target="_blank" rel="noopener noreferrer">Emergency Medical Hologram</a></td>
+      <td>9.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49128</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.55</td>
+      <td>61.39</td>
+      <td>5.84</td>
+      <td>101</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>3378</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.00</td>
+      <td>59.76</td>
+      <td>5.76</td>
+      <td>169</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106589" target="_blank" rel="noopener noreferrer"><img src="img/DOT-7_Repair_Squad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//DOT-7 Repair Squad.html" target="_blank" rel="noopener noreferrer">DOT-7 Repair Squad</a></td>
+      <td>10.23</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37233</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.65</td>
+      <td>61.11</td>
+      <td>5.46</td>
+      <td>126</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>74138</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.15</td>
+      <td>61.61</td>
+      <td>5.46</td>
+      <td>112</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106822" target="_blank" rel="noopener noreferrer"><img src="img/Locutus,_the_One_Who_Speaks.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Locutus, the One Who Speaks.html" target="_blank" rel="noopener noreferrer">Locutus, the One Who Speaks</a></td>
+      <td>4.78</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22898</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.75</td>
+      <td>60.10</td>
+      <td>5.35</td>
+      <td>208</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106653" target="_blank" rel="noopener noreferrer"><img src="img/Open_Communications.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Open Communications.html" target="_blank" rel="noopener noreferrer">Open Communications</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>82373</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.80</td>
+      <td>61.07</td>
+      <td>5.27</td>
+      <td>131</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25033</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.80</td>
+      <td>59.90</td>
+      <td>5.10</td>
+      <td>192</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106660" target="_blank" rel="noopener noreferrer"><img src="img/Suurok-Class_Science_Vessel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Suurok-Class Science Vessel.html" target="_blank" rel="noopener noreferrer">Suurok-Class Science Vessel</a></td>
+      <td>8.61</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13138</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.00</td>
+      <td>60.00</td>
+      <td>5.00</td>
+      <td>170</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106621" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Excelsior,_Cutting_Edge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Excelsior, Cutting Edge.html" target="_blank" rel="noopener noreferrer">U.S.S. Excelsior, Cutting Edge</a></td>
+      <td>3.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5513</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.70</td>
+      <td>58.60</td>
+      <td>4.90</td>
+      <td>372</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106596" target="_blank" rel="noopener noreferrer"><img src="img/Free_Borg_Revolutionaries.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Free Borg Revolutionaries.html" target="_blank" rel="noopener noreferrer">Free Borg Revolutionaries</a></td>
+      <td>8.46</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88778</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.25</td>
+      <td>60.10</td>
+      <td>4.85</td>
+      <td>193</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106870" target="_blank" rel="noopener noreferrer"><img src="img/Risa.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Risa.html" target="_blank" rel="noopener noreferrer">Risa</a></td>
+      <td>8.11</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>938</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.40</td>
+      <td>59.07</td>
+      <td>4.67</td>
+      <td>193</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106581" target="_blank" rel="noopener noreferrer"><img src="img/Assembly_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assembly Specialist.html" target="_blank" rel="noopener noreferrer">Assembly Specialist</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>72308</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.30</td>
+      <td>59.88</td>
+      <td>4.58</td>
+      <td>167</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106816" target="_blank" rel="noopener noreferrer"><img src="img/Hemmer,_Fixing_What_Is_Broken.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hemmer, Fixing What Is Broken.html" target="_blank" rel="noopener noreferrer">Hemmer, Fixing What Is Broken</a></td>
+      <td>8.37</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8258</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.45</td>
+      <td>57.93</td>
+      <td>4.48</td>
+      <td>145</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106605" target="_blank" rel="noopener noreferrer"><img src="img/Pet_Sehlat.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pet Sehlat.html" target="_blank" rel="noopener noreferrer">Pet Sehlat</a></td>
+      <td>10.94</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6428</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.40</td>
+      <td>59.74</td>
+      <td>4.34</td>
+      <td>544</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31743</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.35</td>
+      <td>58.67</td>
+      <td>3.32</td>
+      <td>150</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>3988</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>52.50</td>
+      <td>55.71</td>
+      <td>3.21</td>
+      <td>140</td>
+      <td>50.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106591" target="_blank" rel="noopener noreferrer"><img src="img/Dr._McCoy,_Surly_Surgeon.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dr. McCoy, Surly Surgeon.html" target="_blank" rel="noopener noreferrer">Dr. McCoy, Surly Surgeon</a></td>
+      <td>5.81</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7648</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.35</td>
+      <td>58.53</td>
+      <td>3.18</td>
+      <td>434</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106603" target="_blank" rel="noopener noreferrer"><img src="img/Oberth-Class_Starship.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oberth-Class Starship.html" target="_blank" rel="noopener noreferrer">Oberth-Class Starship</a></td>
+      <td>7.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4903</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.80</td>
+      <td>56.70</td>
+      <td>2.90</td>
+      <td>194</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106594" target="_blank" rel="noopener noreferrer"><img src="img/Federation_Field_Medic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Federation Field Medic.html" target="_blank" rel="noopener noreferrer">Federation Field Medic</a></td>
+      <td>10.04</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10088</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.60</td>
+      <td>56.45</td>
+      <td>2.85</td>
+      <td>287</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106611" target="_blank" rel="noopener noreferrer"><img src="img/Set_Phasers_to_._._..png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Set Phasers to . . ..html" target="_blank" rel="noopener noreferrer">Set Phasers to . . .</a></td>
+      <td>8.82</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69563</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.50</td>
+      <td>58.29</td>
+      <td>2.79</td>
+      <td>175</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106807" target="_blank" rel="noopener noreferrer"><img src="img/Constable_Odo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Constable Odo.html" target="_blank" rel="noopener noreferrer">Constable Odo</a></td>
+      <td>5.08</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1243</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.25</td>
+      <td>57.94</td>
+      <td>2.69</td>
+      <td>214</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106582" target="_blank" rel="noopener noreferrer"><img src="img/Brad_Boimler,_Eager_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brad Boimler, Eager Ensign.html" target="_blank" rel="noopener noreferrer">Brad Boimler, Eager Ensign</a></td>
+      <td>5.06</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49738</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.15</td>
+      <td>58.47</td>
+      <td>2.32</td>
+      <td>118</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10393</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.10</td>
+      <td>56.31</td>
+      <td>2.21</td>
+      <td>325</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106612" target="_blank" rel="noopener noreferrer"><img src="img/Shields_Up!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shields Up!.html" target="_blank" rel="noopener noreferrer">Shields Up!</a></td>
+      <td>9.20</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11918</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>52.80</td>
+      <td>54.95</td>
+      <td>2.15</td>
+      <td>111</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106617" target="_blank" rel="noopener noreferrer"><img src="img/There's_Coffee_in_that_Nebula.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//There's Coffee in that Nebula.html" target="_blank" rel="noopener noreferrer">There's Coffee in that Nebula</a></td>
+      <td>8.68</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>90913</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.40</td>
+      <td>56.52</td>
+      <td>2.12</td>
+      <td>115</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106877" target="_blank" rel="noopener noreferrer"><img src="img/Subspace_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Subspace Anomaly.html" target="_blank" rel="noopener noreferrer">Subspace Anomaly</a></td>
+      <td>9.47</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>52.85</td>
+      <td>54.78</td>
+      <td>1.93</td>
+      <td>157</td>
+      <td>51.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106578" target="_blank" rel="noopener noreferrer"><img src="img/70,000_Light-Years_from_Home.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//70,000 Light-Years from Home.html" target="_blank" rel="noopener noreferrer">70,000 Light-Years from Home</a></td>
+      <td>4.80</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21373</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.40</td>
+      <td>57.21</td>
+      <td>1.81</td>
+      <td>222</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6123</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.40</td>
+      <td>58.17</td>
+      <td>1.77</td>
+      <td>208</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106598" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Janeway.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Janeway.html" target="_blank" rel="noopener noreferrer">Hologram Janeway</a></td>
+      <td>3.45</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27778</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.15</td>
+      <td>55.86</td>
+      <td>1.71</td>
+      <td>145</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106669" target="_blank" rel="noopener noreferrer"><img src="img/Assault_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assault Drone.html" target="_blank" rel="noopener noreferrer">Assault Drone</a></td>
+      <td>8.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>73528</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.85</td>
+      <td>56.52</td>
+      <td>1.67</td>
+      <td>115</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106820" target="_blank" rel="noopener noreferrer"><img src="img/Kirk,_Commanding_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirk, Commanding Officer.html" target="_blank" rel="noopener noreferrer">Kirk, Commanding Officer</a></td>
+      <td>6.70</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62853</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.70</td>
+      <td>57.34</td>
+      <td>1.64</td>
+      <td>143</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24423</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.35</td>
+      <td>55.86</td>
+      <td>1.51</td>
+      <td>111</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106658" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Spanner_Jockey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Spanner Jockey.html" target="_blank" rel="noopener noreferrer">Starfleet Spanner Jockey</a></td>
+      <td>10.09</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7038</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.50</td>
+      <td>55.42</td>
+      <td>0.92</td>
+      <td>2095</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td>3.05</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>34488</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.80</td>
+      <td>56.65</td>
+      <td>0.85</td>
+      <td>173</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81153</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.10</td>
+      <td>55.86</td>
+      <td>0.76</td>
+      <td>111</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106845" target="_blank" rel="noopener noreferrer"><img src="img/Sickbay.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sickbay.html" target="_blank" rel="noopener noreferrer">Sickbay</a></td>
+      <td>5.27</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>79323</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.20</td>
+      <td>54.92</td>
+      <td>0.72</td>
+      <td>122</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11613</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>51.15</td>
+      <td>51.69</td>
+      <td>0.54</td>
+      <td>118</td>
+      <td>47.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106616" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Conviction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Conviction.html" target="_blank" rel="noopener noreferrer">Test of Conviction</a></td>
+      <td>7.33</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>91828</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.65</td>
+      <td>55.16</td>
+      <td>0.51</td>
+      <td>223</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>92438</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.75</td>
+      <td>55.21</td>
+      <td>0.46</td>
+      <td>192</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106882" target="_blank" rel="noopener noreferrer"><img src="img/Vulcan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vulcan.html" target="_blank" rel="noopener noreferrer">Vulcan</a></td>
+      <td>8.40</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9478</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.80</td>
+      <td>56.19</td>
+      <td>0.39</td>
+      <td>194</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106609" target="_blank" rel="noopener noreferrer"><img src="img/Rutherford,_Upgraded_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rutherford, Upgraded Ensign.html" target="_blank" rel="noopener noreferrer">Rutherford, Upgraded Ensign</a></td>
+      <td>5.50</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11308</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.30</td>
+      <td>54.39</td>
+      <td>0.09</td>
+      <td>342</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106615" target="_blank" rel="noopener noreferrer"><img src="img/Tactical_Officer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tactical Officer.html" target="_blank" rel="noopener noreferrer">Tactical Officer</a></td>
+      <td>8.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55838</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.45</td>
+      <td>55.40</td>
+      <td>-0.05</td>
+      <td>139</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2158</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.05</td>
+      <td>53.88</td>
+      <td>-0.17</td>
+      <td>464</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106585" target="_blank" rel="noopener noreferrer"><img src="img/Command_Decision.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Command Decision.html" target="_blank" rel="noopener noreferrer">Command Decision</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5818</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.35</td>
+      <td>54.85</td>
+      <td>-0.50</td>
+      <td>206</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106597" target="_blank" rel="noopener noreferrer"><img src="img/Ghost_of_Illyria.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ghost of Illyria.html" target="_blank" rel="noopener noreferrer">Ghost of Illyria</a></td>
+      <td>5.44</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>83898</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.55</td>
+      <td>54.05</td>
+      <td>-0.50</td>
+      <td>148</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106854" target="_blank" rel="noopener noreferrer"><img src="img/Bajor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bajor.html" target="_blank" rel="noopener noreferrer">Bajor</a></td>
+      <td>8.76</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38148</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.35</td>
+      <td>53.60</td>
+      <td>-0.75</td>
+      <td>125</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18018</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.05</td>
+      <td>54.04</td>
+      <td>-1.01</td>
+      <td>161</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84813</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.50</td>
+      <td>52.91</td>
+      <td>-1.59</td>
+      <td>172</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57668</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.70</td>
+      <td>55.10</td>
+      <td>-1.60</td>
+      <td>147</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19543</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.40</td>
+      <td>51.55</td>
+      <td>-1.85</td>
+      <td>161</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40283</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.75</td>
+      <td>52.90</td>
+      <td>-1.85</td>
+      <td>155</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45773</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.20</td>
+      <td>51.72</td>
+      <td>-2.48</td>
+      <td>116</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9783</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>52.80</td>
+      <td>50.00</td>
+      <td>-2.80</td>
+      <td>102</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106610" target="_blank" rel="noopener noreferrer"><img src="img/Saavik,_Stoic_Student.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saavik, Stoic Student.html" target="_blank" rel="noopener noreferrer">Saavik, Stoic Student</a></td>
+      <td>8.14</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8563</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.05</td>
+      <td>51.14</td>
+      <td>-2.91</td>
+      <td>176</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106606" target="_blank" rel="noopener noreferrer"><img src="img/Picard,_Leading_by_Example.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Picard, Leading by Example.html" target="_blank" rel="noopener noreferrer">Picard, Leading by Example</a></td>
+      <td>5.58</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>328</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.55</td>
+      <td>50.38</td>
+      <td>-3.17</td>
+      <td>131</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106579" target="_blank" rel="noopener noreferrer"><img src="img/Andromedan_Automatons.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Andromedan Automatons.html" target="_blank" rel="noopener noreferrer">Andromedan Automatons</a></td>
+      <td>8.57</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66513</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>56.50</td>
+      <td>52.46</td>
+      <td>-4.04</td>
+      <td>122</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12528</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>54.55</td>
+      <td>50.00</td>
+      <td>-4.55</td>
+      <td>110</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106619" target="_blank" rel="noopener noreferrer"><img src="img/Una_Chin-Riley,_Number_One.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Una Chin-Riley, Number One.html" target="_blank" rel="noopener noreferrer">Una Chin-Riley, Number One</a></td>
+      <td>7.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57363</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>55.10</td>
+      <td>49.53</td>
+      <td>-5.57</td>
+      <td>107</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9173</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>51.75</td>
+      <td>45.53</td>
+      <td>-6.22</td>
+      <td>123</td>
+      <td>49.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106608" target="_blank" rel="noopener noreferrer"><img src="img/Pure_Energy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pure Energy.html" target="_blank" rel="noopener noreferrer">Pure Energy</a></td>
+      <td>11.32</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16493</th>
+      <td>rare</td>
+      <td>W</td>
+      <td>3.05</td>
+      <td><a href=".//Miles O'Brien, Transporter Ops.html" target="_blank" rel="noopener noreferrer">Miles O'Brien, Transporter Ops</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106601" target="_blank" rel="noopener noreferrer"><img src="img/Miles_O'Brien,_Transporter_Ops.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.5</td>
+      <td>53.00</td>
+      <td>46.53</td>
+      <td>-6.47</td>
+      <td>101</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106632" target="_blank" rel="noopener noreferrer"><img src="img/Emergency_Holographic_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Emergency Holographic Crew.html" target="_blank" rel="noopener noreferrer">Emergency Holographic Crew</a></td>
+      <td>11.04</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

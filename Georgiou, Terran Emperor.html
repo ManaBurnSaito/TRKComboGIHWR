@@ -1,0 +1,1271 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>30609</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.95</td>
+      <td>75.61</td>
+      <td>14.66</td>
+      <td>123</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15359</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.70</td>
+      <td>73.50</td>
+      <td>13.80</td>
+      <td>117</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106628" target="_blank" rel="noopener noreferrer"><img src="img/Consider_the_Prime_Directive.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Consider the Prime Directive.html" target="_blank" rel="noopener noreferrer">Consider the Prime Directive</a></td>
+      <td>8.59</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>84899</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.70</td>
+      <td>70.83</td>
+      <td>12.13</td>
+      <td>120</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106857" target="_blank" rel="noopener noreferrer"><img src="img/Cardassia_Prime.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cardassia Prime.html" target="_blank" rel="noopener noreferrer">Cardassia Prime</a></td>
+      <td>8.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38234</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.55</td>
+      <td>69.37</td>
+      <td>10.82</td>
+      <td>271</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64769</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.65</td>
+      <td>69.00</td>
+      <td>10.35</td>
+      <td>100</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106790" target="_blank" rel="noopener noreferrer"><img src="img/Saurian_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Saurian Explorer.html" target="_blank" rel="noopener noreferrer">Saurian Explorer</a></td>
+      <td>8.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83679</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.65</td>
+      <td>68.93</td>
+      <td>10.28</td>
+      <td>103</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106853" target="_blank" rel="noopener noreferrer"><img src="img/Artificial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Artificial Anomaly.html" target="_blank" rel="noopener noreferrer">Artificial Anomaly</a></td>
+      <td>9.15</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60194</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.30</td>
+      <td>68.47</td>
+      <td>10.17</td>
+      <td>111</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106775" target="_blank" rel="noopener noreferrer"><img src="img/Final_Frontier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Final Frontier.html" target="_blank" rel="noopener noreferrer">Final Frontier</a></td>
+      <td>8.78</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37624</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.85</td>
+      <td>68.68</td>
+      <td>9.83</td>
+      <td>265</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55924</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.65</td>
+      <td>69.18</td>
+      <td>9.53</td>
+      <td>159</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106761" target="_blank" rel="noopener noreferrer"><img src="img/Astute_Terraformer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Astute Terraformer.html" target="_blank" rel="noopener noreferrer">Astute Terraformer</a></td>
+      <td>6.96</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21459</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.60</td>
+      <td>68.97</td>
+      <td>9.37</td>
+      <td>145</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106648" target="_blank" rel="noopener noreferrer"><img src="img/Make_It_So.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Make It So.html" target="_blank" rel="noopener noreferrer">Make It So</a></td>
+      <td>7.94</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62939</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.90</td>
+      <td>69.14</td>
+      <td>9.24</td>
+      <td>175</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106784" target="_blank" rel="noopener noreferrer"><img src="img/Moopsy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moopsy.html" target="_blank" rel="noopener noreferrer">Moopsy</a></td>
+      <td>6.84</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27864</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.35</td>
+      <td>67.50</td>
+      <td>9.15</td>
+      <td>120</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106669" target="_blank" rel="noopener noreferrer"><img src="img/Assault_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assault Drone.html" target="_blank" rel="noopener noreferrer">Assault Drone</a></td>
+      <td>8.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29389</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.80</td>
+      <td>68.48</td>
+      <td>8.68</td>
+      <td>165</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49519</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.90</td>
+      <td>68.57</td>
+      <td>8.67</td>
+      <td>105</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19934</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.40</td>
+      <td>68.84</td>
+      <td>8.44</td>
+      <td>199</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106643" target="_blank" rel="noopener noreferrer"><img src="img/Interstellar_Effigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Interstellar Effigy.html" target="_blank" rel="noopener noreferrer">Interstellar Effigy</a></td>
+      <td>6.91</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39149</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>61.00</td>
+      <td>69.44</td>
+      <td>8.44</td>
+      <td>108</td>
+      <td>59.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106706" target="_blank" rel="noopener noreferrer"><img src="img/Storied_Veteran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Storied Veteran.html" target="_blank" rel="noopener noreferrer">Storied Veteran</a></td>
+      <td>5.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57754</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.90</td>
+      <td>69.27</td>
+      <td>8.37</td>
+      <td>218</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106767" target="_blank" rel="noopener noreferrer"><img src="img/Common_Goal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Common Goal.html" target="_blank" rel="noopener noreferrer">Common Goal</a></td>
+      <td>4.23</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32439</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.30</td>
+      <td>68.18</td>
+      <td>7.88</td>
+      <td>330</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51959</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.00</td>
+      <td>66.67</td>
+      <td>7.67</td>
+      <td>126</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28474</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.35</td>
+      <td>65.49</td>
+      <td>7.14</td>
+      <td>113</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37929</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.50</td>
+      <td>67.63</td>
+      <td>7.13</td>
+      <td>139</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>45859</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.40</td>
+      <td>65.44</td>
+      <td>7.04</td>
+      <td>136</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39759</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.60</td>
+      <td>65.42</td>
+      <td>6.82</td>
+      <td>240</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71174</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>62.00</td>
+      <td>68.81</td>
+      <td>6.81</td>
+      <td>109</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34574</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.00</td>
+      <td>66.77</td>
+      <td>6.77</td>
+      <td>310</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18104</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.25</td>
+      <td>65.83</td>
+      <td>6.58</td>
+      <td>120</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106637" target="_blank" rel="noopener noreferrer"><img src="img/Guidance_Failure.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Guidance Failure.html" target="_blank" rel="noopener noreferrer">Guidance Failure</a></td>
+      <td>9.12</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63854</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.30</td>
+      <td>65.87</td>
+      <td>6.57</td>
+      <td>126</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106787" target="_blank" rel="noopener noreferrer"><img src="img/Photosynthetic_Physician.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Photosynthetic Physician.html" target="_blank" rel="noopener noreferrer">Photosynthetic Physician</a></td>
+      <td>9.40</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37319</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.85</td>
+      <td>66.35</td>
+      <td>6.50</td>
+      <td>315</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68124</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.60</td>
+      <td>66.99</td>
+      <td>6.39</td>
+      <td>206</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106801" target="_blank" rel="noopener noreferrer"><img src="img/Xenobotanist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xenobotanist.html" target="_blank" rel="noopener noreferrer">Xenobotanist</a></td>
+      <td>4.50</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57449</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.30</td>
+      <td>65.65</td>
+      <td>6.35</td>
+      <td>131</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106766" target="_blank" rel="noopener noreferrer"><img src="img/Cold-Blooded_Crew.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cold-Blooded Crew.html" target="_blank" rel="noopener noreferrer">Cold-Blooded Crew</a></td>
+      <td>7.60</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85814</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.65</td>
+      <td>65.85</td>
+      <td>6.20</td>
+      <td>164</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106860" target="_blank" rel="noopener noreferrer"><img src="img/Ferenginar.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ferenginar.html" target="_blank" rel="noopener noreferrer">Ferenginar</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28779</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.50</td>
+      <td>64.67</td>
+      <td>6.17</td>
+      <td>150</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28169</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.30</td>
+      <td>62.76</td>
+      <td>5.46</td>
+      <td>145</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>89169</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.60</td>
+      <td>64.80</td>
+      <td>5.20</td>
+      <td>179</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106871" target="_blank" rel="noopener noreferrer"><img src="img/Romulus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Romulus.html" target="_blank" rel="noopener noreferrer">Romulus</a></td>
+      <td>7.69</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68429</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.35</td>
+      <td>64.00</td>
+      <td>4.65</td>
+      <td>100</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106802" target="_blank" rel="noopener noreferrer"><img src="img/Xindi_Surveyors.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Xindi Surveyors.html" target="_blank" rel="noopener noreferrer">Xindi Surveyors</a></td>
+      <td>6.80</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39454</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.05</td>
+      <td>62.56</td>
+      <td>4.51</td>
+      <td>203</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40369</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.95</td>
+      <td>63.31</td>
+      <td>4.36</td>
+      <td>248</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61414</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>62.05</td>
+      <td>66.35</td>
+      <td>4.30</td>
+      <td>104</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106779" target="_blank" rel="noopener noreferrer"><img src="img/Hologram_Stalker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hologram Stalker.html" target="_blank" rel="noopener noreferrer">Hologram Stalker</a></td>
+      <td>2.61</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>78494</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.35</td>
+      <td>63.64</td>
+      <td>4.29</td>
+      <td>132</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106836" target="_blank" rel="noopener noreferrer"><img src="img/Class-F_Shuttlecraft.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Class-F Shuttlecraft.html" target="_blank" rel="noopener noreferrer">Class-F Shuttlecraft</a></td>
+      <td>8.34</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49824</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.35</td>
+      <td>64.63</td>
+      <td>4.28</td>
+      <td>164</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>85204</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.25</td>
+      <td>64.49</td>
+      <td>4.24</td>
+      <td>107</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106858" target="_blank" rel="noopener noreferrer"><img src="img/Earth,_Sector_001.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Earth, Sector 001.html" target="_blank" rel="noopener noreferrer">Earth, Sector 001</a></td>
+      <td>7.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52264</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.25</td>
+      <td>63.46</td>
+      <td>4.21</td>
+      <td>104</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>77274</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.95</td>
+      <td>65.10</td>
+      <td>4.15</td>
+      <td>149</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106832" target="_blank" rel="noopener noreferrer"><img src="img/Vash,_Freelance_Archaeologist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vash, Freelance Archaeologist.html" target="_blank" rel="noopener noreferrer">Vash, Freelance Archaeologist</a></td>
+      <td>4.33</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>79409</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.40</td>
+      <td>62.50</td>
+      <td>4.10</td>
+      <td>176</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106839" target="_blank" rel="noopener noreferrer"><img src="img/Cybernetic_Specialist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cybernetic Specialist.html" target="_blank" rel="noopener noreferrer">Cybernetic Specialist</a></td>
+      <td>9.33</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42199</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.80</td>
+      <td>63.70</td>
+      <td>3.90</td>
+      <td>146</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42809</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.50</td>
+      <td>64.29</td>
+      <td>3.79</td>
+      <td>126</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31829</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.55</td>
+      <td>63.32</td>
+      <td>3.77</td>
+      <td>379</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44334</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.05</td>
+      <td>62.04</td>
+      <td>2.99</td>
+      <td>108</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35489</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.50</td>
+      <td>61.48</td>
+      <td>2.98</td>
+      <td>122</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58974</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.65</td>
+      <td>62.59</td>
+      <td>2.94</td>
+      <td>147</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106771" target="_blank" rel="noopener noreferrer"><img src="img/Dominion_Assault_Force.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dominion Assault Force.html" target="_blank" rel="noopener noreferrer">Dominion Assault Force</a></td>
+      <td>8.13</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49214</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.75</td>
+      <td>62.66</td>
+      <td>2.91</td>
+      <td>158</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91914</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.85</td>
+      <td>60.93</td>
+      <td>2.08</td>
+      <td>215</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19629</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.60</td>
+      <td>59.50</td>
+      <td>1.90</td>
+      <td>121</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106642" target="_blank" rel="noopener noreferrer"><img src="img/Humpback_Whales.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Humpback Whales.html" target="_blank" rel="noopener noreferrer">Humpback Whales</a></td>
+      <td>9.28</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66599</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.70</td>
+      <td>62.30</td>
+      <td>1.60</td>
+      <td>244</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106796" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Conqueror.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Conqueror.html" target="_blank" rel="noopener noreferrer">Temporal Conqueror</a></td>
+      <td>6.18</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70259</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.30</td>
+      <td>60.87</td>
+      <td>1.57</td>
+      <td>115</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106809" target="_blank" rel="noopener noreferrer"><img src="img/Daniels,_Temporal_Agent.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Daniels, Temporal Agent.html" target="_blank" rel="noopener noreferrer">Daniels, Temporal Agent</a></td>
+      <td>3.87</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60499</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.75</td>
+      <td>60.16</td>
+      <td>0.41</td>
+      <td>123</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106776" target="_blank" rel="noopener noreferrer"><img src="img/First_Contact.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//First Contact.html" target="_blank" rel="noopener noreferrer">First Contact</a></td>
+      <td>9.74</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33354</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>62.90</td>
+      <td>63.26</td>
+      <td>0.36</td>
+      <td>1652</td>
+      <td>62.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td>1.64</td>
+      <td>B</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>6514</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.60</td>
+      <td>59.44</td>
+      <td>-0.16</td>
+      <td>143</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106599" target="_blank" rel="noopener noreferrer"><img src="img/Malfunctioning_Holodeck.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Malfunctioning Holodeck.html" target="_blank" rel="noopener noreferrer">Malfunctioning Holodeck</a></td>
+      <td>3.51</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88254</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.35</td>
+      <td>58.99</td>
+      <td>-0.36</td>
+      <td>139</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21764</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.25</td>
+      <td>54.72</td>
+      <td>-3.53</td>
+      <td>106</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106649" target="_blank" rel="noopener noreferrer"><img src="img/Marooned.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Marooned.html" target="_blank" rel="noopener noreferrer">Marooned</a></td>
+      <td>8.08</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29084</th>
+      <td>mythic</td>
+      <td>B</td>
+      <td>1.64</td>
+      <td><a href=".//Georgiou, Terran Emperor.html" target="_blank" rel="noopener noreferrer">Georgiou, Terran Emperor</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106687" target="_blank" rel="noopener noreferrer"><img src="img/Georgiou,_Terran_Emperor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.75</td>
+      <td>56.48</td>
+      <td>-4.27</td>
+      <td>108</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

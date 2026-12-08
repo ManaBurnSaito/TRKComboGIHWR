@@ -1,0 +1,1157 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>47078</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>60.05</td>
+      <td>72.52</td>
+      <td>12.47</td>
+      <td>131</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106732" target="_blank" rel="noopener noreferrer"><img src="img/Khan,_Despot_by_Design.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khan, Despot by Design.html" target="_blank" rel="noopener noreferrer">Khan, Despot by Design</a></td>
+      <td>3.78</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>71173</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>60.45</td>
+      <td>72.59</td>
+      <td>12.14</td>
+      <td>343</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106812" target="_blank" rel="noopener noreferrer"><img src="img/The_Duras_Sisters.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Duras Sisters.html" target="_blank" rel="noopener noreferrer">The Duras Sisters</a></td>
+      <td>3.42</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82458</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.45</td>
+      <td>70.30</td>
+      <td>11.85</td>
+      <td>101</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106849" target="_blank" rel="noopener noreferrer"><img src="img/U.S.S._Cerritos,_Following_Up.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//U.S.S. Cerritos, Following Up.html" target="_blank" rel="noopener noreferrer">U.S.S. Cerritos, Following Up</a></td>
+      <td>4.24</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47993</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>60.25</td>
+      <td>68.88</td>
+      <td>8.63</td>
+      <td>196</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106735" target="_blank" rel="noopener noreferrer"><img src="img/Munitions_Enthusiast.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Munitions Enthusiast.html" target="_blank" rel="noopener noreferrer">Munitions Enthusiast</a></td>
+      <td>3.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46773</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>59.70</td>
+      <td>68.06</td>
+      <td>8.36</td>
+      <td>144</td>
+      <td>59.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106731" target="_blank" rel="noopener noreferrer"><img src="img/Khaaaaaaaaaaaannn!.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Khaaaaaaaaaaaannn!.html" target="_blank" rel="noopener noreferrer">Khaaaaaaaaaaaannn!</a></td>
+      <td>2.59</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41283</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>55.55</td>
+      <td>63.64</td>
+      <td>8.09</td>
+      <td>110</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106713" target="_blank" rel="noopener noreferrer"><img src="img/Vengeance_Mission.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vengeance Mission.html" target="_blank" rel="noopener noreferrer">Vengeance Mission</a></td>
+      <td>8.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>74833</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>59.35</td>
+      <td>67.37</td>
+      <td>8.02</td>
+      <td>380</td>
+      <td>58.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106824" target="_blank" rel="noopener noreferrer"><img src="img/L'Rell,_Fierce_Visionary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//L'Rell, Fierce Visionary.html" target="_blank" rel="noopener noreferrer">L'Rell, Fierce Visionary</a></td>
+      <td>4.34</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54093</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>60.35</td>
+      <td>68.24</td>
+      <td>7.89</td>
+      <td>170</td>
+      <td>60.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106755" target="_blank" rel="noopener noreferrer"><img src="img/Transporter_Malfunction.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Transporter Malfunction.html" target="_blank" rel="noopener noreferrer">Transporter Malfunction</a></td>
+      <td>2.71</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>53178</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.40</td>
+      <td>64.71</td>
+      <td>7.31</td>
+      <td>221</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106752" target="_blank" rel="noopener noreferrer"><img src="img/Targ_Wrangler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Targ Wrangler.html" target="_blank" rel="noopener noreferrer">Targ Wrangler</a></td>
+      <td>7.33</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>29388</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.25</td>
+      <td>65.10</td>
+      <td>6.85</td>
+      <td>573</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106674" target="_blank" rel="noopener noreferrer"><img src="img/Cha'DIch_Investigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cha'DIch Investigator.html" target="_blank" rel="noopener noreferrer">Cha'DIch Investigator</a></td>
+      <td>9.25</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>91913</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.30</td>
+      <td>63.41</td>
+      <td>6.11</td>
+      <td>123</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106880" target="_blank" rel="noopener noreferrer"><img src="img/Unexplored_Territory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexplored Territory.html" target="_blank" rel="noopener noreferrer">Unexplored Territory</a></td>
+      <td>8.09</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51653</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.35</td>
+      <td>64.38</td>
+      <td>6.03</td>
+      <td>160</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106747" target="_blank" rel="noopener noreferrer"><img src="img/Sarcophagus,_Ship_of_the_Dead.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sarcophagus, Ship of the Dead.html" target="_blank" rel="noopener noreferrer">Sarcophagus, Ship of the Dead</a></td>
+      <td>4.09</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30608</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>59.40</td>
+      <td>65.09</td>
+      <td>5.69</td>
+      <td>232</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106678" target="_blank" rel="noopener noreferrer"><img src="img/D'Ghor_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//D'Ghor Bloodletter.html" target="_blank" rel="noopener noreferrer">D'Ghor Bloodletter</a></td>
+      <td>3.89</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>53788</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.55</td>
+      <td>61.59</td>
+      <td>5.04</td>
+      <td>138</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106754" target="_blank" rel="noopener noreferrer"><img src="img/Test_of_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Test of Identity.html" target="_blank" rel="noopener noreferrer">Test of Identity</a></td>
+      <td>8.66</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28778</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.95</td>
+      <td>61.78</td>
+      <td>4.83</td>
+      <td>573</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106672" target="_blank" rel="noopener noreferrer"><img src="img/Battle-Scarred_Survivalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Battle-Scarred Survivalist.html" target="_blank" rel="noopener noreferrer">Battle-Scarred Survivalist</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49823</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.80</td>
+      <td>63.13</td>
+      <td>4.33</td>
+      <td>415</td>
+      <td>57.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106741" target="_blank" rel="noopener noreferrer"><img src="img/Plasma_Cascade.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Plasma Cascade.html" target="_blank" rel="noopener noreferrer">Plasma Cascade</a></td>
+      <td>4.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48908</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.15</td>
+      <td>62.32</td>
+      <td>4.17</td>
+      <td>276</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106738" target="_blank" rel="noopener noreferrer"><img src="img/Perils_of_the_Past.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perils of the Past.html" target="_blank" rel="noopener noreferrer">Perils of the Past</a></td>
+      <td>9.20</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37318</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.30</td>
+      <td>62.39</td>
+      <td>4.09</td>
+      <td>351</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106700" target="_blank" rel="noopener noreferrer"><img src="img/Pattern_Buffer_Preservation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pattern Buffer Preservation.html" target="_blank" rel="noopener noreferrer">Pattern Buffer Preservation</a></td>
+      <td>7.69</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52568</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.30</td>
+      <td>61.21</td>
+      <td>3.91</td>
+      <td>281</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106750" target="_blank" rel="noopener noreferrer"><img src="img/Starfleet_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Starfleet Security.html" target="_blank" rel="noopener noreferrer">Starfleet Security</a></td>
+      <td>10.06</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42198</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.25</td>
+      <td>62.08</td>
+      <td>3.83</td>
+      <td>567</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106716" target="_blank" rel="noopener noreferrer"><img src="img/Boarding_Action.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boarding Action.html" target="_blank" rel="noopener noreferrer">Boarding Action</a></td>
+      <td>6.57</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49518</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.35</td>
+      <td>61.90</td>
+      <td>3.55</td>
+      <td>273</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106740" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Patrol.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Patrol.html" target="_blank" rel="noopener noreferrer">Planetary Patrol</a></td>
+      <td>6.93</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39148</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>59.45</td>
+      <td>62.89</td>
+      <td>3.44</td>
+      <td>318</td>
+      <td>59.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106706" target="_blank" rel="noopener noreferrer"><img src="img/Storied_Veteran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Storied Veteran.html" target="_blank" rel="noopener noreferrer">Storied Veteran</a></td>
+      <td>5.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41893</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.25</td>
+      <td>60.47</td>
+      <td>3.22</td>
+      <td>129</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106715" target="_blank" rel="noopener noreferrer"><img src="img/Beckett_Mariner,_Impetuous_Ensign.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Beckett Mariner, Impetuous Ensign.html" target="_blank" rel="noopener noreferrer">Beckett Mariner, Impetuous Ensign</a></td>
+      <td>5.53</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>40368</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.40</td>
+      <td>60.47</td>
+      <td>3.07</td>
+      <td>468</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106710" target="_blank" rel="noopener noreferrer"><img src="img/Tenacious_Drone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tenacious Drone.html" target="_blank" rel="noopener noreferrer">Tenacious Drone</a></td>
+      <td>6.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34573</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.45</td>
+      <td>61.48</td>
+      <td>3.03</td>
+      <td>418</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106691" target="_blank" rel="noopener noreferrer"><img src="img/He's_Dead,_Jim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//He's Dead, Jim.html" target="_blank" rel="noopener noreferrer">He's Dead, Jim</a></td>
+      <td>3.15</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42808</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.95</td>
+      <td>61.86</td>
+      <td>2.91</td>
+      <td>430</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106718" target="_blank" rel="noopener noreferrer"><img src="img/Cantankerous_Captain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cantankerous Captain.html" target="_blank" rel="noopener noreferrer">Cantankerous Captain</a></td>
+      <td>5.54</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49213</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.20</td>
+      <td>61.06</td>
+      <td>2.86</td>
+      <td>452</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106739" target="_blank" rel="noopener noreferrer"><img src="img/Planetary_Bombardment.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Planetary Bombardment.html" target="_blank" rel="noopener noreferrer">Planetary Bombardment</a></td>
+      <td>4.76</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71783</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.70</td>
+      <td>60.94</td>
+      <td>2.24</td>
+      <td>128</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106814" target="_blank" rel="noopener noreferrer"><img src="img/Gowron,_Eager_for_Battle.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gowron, Eager for Battle.html" target="_blank" rel="noopener noreferrer">Gowron, Eager for Battle</a></td>
+      <td>2.51</td>
+      <td>BR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>32438</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.75</td>
+      <td>60.89</td>
+      <td>2.14</td>
+      <td>496</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106684" target="_blank" rel="noopener noreferrer"><img src="img/Fugitive_Listener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Fugitive Listener.html" target="_blank" rel="noopener noreferrer">Fugitive Listener</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48298</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.75</td>
+      <td>58.82</td>
+      <td>2.07</td>
+      <td>102</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106736" target="_blank" rel="noopener noreferrer"><img src="img/The_Naked_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//The Naked Time.html" target="_blank" rel="noopener noreferrer">The Naked Time</a></td>
+      <td>6.49</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39758</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.05</td>
+      <td>58.89</td>
+      <td>1.84</td>
+      <td>253</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106708" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Operative.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Operative.html" target="_blank" rel="noopener noreferrer">Tal Shiar Operative</a></td>
+      <td>7.88</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28168</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>55.75</td>
+      <td>57.48</td>
+      <td>1.73</td>
+      <td>254</td>
+      <td>51.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106670" target="_blank" rel="noopener noreferrer"><img src="img/Automated_Warfare_System.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Automated Warfare System.html" target="_blank" rel="noopener noreferrer">Automated Warfare System</a></td>
+      <td>8.60</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>88253</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.80</td>
+      <td>59.47</td>
+      <td>1.67</td>
+      <td>301</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106868" target="_blank" rel="noopener noreferrer"><img src="img/Qo'noS.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Qo'noS.html" target="_blank" rel="noopener noreferrer">Qo'noS</a></td>
+      <td>7.77</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43723</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.55</td>
+      <td>59.12</td>
+      <td>1.57</td>
+      <td>159</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106721" target="_blank" rel="noopener noreferrer"><img src="img/Captain's_Tutelage.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Captain's Tutelage.html" target="_blank" rel="noopener noreferrer">Captain's Tutelage</a></td>
+      <td>10.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33048</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>59.80</td>
+      <td>61.22</td>
+      <td>1.42</td>
+      <td>2290</td>
+      <td>59.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td>3.50</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>47383</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.10</td>
+      <td>59.39</td>
+      <td>1.29</td>
+      <td>165</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106733" target="_blank" rel="noopener noreferrer"><img src="img/La'An_Noonien-Singh,_Security.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//La'An Noonien-Singh, Security.html" target="_blank" rel="noopener noreferrer">La'An Noonien-Singh, Security</a></td>
+      <td>4.99</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51043</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.30</td>
+      <td>58.54</td>
+      <td>1.24</td>
+      <td>205</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106745" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Impulse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Impulse.html" target="_blank" rel="noopener noreferrer">Reckless Impulse</a></td>
+      <td>10.10</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37623</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.30</td>
+      <td>58.27</td>
+      <td>0.97</td>
+      <td>369</td>
+      <td>54.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106701" target="_blank" rel="noopener noreferrer"><img src="img/Relentless_Drednok.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Relentless Drednok.html" target="_blank" rel="noopener noreferrer">Relentless Drednok</a></td>
+      <td>7.94</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35183</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>55.65</td>
+      <td>56.44</td>
+      <td>0.79</td>
+      <td>101</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106693" target="_blank" rel="noopener noreferrer"><img src="img/Impossible_Choice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Impossible Choice.html" target="_blank" rel="noopener noreferrer">Impossible Choice</a></td>
+      <td>6.19</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37928</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.95</td>
+      <td>59.67</td>
+      <td>0.72</td>
+      <td>181</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106702" target="_blank" rel="noopener noreferrer"><img src="img/Resistance_Is_Futile.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Resistance Is Futile.html" target="_blank" rel="noopener noreferrer">Resistance Is Futile</a></td>
+      <td>2.65</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30303</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.00</td>
+      <td>57.66</td>
+      <td>0.66</td>
+      <td>137</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106677" target="_blank" rel="noopener noreferrer"><img src="img/Commander_Raffi_Musiker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Commander Raffi Musiker.html" target="_blank" rel="noopener noreferrer">Commander Raffi Musiker</a></td>
+      <td>6.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39453</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.50</td>
+      <td>57.06</td>
+      <td>0.56</td>
+      <td>163</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106707" target="_blank" rel="noopener noreferrer"><img src="img/Stray_from_History.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stray from History.html" target="_blank" rel="noopener noreferrer">Stray from History</a></td>
+      <td>9.19</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44333</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.50</td>
+      <td>57.84</td>
+      <td>0.34</td>
+      <td>453</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106723" target="_blank" rel="noopener noreferrer"><img src="img/Dahar_Master.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dahar Master.html" target="_blank" rel="noopener noreferrer">Dahar Master</a></td>
+      <td>8.53</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31828</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>58.00</td>
+      <td>57.92</td>
+      <td>-0.08</td>
+      <td>423</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106682" target="_blank" rel="noopener noreferrer"><img src="img/Eject_the_Warp_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eject the Warp Core.html" target="_blank" rel="noopener noreferrer">Eject the Warp Core</a></td>
+      <td>3.99</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29083</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>59.20</td>
+      <td>58.95</td>
+      <td>-0.25</td>
+      <td>229</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106673" target="_blank" rel="noopener noreferrer"><img src="img/Blastoneuron.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blastoneuron.html" target="_blank" rel="noopener noreferrer">Blastoneuron</a></td>
+      <td>4.79</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46163</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.55</td>
+      <td>56.14</td>
+      <td>-0.41</td>
+      <td>171</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106729" target="_blank" rel="noopener noreferrer"><img src="img/Horta.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Horta.html" target="_blank" rel="noopener noreferrer">Horta</a></td>
+      <td>9.07</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52873</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.00</td>
+      <td>56.25</td>
+      <td>-0.75</td>
+      <td>128</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106751" target="_blank" rel="noopener noreferrer"><img src="img/Tal_Shiar_Analyst.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tal Shiar Analyst.html" target="_blank" rel="noopener noreferrer">Tal Shiar Analyst</a></td>
+      <td>9.77</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38233</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.00</td>
+      <td>56.16</td>
+      <td>-0.84</td>
+      <td>219</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106703" target="_blank" rel="noopener noreferrer"><img src="img/Rogue_Artificial_Intelligence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rogue Artificial Intelligence.html" target="_blank" rel="noopener noreferrer">Rogue Artificial Intelligence</a></td>
+      <td>7.80</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>81848</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.35</td>
+      <td>56.19</td>
+      <td>-1.16</td>
+      <td>105</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106847" target="_blank" rel="noopener noreferrer"><img src="img/Tricorder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tricorder.html" target="_blank" rel="noopener noreferrer">Tricorder</a></td>
+      <td>10.57</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28473</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.80</td>
+      <td>55.56</td>
+      <td>-1.24</td>
+      <td>144</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106671" target="_blank" rel="noopener noreferrer"><img src="img/Bat'leth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bat'leth.html" target="_blank" rel="noopener noreferrer">Bat'leth</a></td>
+      <td>4.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51958</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.45</td>
+      <td>55.80</td>
+      <td>-1.65</td>
+      <td>276</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106748" target="_blank" rel="noopener noreferrer"><img src="img/Savvy_Profiteer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Savvy Profiteer.html" target="_blank" rel="noopener noreferrer">Savvy Profiteer</a></td>
+      <td>6.18</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45858</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.85</td>
+      <td>54.95</td>
+      <td>-1.90</td>
+      <td>202</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106728" target="_blank" rel="noopener noreferrer"><img src="img/Genesis_Effect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Genesis Effect.html" target="_blank" rel="noopener noreferrer">Genesis Effect</a></td>
+      <td>6.17</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>83678</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.10</td>
+      <td>53.91</td>
+      <td>-3.19</td>
+      <td>115</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106853" target="_blank" rel="noopener noreferrer"><img src="img/Artificial_Anomaly.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Artificial Anomaly.html" target="_blank" rel="noopener noreferrer">Artificial Anomaly</a></td>
+      <td>9.15</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52263</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>57.70</td>
+      <td>53.00</td>
+      <td>-4.70</td>
+      <td>200</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106749" target="_blank" rel="noopener noreferrer"><img src="img/Silicate_Surveyor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silicate Surveyor.html" target="_blank" rel="noopener noreferrer">Silicate Surveyor</a></td>
+      <td>8.52</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35488</th>
+      <td>rare</td>
+      <td>B</td>
+      <td>3.5</td>
+      <td><a href=".//General Chang, Cold Warrior.html" target="_blank" rel="noopener noreferrer">General Chang, Cold Warrior</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106686" target="_blank" rel="noopener noreferrer"><img src="img/General_Chang,_Cold_Warrior.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.8</td>
+      <td>56.95</td>
+      <td>50.00</td>
+      <td>-6.95</td>
+      <td>112</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=TRK&format=PremierDraftCombined&start=2025-07-30&card_id=106694" target="_blank" rel="noopener noreferrer"><img src="img/In_the_Pale_Moonlight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//In the Pale Moonlight.html" target="_blank" rel="noopener noreferrer">In the Pale Moonlight</a></td>
+      <td>4.24</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>
